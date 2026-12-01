@@ -373,6 +373,22 @@ if (navigator.geolocation) {
   setGeoStatus('Location not supported — showing San Francisco. Try search.');
 }
 
+/*
+   // Geolocation OLD 12/1/26
+   if (navigator.geolocation) {
+     navigator.geolocation.getCurrentPosition(
+       function(pos) {
+         map.setView([pos.coords.latitude, pos.coords.longitude], 13);
+         setGeoStatus('Showing pizza near you … Not right? Try search.');
+       },
+       function() { setGeoStatus('Showing pizza near you … Not right? Try search.'); },
+       { timeout: 8000, maximumAge: 60000 }
+     );
+   } else {
+     setGeoStatus('Showing pizza near you … Not right? Try search.');
+   }
+*/
+
    // Pizza marker icon
    function makePizzaIcon(highlight) {
      return L.divIcon({
