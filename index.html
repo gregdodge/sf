@@ -267,6 +267,7 @@
         </div>
 
          <div id="map-frame">
+          <button type="button" id="near-me-btn" class="btn btn-default btn-sm">Near Me</button>
            <button id="search-area-btn" onclick="searchThisArea()"><!-- 🔍 --> Redo search for this area</button>
          </div>
          <div id="slices-header" style="font-size:14px; display:block;" class="recent-reviews-label">Recent local user reviews:</div>
@@ -352,26 +353,40 @@
       document.getElementById('slices-count').innerHTML = msg;
     }
 
-// Geolocation (safe fallback to initial SF map center)
-if (navigator.geolocation) {
+// Example: reusable function for both auto-load and a "Near Me" button click
+function locateUser(isManualClick) {
+  if (!navigator.geolocation) {
+    setGeoStatus('Location not supported — showing San Francisco. Try search.');
+    return;
+  }
+
+  if (isManualClick) {
+    setGeoStatus('Finding your location…');
+  }
+
   navigator.geolocation.getCurrentPosition(
     function(pos) {
       map.setView([pos.coords.latitude, pos.coords.longitude], 13);
       setGeoStatus('Showing pizza near you … Not right? Try search.');
     },
     function(err) {
-      // Do NOT call map.setView here — keep the default SF view that already initialized
       if (err.code === 1) {
-        setGeoStatus('Location permission denied — showing San Francisco. Try search.');
+        setGeoStatus('Location blocked in browser/device settings — try search.');
       } else {
         setGeoStatus('Could not detect location — showing San Francisco. Try search.');
       }
     },
     { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 }
   );
-} else {
-  setGeoStatus('Location not supported — showing San Francisco. Try search.');
 }
+
+// Run on load:
+locateUser(false);
+
+// Hook up to a button: <button id="near-me-btn">Near Me</button>
+document.getElementById('near-me-btn')?.addEventListener('click', function() {
+  locateUser(true);
+});
 
 /*
    // Geolocation OLD 12/1/26
