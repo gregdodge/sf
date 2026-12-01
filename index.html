@@ -352,23 +352,7 @@
       document.getElementById('slices-count').innerHTML = msg;
     }
 
-// Geolocation with IP fallback
-function fallbackToIpOrDefault() {
-  fetch('https://ipapi.co/json/')
-    .then(function(res) { return res.json(); })
-    .then(function(data) {
-      if (data && data.latitude && data.longitude) {
-        map.setView([data.latitude, data.longitude], 12);
-        setGeoStatus('Showing approximate area (' + (data.city || 'your area') + ') … Not right? Try search.');
-      } else {
-        setGeoStatus('Location unavailable — showing San Francisco. Try search.');
-      }
-    })
-    .catch(function() {
-      setGeoStatus('Location unavailable — showing San Francisco. Try search.');
-    });
-}
-
+// Geolocation (safe fallback to initial SF map center)
 if (navigator.geolocation) {
   navigator.geolocation.getCurrentPosition(
     function(pos) {
@@ -376,13 +360,17 @@ if (navigator.geolocation) {
       setGeoStatus('Showing pizza near you … Not right? Try search.');
     },
     function(err) {
-      console.warn('Geolocation failed (' + err.code + '): ' + err.message);
-      fallbackToIpOrDefault();
+      // Do NOT call map.setView here — keep the default SF view that already initialized
+      if (err.code === 1) {
+        setGeoStatus('Location permission denied — showing San Francisco. Try search.');
+      } else {
+        setGeoStatus('Could not detect location — showing San Francisco. Try search.');
+      }
     },
-    { timeout: 10000, maximumAge: 300000 }
+    { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 }
   );
 } else {
-  fallbackToIpOrDefault();
+  setGeoStatus('Location not supported — showing San Francisco. Try search.');
 }
 
    // Pizza marker icon
