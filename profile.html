@@ -218,6 +218,9 @@
             <input type="password" id="login-password" class="form-control input-sm" placeholder="Password">
           </div>
           <button class="btn btn-danger btn-block btn-sm" onclick="signInEmail()">Sign In</button>
+          <div style="text-align:center; margin-top:8px;">
+            <button type="button" class="btn btn-link btn-sm" onclick="resetPassword()">Forgot password?</button>
+          </div>
         </div>
       </div>
 
@@ -334,7 +337,7 @@
     import {
       getAuth, onAuthStateChanged, signOut as fbSignOut,
       signInWithEmailAndPassword, createUserWithEmailAndPassword,
-      GoogleAuthProvider, signInWithPopup, updateProfile, sendEmailVerification
+      GoogleAuthProvider, signInWithPopup, updateProfile, sendEmailVerification, sendPasswordResetEmail
     } from 'https://www.gstatic.com/firebasejs/10.11.0/firebase-auth.js';
     import {
       getFirestore, collection, query, where, getDocs,
@@ -400,6 +403,20 @@
       try {
         await signInWithEmailAndPassword(auth, email, pass);
       } catch(e) { setAuthStatus('❌ ' + e.message, 'red'); }
+    };
+
+    window.resetPassword = async function() {
+      const email = document.getElementById('login-email').value.trim();
+      if (!email) { setAuthStatus('Type your email above, then click “Forgot password?” again.', 'red'); return; }
+      // same message either way, so nobody can use this to find out who has an account
+      const sent = '✅ If that email has an account, a reset link is on its way. Check spam too.';
+      try {
+        await sendPasswordResetEmail(auth, email);
+        setAuthStatus(sent, 'green');
+      } catch(e) {
+        if (e.code === 'auth/user-not-found') setAuthStatus(sent, 'green');
+        else setAuthStatus('❌ ' + e.message, 'red');
+      }
     };
 
     window.signUpEmail = async function() {
