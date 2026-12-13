@@ -712,12 +712,12 @@ if (navigator.geolocation) {
 
    const RADIUS = 0.10;
    const CACHE_KEY = 'sf-restaurants-cache';
-   const CACHE_TTL = 5 * 60 * 1000; // 5 minutes (300k milliseconds)
+   const CACHE_TTL = 60 * 60 * 1000; // 1 hour
 
 
    function getCachedRestaurants(lat, lng) {
      try {
-       const raw = sessionStorage.getItem(CACHE_KEY);
+       const raw = localStorage.getItem(CACHE_KEY);
        if (!raw) return null;
        const { ts, clat, clng, restaurants } = JSON.parse(raw);
        if (Date.now() - ts > CACHE_TTL) return null;
@@ -729,7 +729,7 @@ if (navigator.geolocation) {
 
    function setCachedRestaurants(lat, lng, restaurants) {
      try {
-       sessionStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), clat: lat, clng: lng, restaurants }));
+       localStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), clat: lat, clng: lng, restaurants }));
      } catch(e) {}
    }
 

@@ -338,7 +338,8 @@
     } from 'https://www.gstatic.com/firebasejs/10.11.0/firebase-auth.js';
     import {
       getFirestore, collection, query, where, getDocs,
-      doc, getDoc, setDoc, orderBy, serverTimestamp
+      doc, getDoc, setDoc, orderBy, serverTimestamp,
+      limit, startAfter, getCountFromServer
     } from 'https://www.gstatic.com/firebasejs/10.11.0/firebase-firestore.js';
 
     const firebaseConfig = {
@@ -513,6 +514,91 @@
     };
 
     // ── Load profile data ────────────────────────────────────────────
+    // ── Reviews, 10 at a time, to keep Firestore reads low ─────────
+    const PAGE = 10;
+    const restaurantNames = new Map(); // each restaurant is read once per visit
+
+    async function restaurantName(id) {
+      if (!restaurantNames.has(id)) {
+        let name = id;
+        try {
+          const s = await getDoc(doc(db, 'restaurants', id));
+          if (s.exists()) name = s.data().name;
+        } catch(e) {}
+        restaurantNames.set(id, name);
+      }
+      return restaurantNames.get(id);
+    }
+
+    async function reviewCard(rv) {
+      const name = await restaurantName(rv.restaurantId);
+      const n = Math.min(5, Math.max(0, Math.round(rv.rating || 0)));
+      const dateStr = rv.importedFrom
+        ? 'Over a year ago'
+        : rv.createdAt?.toDate
+        ? rv.createdAt.toDate().toLocaleDateString('en-US', { year:'numeric', month:'short', day:'numeric' })
+        : '';
+      const div = document.createElement('div');
+      div.className = 'review-card';
+      div.innerHTML = `
+        <div>
+          <a class="restaurant-name" href="restaurant.html?id=${esc(encodeURIComponent(rv.restaurantId))}">${esc(name)}</a>
+          <span class="review-date">${dateStr}</span>
+          <span class="stars" style="float:right;">${'★'.repeat(n) + '☆'.repeat(5 - n)}</span>
+        </div>
+        <div class="review-text" style="white-space:pre-line;">${esc(rv.text)}</div>
+      `;
+      return div;
+    }
+
+    async function showReviews(uid, emptyText) {
+      const listEl = document.getElementById('my-reviews-list');
+      const badge = document.getElementById('badge-reviews');
+      const mine = [collection(db, 'reviews'), where('uid', '==', uid)];
+      const more = document.createElement('button');
+      more.className = 'btn btn-default';
+      more.textContent = 'Show more reviews';
+      let last = null, rest = null; // rest is only used until the index exists
+
+      async function nextPage() {
+        more.disabled = true;
+        let rows, hasMore;
+        if (!rest) {
+          try {
+            const parts = [...mine, orderBy('createdAt', 'desc')];
+            if (last) parts.push(startAfter(last));
+            const snap = await getDocs(query(...parts, limit(PAGE)));
+            last = snap.docs[snap.docs.length - 1];
+            rows = snap.docs.map(d => d.data());
+            hasMore = rows.length === PAGE;
+          } catch(e) {
+            console.warn('Create the uid/createdAt index to save reads:', e.message);
+            const time = r => r.createdAt?.toMillis ? r.createdAt.toMillis() : 0;
+            rest = (await getDocs(query(...mine))).docs.map(d => d.data()).sort((a, b) => time(b) - time(a));
+          }
+        }
+        if (rest) {
+          rows = rest.splice(0, PAGE);
+          hasMore = rest.length > 0;
+        }
+        const cards = await Promise.all(rows.map(reviewCard));
+        more.remove();
+        cards.forEach(c => listEl.appendChild(c));
+        if (hasMore) { more.disabled = false; listEl.appendChild(more); }
+      }
+      more.onclick = () => nextPage().catch(e => { more.disabled = false; console.warn('Could not load reviews', e); });
+
+      try {
+        const total = (await getCountFromServer(query(...mine))).data().count;
+        badge.textContent = total;
+        listEl.innerHTML = total ? '' : `<p class="empty-state">${emptyText}</p>`;
+        if (total) await nextPage();
+      } catch(e) {
+        console.warn('Could not load reviews', e);
+        listEl.innerHTML = '<p class="empty-state">Could not load reviews.</p>';
+      }
+    }
+
     async function loadProfileData(user) {
       const displayName = user.displayName || user.email.split('@')[0];
 
@@ -532,56 +618,7 @@
       syncSettingsAvatar(user.photoURL, displayName);
 
       // Load reviews
-      let myReviews = [];
-      try {
-        const rq = query(collection(db, 'reviews'), where('uid', '==', user.uid));
-        const rSnaps = await getDocs(rq);
-        rSnaps.forEach(s => myReviews.push({ id: s.id, ...s.data() }));
-      } catch(e) {
-        try {
-          const rq2 = query(collection(db, 'reviews'), where('username', '==', displayName));
-          const rSnaps2 = await getDocs(rq2);
-          rSnaps2.forEach(s => myReviews.push({ id: s.id, ...s.data() }));
-        } catch(e2) { console.warn('Could not load reviews', e2); }
-      }
-
-      document.getElementById('badge-reviews').textContent = myReviews.length;
-
-      const reviewsEl = document.getElementById('my-reviews-list');
-      if (myReviews.length === 0) {
-        reviewsEl.innerHTML = '<p class="empty-state">No reviews yet — go find some pizza! 🍕</p>';
-      } else {
-        myReviews.sort((a, b) => {
-          const ta = a.createdAt?.toMillis ? a.createdAt.toMillis() : 0;
-          const tb = b.createdAt?.toMillis ? b.createdAt.toMillis() : 0;
-          return tb - ta;
-        });
-        reviewsEl.innerHTML = '';
-        for (const rv of myReviews) {
-          let restaurantName = rv.restaurantId;
-          try {
-            const rSnap = await getDoc(doc(db, 'restaurants', rv.restaurantId));
-            if (rSnap.exists()) restaurantName = rSnap.data().name;
-          } catch(e) {}
-          const starStr = '★'.repeat(Math.min(5, Math.max(0, Math.round(rv.rating || 0)))) + '☆'.repeat(5 - Math.min(5, Math.max(0, Math.round(rv.rating || 0))));
-          const dateStr = rv.importedFrom
-            ? 'Over a year ago'
-            : rv.createdAt?.toDate
-            ? rv.createdAt.toDate().toLocaleDateString('en-US', { year:'numeric', month:'short', day:'numeric' })
-            : '';
-          const div = document.createElement('div');
-          div.className = 'review-card';
-          div.innerHTML = `
-            <div>
-              <a class="restaurant-name" href="restaurant.html?id=${esc(encodeURIComponent(rv.restaurantId))}">${esc(restaurantName)}</a>
-              <span class="review-date">${dateStr}</span>
-              <span class="stars" style="float:right;">${starStr}</span>
-            </div>
-            <div class="review-text" style="white-space:pre-line;">${esc(rv.text)}</div>
-          `;
-          reviewsEl.appendChild(div);
-        }
-      }
+      await showReviews(user.uid, 'No reviews yet — go find some pizza! 🍕');
 
       // Load favorites
       let favs = [];
@@ -675,51 +712,8 @@
         document.getElementById('profile-displayname').textContent = displayName;
         document.getElementById('profile-email').textContent = '';
 
-        let theirReviews = [];
-        try {
-          const rq = query(collection(db, 'reviews'), where('uid', '==', viewingUid));
-          const rSnaps = await getDocs(rq);
-          rSnaps.forEach(s => theirReviews.push({ id: s.id, ...s.data() }));
-        } catch(e) { console.warn('Could not load reviews', e); }
-
-        document.getElementById('badge-reviews').textContent = theirReviews.length;
         document.getElementById('badge-favs').closest('.profile-badge').style.display = 'none';
-
-        const reviewsEl = document.getElementById('my-reviews-list');
-        if (theirReviews.length === 0) {
-          reviewsEl.innerHTML = '<p class="empty-state">No reviews yet.</p>';
-        } else {
-          theirReviews.sort((a, b) => {
-            const ta = a.createdAt?.toMillis ? a.createdAt.toMillis() : 0;
-            const tb = b.createdAt?.toMillis ? b.createdAt.toMillis() : 0;
-            return tb - ta;
-          });
-          reviewsEl.innerHTML = '';
-          for (const rv of theirReviews) {
-            let restaurantName = rv.restaurantId;
-            try {
-              const rSnap = await getDoc(doc(db, 'restaurants', rv.restaurantId));
-              if (rSnap.exists()) restaurantName = rSnap.data().name;
-            } catch(e) {}
-            const starStr = '★'.repeat(Math.min(5, Math.max(0, Math.round(rv.rating || 0)))) + '☆'.repeat(5 - Math.min(5, Math.max(0, Math.round(rv.rating || 0))));
-            const dateStr = rv.importedFrom
-              ? 'Over a year ago'
-              : rv.createdAt?.toDate
-              ? rv.createdAt.toDate().toLocaleDateString('en-US', { year:'numeric', month:'short', day:'numeric' })
-              : '';
-            const div = document.createElement('div');
-            div.className = 'review-card';
-            div.innerHTML = `
-              <div>
-                <a class="restaurant-name" href="restaurant.html?id=${esc(encodeURIComponent(rv.restaurantId))}">${esc(restaurantName)}</a>
-                <span class="review-date">${dateStr}</span>
-                <span class="stars" style="float:right;">${starStr}</span>
-              </div>
-              <div class="review-text" style="white-space:pre-line;">${esc(rv.text)}</div>
-            `;
-            reviewsEl.appendChild(div);
-          }
-        }
+        await showReviews(viewingUid, 'No reviews yet.');
       } catch(e) {
         console.error('Public profile error:', e);
       }
