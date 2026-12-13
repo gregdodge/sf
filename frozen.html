@@ -150,12 +150,17 @@
 
     .back-btn {
       color: #c0392b;
+      background: #fff;
+      border: 2px solid #c0392b;
+      border-radius: 20px;
+      padding: 8px 18px;
       cursor: pointer;
-      font-size: 13px;
+      font-size: 14px;
+      font-weight: bold;
       margin-bottom: 14px;
       display: inline-block;
     }
-    .back-btn:hover { text-decoration: underline; }
+    .back-btn:hover, .back-btn:focus { background: #c0392b; color: #fff; }
 
     /* Submit review */
     #review-form { margin-top: 20px; border-top: 1px solid #eee; padding-top: 16px; }
@@ -238,7 +243,7 @@
 
           <!-- Detail view -->
           <div id="detail-panel">
-            <span class="back-btn" onclick="showList()" style="color:grey;font-weight:bold;">← Back to all frozen pizzas</span>
+            <button type="button" class="back-btn" onclick="backToList()">← Back to all frozen pizzas</button>
             <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
               <h3 id="detail-name" style="margin:0;"></h3>
               <div id="admin-pizza-btns" style="display:none; gap:8px; display:none;">
@@ -365,6 +370,7 @@
     let isAdmin      = false;
     let allPizzas    = [];
     let currentPizza = null;
+    let listScroll   = 0;
     let selectedRating = 0;
 
     // ── Auth state ──────────────────────────────────────────────────────
@@ -418,6 +424,12 @@
         snap.forEach(d => allPizzas.push({ id: d.id, ...d.data() }));
         sortList('rating');
         renderTopRated();
+        // Opened with ?pizza=… (a reload or shared link): show it, with the list one step back
+        const linked = new URLSearchParams(location.search).get('pizza');
+        if (linked) {
+          if (history.state?.pizza !== linked) history.replaceState(null, '', location.pathname);
+          showDetail(linked);
+        }
         document.getElementById('frozen-count').textContent =
           allPizzas.length + ' frozen pizza' + (allPizzas.length !== 1 ? 's' : '') + ' ranked';
       } catch(e) {
@@ -489,6 +501,13 @@
       if (!pizza) return;
       currentPizza = pizza;
 
+      // Give each pizza its own history entry, so the browser's Back button returns to the list
+      if (history.state?.pizza !== id) {
+        listScroll = window.scrollY;
+        history.pushState({ pizza: id }, '', '?pizza=' + encodeURIComponent(id));
+        window.scrollTo(0, 0);
+      }
+
       document.getElementById('detail-name').textContent = pizza.name || '';
       const full = pizza.avgRating ? Math.round(pizza.avgRating) : 0;
       document.getElementById('detail-stars').innerHTML = full
@@ -558,7 +577,9 @@
                 <button class="btn btn-danger btn-xs" data-id="${esc(rv.id)}" onclick="deleteFrozenReview(this.dataset.id)">🗑</button>
               </div>` : '';
             return `<div class="review-block" id="frv-${esc(rv.id)}">
-              <div class="review-user">${esc(rv.username || 'Anonymous')}</div>
+              <div class="review-user">${rv.uid
+                ? `<a href="profile.html?user=${esc(encodeURIComponent(rv.uid))}" style="color:#c0392b; text-decoration:none;">${esc(rv.username || 'Anonymous')}</a>`
+                : esc(rv.username || 'Anonymous')}</div>
               ${stars ? `<div class="review-stars">${stars}</div>` : ''}
               <div class="review-text" style="white-space:pre-line;">${esc(rv.text)}</div>
               ${editBtns}
@@ -572,7 +593,19 @@
       document.getElementById('detail-panel').style.display = 'none';
       document.getElementById('list-view').style.display    = 'block';
       currentPizza = null;
+      window.scrollTo(0, listScroll);
     };
+
+    window.backToList = function() {
+      if (history.state?.pizza) history.back();
+      else showList();
+    };
+
+    history.scrollRestoration = 'manual';
+    window.addEventListener('popstate', e => {
+      if (e.state?.pizza) showDetail(e.state.pizza);
+      else showList();
+    });
 
     // ── Submit review ────────────────────────────────────────────────────
     window.submitFrozenReview = async function() {
@@ -686,6 +719,7 @@
       try {
         await deleteDoc(doc(db, 'frozen_pizzas', currentPizza.id));
         allPizzas = allPizzas.filter(p => p.id !== currentPizza.id);
+        history.replaceState(null, '', location.pathname);
         showList();
         applyFilterSort();
       } catch(e) { alert('Delete failed: ' + e.message); }
