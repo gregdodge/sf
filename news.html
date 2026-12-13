@@ -188,6 +188,12 @@
       }
     }
 
+    // Show user-supplied text as text, never as HTML
+    function esc(v) {
+      return String(v ?? '').replace(/[&<>"'`\\]/g, c => '&#' + c.charCodeAt(0) + ';');
+    }
+    const safeUrl = u => /^(https?:\/\/|mailto:)/i.test(u || '') ? u : '#';
+
     function formatDate(ts) {
       if (!ts) return '';
       const d = ts.toDate ? ts.toDate() : new Date(ts);
@@ -201,15 +207,15 @@
         return;
       }
       list.innerHTML = posts.map(p => `
-        <div class="post-card" id="post-${p.id}">
-          <a href="news-post.html?id=${p.id}" class="post-title" style="display:block; text-decoration:none;">${p.title || 'Untitled'}</a>
+        <div class="post-card" id="post-${esc(p.id)}">
+          <a href="news-post.html?id=${esc(encodeURIComponent(p.id))}" class="post-title" style="display:block; text-decoration:none;">${esc(p.title || 'Untitled')}</a>
           <div class="post-meta">${formatDate(p.createdAt)}</div>
-          <div class="post-body">${p.body || ''}</div>
-          ${p.linkUrl ? `<div class="post-link"><a href="${p.linkUrl}" target="_blank" rel="noopener">${p.linkText || 'Read more'}</a></div>` : ''}
+          <div class="post-body">${esc(p.body)}</div>
+          ${p.linkUrl ? `<div class="post-link"><a href="${esc(safeUrl(p.linkUrl))}" target="_blank" rel="noopener">${esc(p.linkText || 'Read more')}</a></div>` : ''}
           ${isAdmin ? `
             <div class="post-admin">
-              <a href="add-news.html?edit=${p.id}" class="btn btn-default btn-xs">✏️ Edit</a>
-              <button class="btn btn-danger btn-xs" onclick="deletePost('${p.id}', '${(p.title||'').replace(/'/g,"\\'")}')">🗑 Delete</button>
+              <a href="add-news.html?edit=${esc(encodeURIComponent(p.id))}" class="btn btn-default btn-xs">✏️ Edit</a>
+              <button class="btn btn-danger btn-xs" data-id="${esc(p.id)}" data-title="${esc(p.title)}" onclick="deletePost(this.dataset.id, this.dataset.title)">🗑 Delete</button>
             </div>` : ''}
         </div>
       `).join('');

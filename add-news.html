@@ -143,6 +143,11 @@
     });
 
     // Live preview
+    // Show user-supplied text as text, never as HTML
+    function esc(v) {
+      return String(v ?? '').replace(/[&<>"'`\\]/g, c => '&#' + c.charCodeAt(0) + ';');
+    }
+    const safeUrl = u => /^(https?:\/\/|mailto:)/i.test(u || '') ? u : '#';
     function updatePreview() {
       const title   = document.getElementById('f-title')?.value.trim();
       const body    = document.getElementById('f-body')?.value.trim();
@@ -156,7 +161,7 @@
       document.getElementById('preview-body').textContent  = body  || '';
       document.getElementById('preview-date').textContent  = new Date().toLocaleDateString('en-US', { year:'numeric', month:'long', day:'numeric' });
       const linkEl = document.getElementById('preview-link');
-      linkEl.innerHTML = linkUrl ? `<a href="${linkUrl}" target="_blank">${linkTxt} →</a>` : '';
+      linkEl.innerHTML = linkUrl ? `<a href="${esc(safeUrl(linkUrl))}" target="_blank" rel="noopener">${esc(linkTxt)} →</a>` : '';
     }
 
     ['f-title','f-body','f-link-url','f-link-text'].forEach(id => {
@@ -287,6 +292,11 @@
       }
     };
 
+    // Show user-supplied text as text, never as HTML
+    function esc(v) {
+      return String(v ?? '').replace(/[&<>"'`\\]/g, c => '&#' + c.charCodeAt(0) + ';');
+    }
+    const safeUrl = u => /^(https?:\/\/|mailto:)/i.test(u || '') ? u : '#';
     function updatePreview() {
       const title   = document.getElementById('f-title')?.value.trim();
       const body    = document.getElementById('f-body')?.value.trim();
@@ -299,7 +309,7 @@
       document.getElementById('preview-body').textContent  = body  || '';
       document.getElementById('preview-date').textContent  = new Date().toLocaleDateString('en-US', { year:'numeric', month:'long', day:'numeric' });
       const linkEl = document.getElementById('preview-link');
-      linkEl.innerHTML = linkUrl ? `<a href="${linkUrl}" target="_blank">${linkTxt} →</a>` : '';
+      linkEl.innerHTML = linkUrl ? `<a href="${esc(safeUrl(linkUrl))}" target="_blank" rel="noopener">${esc(linkTxt)} →</a>` : '';
     }
   </script>
 

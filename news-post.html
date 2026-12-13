@@ -147,6 +147,12 @@
     const postId = new URLSearchParams(window.location.search).get('id');
     let postData = null;
 
+    // Show user-supplied text as text, never as HTML
+    function esc(v) {
+      return String(v ?? '').replace(/[&<>"'`\\]/g, c => '&#' + c.charCodeAt(0) + ';');
+    }
+    const safeUrl = u => /^(https?:\/\/|mailto:)/i.test(u || '') ? u : '#';
+
     function formatDate(ts) {
       if (!ts) return '';
       const d = ts.toDate ? ts.toDate() : new Date(ts);
@@ -168,7 +174,7 @@
 
         const linkEl = document.getElementById('post-link');
         if (postData.linkUrl) {
-          linkEl.innerHTML = `<a href="${postData.linkUrl}" target="_blank" rel="noopener">${postData.linkText || 'Read more'}</a>`;
+          linkEl.innerHTML = `<a href="${esc(safeUrl(postData.linkUrl))}" target="_blank" rel="noopener">${esc(postData.linkText || 'Read more')}</a>`;
         }
 
         document.getElementById('edit-btn').href = `add-news.html?edit=${postId}`;

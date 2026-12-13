@@ -454,7 +454,13 @@
       return JSON.parse(s);
     }
 
+    // Show user-supplied text as text, never as HTML
+    function esc(v) {
+      return String(v ?? '').replace(/[&<>"'`\\]/g, c => '&#' + c.charCodeAt(0) + ';');
+    }
+
     function stars(n, total = 5) {
+      n = Math.min(total, Math.max(0, Math.round(Number(n) || 0)));
       return '★'.repeat(n) + '☆'.repeat(total - n);
     }
 
@@ -518,13 +524,13 @@
     document.getElementById('r-hours').textContent = r.hours || '—';
 
     const urlEl = document.getElementById('r-url');
-    if (r.url) { urlEl.href = r.url; urlEl.textContent = r.url.replace(/^https?:\/\//, ''); }
+    if (/^https?:\/\//i.test(r.url || '')) { urlEl.href = r.url; urlEl.textContent = r.url.replace(/^https?:\/\//, ''); }
     else { urlEl.parentElement.style.display = 'none'; }
 
     // Tags
     const tagsEl = document.getElementById('r-tags');
     if (r.tags && r.tags.length) {
-      tagsEl.innerHTML = r.tags.map(t => `<span class="tag-chip">${t}</span>`).join('');
+      tagsEl.innerHTML = r.tags.map(t => `<span class="tag-chip">${esc(t)}</span>`).join('');
     }
 
     // ── Map ───────────────────────────────────────────────────────────
@@ -567,7 +573,7 @@
           );
           reviewSnaps = await getDocs(q2);
         } catch(e2) {
-          listEl.innerHTML = `<p style="color:red; font-size:13px;">Could not load reviews: ${e2.message}</p>`;
+          listEl.innerHTML = `<p style="color:red; font-size:13px;">Could not load reviews: ${esc(e2.message)}</p>`;
           return;
         }
       }
@@ -592,7 +598,7 @@
       if (rated.length) {
         const avg = rated.reduce((sum, rv) => sum + rv.rating, 0) / rated.length;
         const avgRounded = Math.round(avg * 10) / 10;
-        const fullStars = Math.round(avg);
+        const fullStars = Math.min(5, Math.max(0, Math.round(avg)));
         const starStr = '\u2605'.repeat(fullStars) + '\u2606'.repeat(5 - fullStars);
         document.getElementById('r-avg-rating').innerHTML =
           `<span style="color:#f0a500; font-size:18px; letter-spacing:2px;">${starStr}</span>` +
@@ -616,17 +622,17 @@
         const photoURL = rv.uid ? avatarCache[rv.uid] : null;
         const initials = (rv.username || 'A').charAt(0).toUpperCase();
         const avatarHtml = photoURL
-          ? `<div class="review-avatar"><img src="${photoURL}" alt="${initials}"></div>`
-          : `<div class="review-avatar">${initials}</div>`;
+          ? `<div class="review-avatar"><img src="${esc(photoURL)}" alt="${esc(initials)}"></div>`
+          : `<div class="review-avatar">${esc(initials)}</div>`;
 
         const nameLink = rv.uid
-          ? `<a class="reviewer" href="profile.html?user=${rv.uid}" style="color:#c0392b; text-decoration:none;">${rv.username || 'Anonymous'}</a>`
-          : `<span class="reviewer">${rv.username || 'Anonymous'}</span>`;
+          ? `<a class="reviewer" href="profile.html?user=${esc(encodeURIComponent(rv.uid))}" style="color:#c0392b; text-decoration:none;">${esc(rv.username || 'Anonymous')}</a>`
+          : `<span class="reviewer">${esc(rv.username || 'Anonymous')}</span>`;
 
         const canEdit = currentUser && (isAdmin || currentUser.uid === rv.uid);
         const editBtns = canEdit ? `
           <div class="review-edit-btns">
-            <button class="btn btn-default btn-xs" data-id="${rv._id}" data-rating="${rv.rating||0}" onclick="editReview(this)">✏️ Edit</button>
+            <button class="btn btn-default btn-xs" data-id="${esc(rv._id)}" data-rating="${Number(rv.rating) || 0}" onclick="editReview(this)">✏️ Edit</button>
             <button class="btn btn-danger btn-xs" onclick="deleteReview('${rv._id}')">🗑</button>
           </div>` : '';
         const div = document.createElement('div');
@@ -643,7 +649,7 @@
               <span class="review-date">${formatDate(rv.createdAt, rv.importedFrom)}</span>
             </div>
           </div>
-          <div class="review-text">${rv.text || ''}</div>
+          <div class="review-text" style="white-space:pre-line;">${esc(rv.text)}</div>
           ${editBtns}
         `;
         listEl.appendChild(div);
@@ -777,7 +783,6 @@
         document.getElementById('rv-rating').value = 0;
         highlightStars(0);
         await loadReviews();
-        await updateTopReviewersStats();
       } catch(e) {
         console.error('Review submit error:', e);
         statusEl.textContent = '❌ ' + e.message;
@@ -906,9 +911,9 @@
       }
       grid.innerHTML = photos.map((p, i) =>
         `<div style="position:relative;">
-          <img src="${p}" alt="Photo ${i+1}" style="width:100%;height:120px;object-fit:cover;border-radius:6px;cursor:pointer;"
-            onclick="window.open('${p}','_blank')">
-          ${isAdmin ? `<button onclick="deletePhoto('${p}')" style="position:absolute;top:4px;right:4px;background:rgba(0,0,0,0.6);color:#fff;border:none;border-radius:50%;width:22px;height:22px;font-size:12px;cursor:pointer;line-height:1;">✕</button>` : ''}
+          <img src="${esc(p)}" data-url="${esc(p)}" alt="Photo ${i+1}" style="width:100%;height:120px;object-fit:cover;border-radius:6px;cursor:pointer;"
+            onclick="if (/^https:/.test(this.dataset.url)) window.open(this.dataset.url,'_blank','noopener')">
+          ${isAdmin ? `<button data-url="${esc(p)}" onclick="deletePhoto(this.dataset.url)" style="position:absolute;top:4px;right:4px;background:rgba(0,0,0,0.6);color:#fff;border:none;border-radius:50%;width:22px;height:22px;font-size:12px;cursor:pointer;line-height:1;">✕</button>` : ''}
         </div>`
       ).join('') + (currentUser ? `<div class="photo-slot" style="cursor:pointer;font-size:13px;" onclick="openPhotoUpload()">📷<br><span style="font-size:10px;">Add photo</span></div>` : '');
     }
@@ -968,7 +973,7 @@
       editForm.innerHTML = `
         <div class="review-edit-stars" id="res-stars-${reviewId}">${starsHtml}</div>
         <input type="hidden" id="res-rating-${reviewId}" value="${currentRating}">
-        <textarea id="res-text-${reviewId}" class="form-control input-sm" rows="2" style="margin-bottom:8px;">${currentText}</textarea>
+        <textarea id="res-text-${reviewId}" class="form-control input-sm" rows="2" style="margin-bottom:8px;">${esc(currentText)}</textarea>
         <div class="review-edit-btns">
           <button class="btn btn-danger btn-xs" onclick="saveReview('${reviewId}')">Save</button>
           <button class="btn btn-default btn-xs" onclick="loadReviews()">Cancel</button>
@@ -1010,30 +1015,6 @@
       } catch(e) { statusEl.textContent = '❌ ' + e.message; }
     };
 
-    // ── Update top reviewers stats doc ───────────────────────────────
-    async function updateTopReviewersStats() {
-      try {
-        const snap = await getDocs(collection(db, 'reviews'));
-        const counts = {};
-        snap.forEach(d => {
-          const rv = d.data();
-          const key  = rv.uid || rv.username || 'Anonymous';
-          const name = rv.username || rv.uid || 'Anonymous';
-          if (name === 'Anonymous') return;
-          if (!counts[key]) counts[key] = { name, uid: rv.uid || null, count: 0 };
-          counts[key].count++;
-        });
-        const reviewers = Object.values(counts)
-          .sort((a, b) => b.count - a.count)
-          .slice(0, 5)
-          .map(({ name, uid, count }) => ({ name, uid: uid || null, count }));
-        await updateDoc(doc(db, 'stats', 'top_reviewers'), { reviewers }).catch(async () => {
-          const { setDoc } = await import('https://www.gstatic.com/firebasejs/10.11.0/firebase-firestore.js');
-          await setDoc(doc(db, 'stats', 'top_reviewers'), { reviewers });
-        });
-      } catch(e) { console.warn('Could not update top reviewers stats:', e); }
-    }
-
     window.deleteReview = async function(reviewId) {
       if (!confirm('Delete this review?')) return;
       try {
@@ -1046,7 +1027,6 @@
           reviewCount: count,
         });
         await loadReviews();
-        await updateTopReviewersStats();
       } catch(e) { alert('Delete failed: ' + e.message); }
     };
 

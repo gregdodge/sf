@@ -138,22 +138,6 @@
     </div>
   </nav>
 
-  <!-- Firebase Config Panel (shown until configured) -->
-  <div id="config-panel" class="container">
-    <h5>⚙️ Firebase Configuration Required</h5>
-    <p style="font-size:13px; margin-bottom:10px;">Paste your Firebase config JSON to connect this form to your database. This only needs to be done once — after saving it will be remembered in this session.</p>
-    <textarea id="config-input" class="form-control" rows="7" placeholder='{
-  "apiKey": "AIzaSy...",
-  "authDomain": "your-app.firebaseapp.com",
-  "projectId": "your-project-id",
-  "storageBucket": "your-app.appspot.com",
-  "messagingSenderId": "123456789",
-  "appId": "1:123456789:web:abcdef"
-}'></textarea>
-    <button class="btn btn-danger btn-sm" style="margin-top:10px;" onclick="saveConfig()">Save Config</button>
-    <span id="config-status" style="margin-left:10px; font-size:13px;"></span>
-  </div>
-
   <!-- Add Restaurant Form -->
   <div class="form-card container">
     <h3>Couldn't find your restaurant? Add it please!</h3>
@@ -193,7 +177,7 @@
 
     <div class="form-group">
       <label>Website</label>
-      <input type="url" id="f-url" class="form-control" value="http://" placeholder="e.g. https://tonyspizzanapoletana.com">
+      <input type="url" id="f-url" class="form-control" placeholder="e.g. https://tonyspizzanapoletana.com">
     </div>
 
     <div class="form-group">
@@ -227,45 +211,25 @@
     // ── Firebase setup ──────────────────────────────────────────────────
     let db = null;
 
-    window.saveConfig = async function() {
-      const raw = document.getElementById('config-input').value.trim();
-      const statusEl = document.getElementById('config-status');
-      let config;
-      try {
-        let jsonStr = raw;
-        jsonStr = jsonStr.replace(/^(const|let|var)\s+\w+\s*=\s*/, '').replace(/;?\s*$/, '');
-        jsonStr = jsonStr.replace(/([{,]\s*)([a-zA-Z_]\w*)\s*:/g, '$1"$2":');
-        jsonStr = jsonStr.replace(/[\u201C\u201D]/g, '"').replace(/[\u2018\u2019]/g, "'");
-        config = JSON.parse(jsonStr);
-      } catch(e) {
-        statusEl.textContent = '❌ Could not parse config — paste the firebaseConfig object from your Firebase console.';
-        statusEl.style.color = 'red';
-        return;
-      }
-      try {
-        const { initializeApp, getApps } = await import('https://www.gstatic.com/firebasejs/10.11.0/firebase-app.js');
-        const { getFirestore } = await import('https://www.gstatic.com/firebasejs/10.11.0/firebase-firestore.js');
-        const apps = getApps();
-        const app = apps.length ? apps[0] : initializeApp(config);
-        db = getFirestore(app);
-        sessionStorage.setItem('sf-firebase-config', raw);
-        document.getElementById('config-panel').classList.add('hidden');
-        statusEl.textContent = '✅ Connected!';
-      } catch(e) {
-        statusEl.textContent = '❌ ' + e.message;
-        statusEl.style.color = 'red';
-      }
+    const { initializeApp, getApps } = await import('https://www.gstatic.com/firebasejs/10.11.0/firebase-app.js');
+    const { getFirestore } = await import('https://www.gstatic.com/firebasejs/10.11.0/firebase-firestore.js');
+    const firebaseConfig = {
+      apiKey: "AIzaSyB-5Bz4rpHehUbxX7kP__-ap0xSuSdwZ0E",
+      authDomain: "slicefinder-afd7f.firebaseapp.com",
+      projectId: "slicefinder-afd7f",
+      storageBucket: "slicefinder-afd7f.firebasestorage.app",
+      messagingSenderId: "103165329059",
+      appId: "1:103165329059:web:721f516c20d701ebe98916"
     };
-
-    // Auto-load config from session if available
-    const saved = sessionStorage.getItem('sf-firebase-config');
-    if (saved) {
-      document.getElementById('config-input').value = saved;
-      window.saveConfig();
-    }
+    db = getFirestore(getApps().length ? getApps()[0] : initializeApp(firebaseConfig));
 
     // ── Tag chip UI ─────────────────────────────────────────────────────
     const tags = [];
+
+    // Show user-supplied text as text, never as HTML
+    function esc(v) {
+      return String(v ?? '').replace(/[&<>"'`\\]/g, c => '&#' + c.charCodeAt(0) + ';');
+    }
 
     function renderTags() {
       const wrap = document.getElementById('tag-wrap');
@@ -274,7 +238,7 @@
       tags.forEach((tag, i) => {
         const chip = document.createElement('span');
         chip.className = 'tag-chip';
-        chip.innerHTML = `${tag} <button type="button" onclick="removeTag(${i})">&times;</button>`;
+        chip.innerHTML = `${esc(tag)} <button type="button" onclick="removeTag(${i})">&times;</button>`;
         wrap.insertBefore(chip, input);
       });
     }
@@ -358,7 +322,8 @@
         zip,
         phone:  document.getElementById('f-phone').value.trim() || null,
         hours:  document.getElementById('f-hours').value.trim() || null,
-        url:    document.getElementById('f-url').value.trim() || null,
+        url:    /^https?:\/\/[^\/\s]+\./i.test(document.getElementById('f-url').value.trim())
+                ? document.getElementById('f-url').value.trim() : null,
         tags:   [...tags],
         lat:    coords ? coords.lat : null,
         lng:    coords ? coords.lng : null,
@@ -400,7 +365,7 @@
   </script>
 
   <script type="module">
-    import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.11.0/firebase-app.js';
+    import { initializeApp, getApps } from 'https://www.gstatic.com/firebasejs/10.11.0/firebase-app.js';
     import { getAuth, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.11.0/firebase-auth.js';
     const firebaseConfig = {
       apiKey: "AIzaSyB-5Bz4rpHehUbxX7kP__-ap0xSuSdwZ0E",
@@ -410,7 +375,7 @@
       messagingSenderId: "103165329059",
       appId: "1:103165329059:web:721f516c20d701ebe98916"
     };
-    const app = initializeApp(firebaseConfig);
+    const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
     const auth = getAuth(app);
     onAuthStateChanged(auth, (user) => {
       const btn = document.getElementById('nav-auth-btn');

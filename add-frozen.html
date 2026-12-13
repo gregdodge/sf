@@ -172,6 +172,7 @@
     document.addEventListener('DOMContentLoaded', () => {
       document.getElementById('f-name').addEventListener('input', function() {
         const slugEl = document.getElementById('f-slug');
+        if (!slugEl) return;
         if (!slugEl._manuallyEdited) {
           slugEl.value = this.value.toLowerCase()
             .replace(/[^a-z0-9\s-]/g, '')
@@ -180,7 +181,7 @@
             .replace(/^-|-$/g, '');
         }
       });
-      document.getElementById('f-slug').addEventListener('input', function() {
+      document.getElementById('f-slug')?.addEventListener('input', function() {
         this._manuallyEdited = true;
       });
     });
@@ -246,21 +247,27 @@
     // ── Tag chip UI ─────────────────────────────────────────────────────
     const tags = [];
 
+    // Show user-supplied text as text, never as HTML
+    function esc(v) {
+      return String(v ?? '').replace(/[&<>"'`\\]/g, c => '&#' + c.charCodeAt(0) + ';');
+    }
+
     function renderTags() {
       const wrap  = document.getElementById('tag-wrap');
       const input = document.getElementById('tag-input');
+      if (!wrap) return;
       wrap.querySelectorAll('.tag-chip').forEach(c => c.remove());
       tags.forEach((tag, i) => {
         const chip = document.createElement('span');
         chip.className = 'tag-chip';
-        chip.innerHTML = `${tag} <button type="button" onclick="removeTag(${i})">&times;</button>`;
+        chip.innerHTML = `${esc(tag)} <button type="button" onclick="removeTag(${i})">&times;</button>`;
         wrap.insertBefore(chip, input);
       });
     }
 
     window.removeTag = function(i) { tags.splice(i, 1); renderTags(); };
 
-    document.getElementById('tag-input').addEventListener('keydown', function(e) {
+    document.getElementById('tag-input')?.addEventListener('keydown', function(e) {
       if (e.key === 'Enter' || e.key === ',') {
         e.preventDefault();
         const val = this.value.replace(/,/g, '').trim();
@@ -278,7 +285,8 @@
       const btn      = document.getElementById('submit-btn');
 
       const name = document.getElementById('f-name').value.trim();
-      const slug = document.getElementById('f-slug').value.trim();
+      const slug = document.getElementById('f-slug')?.value.trim() ||
+        name.toLowerCase().replace(/[^a-z0-9\s-]/g, '').trim().replace(/[\s-]+/g, '-');
 
       if (!name) {
         statusEl.textContent = '❌ Product name is required.';
@@ -293,7 +301,7 @@
 
       // Flush pending tag
       const tagInput = document.getElementById('tag-input');
-      const pending  = tagInput.value.replace(/,/g, '').trim();
+      const pending  = (tagInput?.value || '').replace(/,/g, '').trim();
       if (pending && !tags.includes(pending)) { tags.push(pending); tagInput.value = ''; renderTags(); }
 
       btn.disabled    = true;
@@ -304,7 +312,7 @@
         const ref = await addDoc(collection(db, 'frozen_pizzas'), {
           name,
           slug,
-          brand:       document.getElementById('f-brand').value.trim() || null,
+          brand:       document.getElementById('f-brand')?.value.trim() || null,
           description: document.getElementById('f-description').value.trim() || null,
           tags:        [...tags],
           avgRating:   null,
@@ -313,14 +321,16 @@
           addedBy:     currentUser.uid,
         });
 
-        statusEl.innerHTML = `✅ "${name}" added! <a href="frozen.html" style="color:#c0392b;font-weight:bold;">View on Frozen Pizza page →</a>`;
+        statusEl.innerHTML = `✅ "${esc(name)}" added! <a href="frozen.html" style="color:#c0392b;font-weight:bold;">View on Frozen Pizza page →</a>`;
         statusEl.style.color = 'green';
 
         // Clear form
         ['f-name','f-brand','f-description','f-slug'].forEach(id => {
-          document.getElementById(id).value = '';
+          const el = document.getElementById(id);
+          if (el) el.value = '';
         });
-        document.getElementById('f-slug')._manuallyEdited = false;
+        const slugEl = document.getElementById('f-slug');
+        if (slugEl) slugEl._manuallyEdited = false;
         tags.length = 0;
         renderTags();
 
