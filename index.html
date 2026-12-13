@@ -528,7 +528,7 @@ if (navigator.geolocation) {
  <!-- ── Firebase: load restaurants near a location ──────────────── -->
  <script type="module">
    import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.11.0/firebase-app.js';
-   import { getFirestore, collection, getDocs, getDoc, doc, query, where, orderBy, limit, addDoc, serverTimestamp } from 'https://www.gstatic.com/firebasejs/10.11.0/firebase-firestore.js';
+   import { getFirestore, collection, getDocs, getDoc, doc, query, where, orderBy, limit, addDoc, serverTimestamp, Timestamp } from 'https://www.gstatic.com/firebasejs/10.11.0/firebase-firestore.js';
 
 
    const firebaseConfig = {
@@ -753,8 +753,7 @@ if (navigator.geolocation) {
    }
 
 
-   window.loadRestaurantsNear = async function(lat, lng) {
-     setSlicesCount('Searching…');
+   async function loadFromFirestore(lat, lng) {
      const cached = getCachedRestaurants(lat, lng);
      if (cached) { renderRestaurants(cached); return; }
      try {
@@ -783,6 +782,48 @@ if (navigator.geolocation) {
        setSlicesCount('Could not load restaurants');
        console.error('Firestore error:', e);
      }
+   }
+
+   // ── Map pins come from map-data.json (made by export-map.js) ──────
+   // so browsing the map costs almost no Firestore reads.
+   let mapList;
+   function loadMapList() {
+     mapList ||= (async () => {
+       const res = await fetch('map-data.json', { cache: 'no-cache' });
+       if (!res.ok) throw new Error('map-data.json: ' + res.status);
+       const file = await res.json();
+       const byId = new Map(file.rows.map(
+         ([id, name, lat, lng, avgRating, reviewCount, address, city, tags, hours, added]) =>
+           [id, { name, lat, lng, avgRating, reviewCount, address, city, tags, hours,
+                  createdAt: added ? { toMillis: () => added } : null }]));
+       try { // spots added since the file was made (1 read when there are none)
+         const fresh = await getDocs(query(collection(db, 'restaurants'),
+           where('createdAt', '>', Timestamp.fromMillis(file.generatedAt)), limit(100)));
+         fresh.forEach(d => byId.set(d.id, { ...d.data(), isNew: true }));
+       } catch(e) { console.warn('Could not check for new spots:', e.message); }
+       return [...byId].map(([id, data]) => ({ id, data }));
+     })();
+     return mapList;
+   }
+
+   let searchNumber = 0;
+   window.loadRestaurantsNear = async function(lat, lng) {
+     setSlicesCount('Searching…');
+     const mine = ++searchNumber;
+     let all;
+     try {
+       all = await loadMapList();
+     } catch(e) {
+       console.warn('Using Firestore for the map:', e.message);
+       return loadFromFirestore(lat, lng);
+     }
+     if (mine !== searchNumber) return; // a newer search has started
+     const near = all.filter(({ data: r }) => r.lat && r.lng &&
+       Math.abs(r.lat - lat) <= RADIUS && Math.abs(r.lng - lng) <= RADIUS);
+     // new spots first, so the 300 cap never hides them
+     near.sort((a, b) => (b.data.isNew ? 1 : 0) - (a.data.isNew ? 1 : 0) ||
+       (b.data.avgRating || 0) - (a.data.avgRating || 0));
+     renderRestaurants(near.slice(0, 300));
    };
 
    // ── Contact form ──────────────────────────────────────────────────
