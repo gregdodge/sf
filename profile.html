@@ -414,10 +414,10 @@
       return div;
     }
 
-    async function showReviews(uid, emptyText) {
+    async function showReviews(who, emptyText, field = 'uid') {
       const listEl = document.getElementById('my-reviews-list');
       const badge = document.getElementById('badge-reviews');
-      const mine = [collection(db, 'reviews'), where('uid', '==', uid)];
+      const mine = [collection(db, 'reviews'), where(field, '==', who)];
       const more = document.createElement('button');
       more.className = 'btn btn-default';
       more.textContent = 'Show more reviews';
@@ -541,9 +541,22 @@
     };
 
     // ── Auth state ───────────────────────────────────────────────────
-    const viewingUid = new URLSearchParams(window.location.search).get('user');
+    async function showFriendlyAddress(path) {
+      try {
+        const res = await fetch(path, { method: 'HEAD' });
+        if (!res.ok) return;
+        const base = document.createElement('base');   // keeps links like index.html working
+        base.href = new URL('.', location.href).href;
+        document.head.prepend(base);
+        document.querySelectorAll('a[href="#"]').forEach(a => a.setAttribute('href', 'javascript:void(0)'));
+        history.replaceState(null, '', path);
+      } catch (e) {}
+    }
 
-    if (viewingUid) {
+    const viewingUid = window.SF_PAGE?.uid || new URLSearchParams(window.location.search).get('user');
+    const viewingName = window.SF_PAGE?.username; // a reviewer who has not signed up yet
+
+    if (viewingUid || viewingName) {
       // ── Public profile view ────────────────────────────────────────
       document.getElementById('auth-gate').style.display = 'none';
       document.getElementById('profile-content').style.display = 'block';
@@ -555,8 +568,9 @@
       });
 
       try {
-        const userSnap = await getDoc(doc(db, 'users', viewingUid));
-        const userData = userSnap.exists() ? userSnap.data() : {};
+        const userSnap = viewingUid ? await getDoc(doc(db, 'users', viewingUid)) : null;
+        const userData = userSnap ? (userSnap.exists() ? userSnap.data() : {}) : { displayName: viewingName };
+        if (!window.SF_PAGE && userData.slug) showFriendlyAddress('person/' + encodeURIComponent(userData.slug));
         const displayName = userData.displayName || 'SliceFinder User';
 
         // Update page title, nav, and tab label to show the user's name
@@ -576,7 +590,8 @@
         document.getElementById('profile-email').textContent = '';
 
         document.getElementById('badge-favs').closest('.profile-badge').style.display = 'none';
-        await showReviews(viewingUid, 'No reviews yet.');
+        if (viewingUid) await showReviews(viewingUid, 'No reviews yet.');
+        else await showReviews(viewingName, 'No reviews yet.', 'username');
       } catch(e) {
         console.error('Public profile error:', e);
       }

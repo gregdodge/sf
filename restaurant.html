@@ -246,7 +246,19 @@
     // ── Get restaurant ID from URL ────────────────────────────────────
     const params = new URLSearchParams(window.location.search);
     let restaurantData = {};
-    const restaurantId = params.get('id');
+    const restaurantId = window.SF_PAGE?.id || params.get('id');
+
+    async function showFriendlyAddress(path) {
+      try {
+        const res = await fetch(path, { method: 'HEAD' });
+        if (!res.ok) return;
+        const base = document.createElement('base');   // keeps links like index.html working
+        base.href = new URL('.', location.href).href;
+        document.head.prepend(base);
+        document.querySelectorAll('a[href="#"]').forEach(a => a.setAttribute('href', 'javascript:void(0)'));
+        history.replaceState(null, '', path);
+      } catch (e) {}
+    }
     let currentUser = null;
     let isAdmin = false;
     if (!restaurantId) {
@@ -269,6 +281,7 @@
     document.title = r.name + ' – SliceFinder';
     document.getElementById('r-name').textContent = r.name;
     restaurantData = r; // store for edit form
+    if (!window.SF_PAGE && r.slug) showFriendlyAddress('restaurants/' + encodeURIComponent(r.slug));
 
     const fullAddress = [r.address, r.city, r.state, r.zip].filter(Boolean).join(', ');
     document.getElementById('r-address').textContent = fullAddress || '—';
