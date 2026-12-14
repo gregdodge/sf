@@ -585,6 +585,12 @@
 
     if (viewingUid || viewingName) {
       // ── Public profile view ────────────────────────────────────────
+      // Top right shows whoever is signed in, not the person being viewed
+      onAuthStateChanged(auth, (user) => {
+        const navBtn = document.getElementById('nav-auth-btn');
+        navBtn.textContent = user ? (user.displayName || 'My Profile') : 'Login';
+        navBtn.setAttribute('href', 'profile.html');
+      });
       document.getElementById('auth-gate').style.display = 'none';
       document.getElementById('profile-content').style.display = 'block';
 
