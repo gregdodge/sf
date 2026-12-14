@@ -1865,7 +1865,7 @@ html:where(.pg-admin),
   height: 50px;
   padding: 0;
   margin: 0 12px 0 6px;
-  background: url(images/logo-v2.png) center / 156px 48px no-repeat;
+  background: url(images/logo-v2.png) center / 156px 48px no-repeat;  /* use logo.png for logo with Find Your Slice */
   font-size: 0;   /* hides the word but keeps it for screen readers */
 }
 @media (max-width:767px) {
