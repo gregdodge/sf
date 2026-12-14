@@ -335,7 +335,7 @@ html:where(.pg-add-restaurant, .pg-add-frozen),
   flex-shrink: 0;
 }
 :where(.pg-index) #slices-header {
-  background-color: #da251d;  /* OLD = #c0392b */
+  background-color: #c0392b;  /* Logo color match = #da251d */
   color: #fff;
   font-family: 'Alfa Slab One',serif;
   font-size: 18px;
