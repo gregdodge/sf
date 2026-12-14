@@ -1,8 +1,8 @@
 /**
  * SliceFinder: runs on GitHub each time you upload (see .github/workflows/static.yml).
  * Copies the site into _site/ and adds one small page per restaurant and person:
- *   /restaurants/<slug>   /person/<slug>
- * You keep editing restaurant.html and profile.html as usual.
+ *   /restaurants/<slug>   /person/<slug>   /frozen/<slug>
+ * You keep editing restaurant.html, profile.html and frozen.html as usual.
  */
 const fs = require('fs'), path = require('path');
 const OUT = '_site';
@@ -47,5 +47,10 @@ for (const [id, slug, name, city] of data.restaurants) {
 for (const [slug, name, uid, aliases] of data.people) {
   const html = profile({ title: `${name} – SliceFinder`, description: `Pizza reviews by ${name} on SliceFinder.`, path: `person/${slug}`, data: uid ? { uid } : { username: name } });
   [slug, ...aliases].forEach(s => write('person', s, html));
+}
+fs.mkdirSync(`${OUT}/frozen`);
+const frozen = template('frozen');
+for (const [id, slug, name] of data.frozen || []) {
+  write('frozen', slug, frozen({ title: `${name} – SliceFinder`, description: `Reviews and ratings for ${name} on SliceFinder.`, path: `frozen/${slug}`, data: { pizza: id } }));
 }
 console.log(`Built ${count} friendly pages.`);

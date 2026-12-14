@@ -203,6 +203,13 @@
     let allPizzas    = [];
     let currentPizza = null;
     let listScroll   = 0;
+
+    // Pin links to the site's folder, so they keep working when the address bar changes
+    const SITE = window.SF_PAGE ? document.baseURI : new URL('.', location.href).href;
+    const LIST_URL = new URL('frozen.html', SITE).href;
+    const base = document.querySelector('base') || document.head.appendChild(document.createElement('base'));
+    base.href = SITE;
+    document.querySelectorAll('a[href="#"]:not([onclick])').forEach(a => a.setAttribute('href', 'javascript:void(0)'));
     let selectedRating = 0;
 
     // ── Auth state ──────────────────────────────────────────────────────
@@ -257,9 +264,9 @@
         sortList('rating');
         renderTopRated();
         // Opened with ?pizza=… (a reload or shared link): show it, with the list one step back
-        const linked = new URLSearchParams(location.search).get('pizza');
+        const linked = window.SF_PAGE?.pizza || new URLSearchParams(location.search).get('pizza');
         if (linked) {
-          if (history.state?.pizza !== linked) history.replaceState(null, '', location.pathname);
+          if (history.state?.pizza !== linked) history.replaceState(null, '', LIST_URL);
           showDetail(linked);
         }
         document.getElementById('frozen-count').textContent =
@@ -336,9 +343,10 @@
       // Give each pizza its own history entry, so the browser's Back button returns to the list
       if (history.state?.pizza !== id) {
         listScroll = window.scrollY;
-        history.pushState({ pizza: id }, '', '?pizza=' + encodeURIComponent(id));
+        history.pushState({ pizza: id }, '', LIST_URL + '?pizza=' + encodeURIComponent(id));
         window.scrollTo(0, 0);
       }
+      showFriendlyAddress(pizza);
 
       document.getElementById('detail-name').textContent = pizza.name || '';
       const full = pizza.avgRating ? Math.round(pizza.avgRating) : 0;
@@ -432,6 +440,16 @@
       if (history.state?.pizza) history.back();
       else showList();
     };
+
+    // Swaps in the friendly address, but only once that page has been published
+    async function showFriendlyAddress(pizza) {
+      if (!pizza.slug) return;
+      const url = new URL('frozen/' + encodeURIComponent(pizza.slug), SITE).href;
+      try {
+        const res = await fetch(url, { method: 'HEAD' });
+        if (res.ok && history.state?.pizza === pizza.id) history.replaceState({ pizza: pizza.id }, '', url);
+      } catch (e) {}
+    }
 
     history.scrollRestoration = 'manual';
     window.addEventListener('popstate', e => {
@@ -551,7 +569,7 @@
       try {
         await deleteDoc(doc(db, 'frozen_pizzas', currentPizza.id));
         allPizzas = allPizzas.filter(p => p.id !== currentPizza.id);
-        history.replaceState(null, '', location.pathname);
+        history.replaceState(null, '', LIST_URL);
         showList();
         applyFilterSort();
       } catch(e) { alert('Delete failed: ' + e.message); }
