@@ -7,7 +7,7 @@
   <title>SliceFinder – Restaurant</title>
   <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Alfa%20Slab%20One">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=2">
 </head>
 <body>
 
@@ -396,10 +396,8 @@
 
         const canEdit = currentUser && (isAdmin || currentUser.uid === rv.uid);
         const editBtns = canEdit ? `
-          <div class="review-edit-btns">
-            <button class="btn btn-default btn-xs" data-id="${esc(rv._id)}" data-rating="${Number(rv.rating) || 0}" onclick="editReview(this)">✏️ Edit</button>
-            <button class="btn btn-danger btn-xs" onclick="deleteReview('${rv._id}')">🗑</button>
-          </div>` : '';
+            <button type="button" class="review-action" data-id="${esc(rv._id)}" data-rating="${Number(rv.rating) || 0}" onclick="editReview(this)">Edit</button>
+            <button type="button" class="review-action" onclick="deleteReview('${rv._id}')">Delete</button>` : '';
         const div = document.createElement('div');
         div.className = 'review-card';
         div.id = 'rv-' + rv._id;
@@ -415,12 +413,14 @@
             </div>
           </div>
           <div class="review-text" style="white-space:pre-line;">${esc(rv.text)}</div>
-          ${editBtns}
+          <div class="review-actions">${editBtns}</div>
         `;
         listEl.appendChild(div);
       });
       await showComments();
     }
+
+    window.loadReviews = loadReviews; // the edit form's Cancel button needs this
 
     // ── Comments on reviews ───────────────────────────────────────────
     // One query fetches every comment for this restaurant, once per page view
@@ -453,10 +453,12 @@
         });
         const toggle = document.createElement('button');
         toggle.type = 'button';
-        toggle.className = 'comment-toggle';
+        toggle.className = 'review-action comment-toggle';
         toggle.textContent = '💬 Comment';
         toggle.addEventListener('click', () => openCommentForm(box, toggle, reviewId));
-        box.appendChild(toggle);
+        const actions = card.querySelector('.review-actions');
+        actions.querySelector('.comment-toggle')?.remove();
+        actions.prepend(toggle);
         card.querySelector('.comments')?.remove();
         card.appendChild(box);
       });
