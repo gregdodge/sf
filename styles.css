@@ -1858,3 +1858,16 @@ html:where(.pg-admin),
 :where(.pg-restaurant) .review-card span.reviewer { color: #999; }
 :where(.pg-frozen) .review-user { color: #999; }
 :where(.pg-index) #top-reviewers-list span:not(.badge) { color: #999; }
+
+/* ===== logo image in place of the text, every page ===== */
+.navbar .navbar-header .navbar-brand {
+  width: 130px;
+  height: 50px;
+  padding: 0;
+  margin: 0 12px 0 6px;
+  background: url(images/logo.png) center / 130px 40px no-repeat;
+  font-size: 0;   /* hides the word but keeps it for screen readers */
+}
+@media (max-width:767px) {
+  .navbar .navbar-header .navbar-brand { margin-left: 14px; }
+}
