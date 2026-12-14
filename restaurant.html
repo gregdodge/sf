@@ -419,6 +419,92 @@
         `;
         listEl.appendChild(div);
       });
+      await showComments();
+    }
+
+    // ── Comments on reviews ───────────────────────────────────────────
+    // One query fetches every comment for this restaurant, once per page view
+    let commentsRequest = null;
+    function getComments() {
+      commentsRequest ||= getDocs(query(collection(db, 'comments'), where('restaurantId', '==', restaurantId)))
+        .then(snap => snap.docs.map(d => ({ id: d.id, ...d.data() })))
+        .catch(e => { console.warn('Could not load comments:', e.message); commentsRequest = null; return []; });
+      return commentsRequest;
+    }
+
+    async function showComments() {
+      const all = await getComments();
+      const time = c => c.createdAt?.toMillis ? c.createdAt.toMillis() : Date.now();
+      document.querySelectorAll('#reviews-list .review-card').forEach(card => {
+        const reviewId = card.id.slice(3); // ids look like rv-<reviewId>
+        const box = document.createElement('div');
+        box.className = 'comments';
+        all.filter(c => c.reviewId === reviewId).sort((a, b) => time(a) - time(b)).forEach(c => {
+          const canDelete = currentUser && (isAdmin || currentUser.uid === c.uid);
+          const row = document.createElement('div');
+          row.className = 'comment';
+          row.innerHTML = `
+            <a class="comment-user" href="profile.html?user=${esc(encodeURIComponent(c.uid))}">${esc(c.username || 'Anonymous')}</a>
+            <span class="comment-date">${c.createdAt ? formatDate(c.createdAt) : 'just now'}</span>
+            ${canDelete ? '<button type="button" class="comment-delete" title="Delete comment">✕</button>' : ''}
+            <div class="comment-text">${esc(c.text)}</div>`;
+          row.querySelector('.comment-delete')?.addEventListener('click', () => removeComment(c.id));
+          box.appendChild(row);
+        });
+        const toggle = document.createElement('button');
+        toggle.type = 'button';
+        toggle.className = 'comment-toggle';
+        toggle.textContent = '💬 Comment';
+        toggle.addEventListener('click', () => openCommentForm(box, toggle, reviewId));
+        box.appendChild(toggle);
+        card.querySelector('.comments')?.remove();
+        card.appendChild(box);
+      });
+    }
+
+    function openCommentForm(box, toggle, reviewId) {
+      if (!currentUser) { window.location.href = 'profile.html'; return; }
+      const form = document.createElement('form');
+      form.className = 'comment-form';
+      form.innerHTML = `
+        <textarea class="form-control input-sm" rows="2" maxlength="1000" placeholder="Write a comment…"></textarea>
+        <button type="submit" class="btn btn-danger btn-xs">Post</button>
+        <button type="button" class="btn btn-default btn-xs">Cancel</button>
+        <span class="comment-status"></span>`;
+      const [post, cancel] = form.querySelectorAll('button');
+      const input = form.querySelector('textarea');
+      cancel.addEventListener('click', () => { form.remove(); toggle.style.display = ''; });
+      form.addEventListener('submit', async e => {
+        e.preventDefault();
+        const text = input.value.trim();
+        if (!text) return;
+        post.disabled = true;
+        const comment = { reviewId, restaurantId, uid: currentUser.uid,
+          username: currentUser.displayName || currentUser.email.split('@')[0], text };
+        try {
+          const all = await getComments();
+          const ref = await addDoc(collection(db, 'comments'), { ...comment, createdAt: serverTimestamp() });
+          const now = Date.now();
+          all.push({ id: ref.id, ...comment, createdAt: { toMillis: () => now, toDate: () => new Date(now) } });
+          await showComments();
+        } catch(err) {
+          post.disabled = false;
+          form.querySelector('.comment-status').textContent = 'Could not post: ' + err.message;
+        }
+      });
+      toggle.style.display = 'none';
+      box.appendChild(form);
+      input.focus();
+    }
+
+    async function removeComment(id) {
+      if (!confirm('Delete this comment?')) return;
+      try {
+        await deleteDoc(doc(db, 'comments', id));
+        const all = await getComments();
+        all.splice(all.findIndex(c => c.id === id), 1);
+        await showComments();
+      } catch(e) { alert('Could not delete: ' + e.message); }
     }
 
     await loadReviews();
@@ -747,7 +833,7 @@
       // Replace card content below the header
       const existingForm = card.querySelector('.review-edit-form');
       if (existingForm) existingForm.remove();
-      card.appendChild(editForm);
+      card.insertBefore(editForm, card.querySelector('.comments'));
     };
 
     window.setReviewEditStar = function(el, reviewId) {
