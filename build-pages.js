@@ -3,6 +3,8 @@
  * Copies the site into _site/ and adds one small page per restaurant and person:
  *   /restaurants/<slug>   /person/<slug>   /frozen/<slug>
  * You keep editing restaurant.html, profile.html and frozen.html as usual.
+ *
+ * It also adds Google Analytics (and a footer note about it) to every public page.
  */
 const fs = require('fs'), path = require('path');
 const OUT = '_site';
@@ -11,10 +13,28 @@ const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const json = v => JSON.stringify(v).replace(/</g, '\\u003c');
 const SAFE = /^[A-Za-z0-9_-]{1,100}$/;
 
+// ── Traffic stats ────────────────────────────────────────────────
+const GA_ID = 'G-ZSYWDS6MQT';
+const NOT_COUNTED = new Set(['admin.html', 'fonts.html', 'sohungrysoscared.html']);
+const GA_TAG = `  <script async src="https://www.googletagmanager.com/gtag/js?id=${GA_ID}"></script>
+  <script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', '${GA_ID}');</script>
+`;
+const NOTE = '<p style="font-size:11px;opacity:.7;margin:0;">We use Google Analytics cookies to see how the site is used.</p>';
+function addAnalytics(dir) {
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const file = path.join(dir, entry.name);
+    if (entry.isDirectory()) addAnalytics(file);
+    else if (entry.name.endsWith('.html') && !(dir === OUT && NOT_COUNTED.has(entry.name))) {
+      const html = fs.readFileSync(file, 'utf8');
+      fs.writeFileSync(file, html.replace('</head>', () => GA_TAG + '</head>').replace('</footer>', () => NOTE + '</footer>'));
+    }
+  }
+}
+
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT);
 for (const f of fs.readdirSync('.')) if (!SKIP.has(f)) fs.cpSync(f, path.join(OUT, f), { recursive: true });
-if (!fs.existsSync('pages.json')) { console.log('No pages.json yet: copied the site as it is.'); process.exit(0); }
+if (!fs.existsSync('pages.json')) { addAnalytics(OUT); console.log('No pages.json yet: copied the site as it is.'); process.exit(0); }
 
 // Turns restaurant.html / profile.html into a light template that loads its code from one shared file
 function template(name) {
@@ -53,4 +73,5 @@ const frozen = template('frozen');
 for (const [id, slug, name] of data.frozen || []) {
   write('frozen', slug, frozen({ title: `${name} – SliceFinder`, description: `Reviews and ratings for ${name} on SliceFinder.`, path: `frozen/${slug}`, data: { pizza: id } }));
 }
+addAnalytics(OUT);
 console.log(`Built ${count} friendly pages.`);
