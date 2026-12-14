@@ -1892,7 +1892,7 @@ html:where(.pg-admin),
     content: "Drag to move \00B7  Pinch to zoom \00B7  Then tap \201CRedo search\201D";
     display: block;
     text-align: center;
-    font-size: 12px;
+    font-size: 14px;
     color: #666;
     padding-top: 4px;
   }
