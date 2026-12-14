@@ -69,7 +69,7 @@
           </div>
           <div style="margin-top:12px; padding:12px; background:#fff8f0; border-radius:6px; border:1px solid #ffe0b2; font-size:12px; color:#888; text-align:left;">
             🍕 <strong style="color:#c0392b;">Returning from the old SliceFinder?</strong><br>
-            Old passwords didn't carry over. <a href="#" onclick="switchTab('signup'); return false;" style="color:#c0392b; font-weight:bold;">Create an account</a> with your old email address and click the verification link we email you. Your reviews will be restored within 48 hours.
+            Old passwords didn't carry over. <a href="#" onclick="switchTab('signup'); return false;" style="color:#c0392b; font-weight:bold;">Create an account</a> with your old email address and click the verification link we email you. Then sign in (or refresh your profile) and your old reviews will be there.
           </div>
         </div>
       </div>
@@ -88,7 +88,7 @@
           <button class="btn btn-danger btn-block btn-sm" onclick="signUpEmail()">Create Account</button>
           <div style="margin-top:16px; padding:12px; background:#fff8f0; border-radius:6px; border:1px solid #ffe0b2; font-size:12px; color:#888; text-align:left;">
             🍕 <strong style="color:#c0392b;">Returning from the old SliceFinder?</strong><br>
-            Sign up with your old email address and click the verification link we email you. Your reviews will be restored within 48 hours.
+            Sign up with your old email address and click the verification link we email you. Then sign in (or refresh your profile) and your old reviews will be there.
           </div>
         </div>
       </div>
@@ -528,6 +528,29 @@
       }
     }
 
+    // ── Old SliceFinder reviews ──────────────────────────────────────
+    // A Cloud Function matches the verified email to old reviews; the list never reaches the browser
+    async function restoreOldReviews(user) {
+      let result;
+      try {
+        const { getFunctions, httpsCallable } = await import('https://www.gstatic.com/firebasejs/10.11.0/firebase-functions.js');
+        result = (await httpsCallable(getFunctions(auth.app), 'claimReviews')()).data;
+      } catch(e) { console.warn('Could not check for old reviews:', e.message); return; }
+
+      const list = document.getElementById('my-reviews-list');
+      const note = document.createElement('p');
+      note.id = 'restore-note';
+      note.className = 'empty-state';
+      if (result.linked) {
+        await showReviews(user.uid, 'No reviews yet.');
+        note.textContent = `🍕 Welcome back! We restored ${result.linked} of your old reviews.`;
+      } else if (!result.verified) {
+        note.textContent = 'Returning from the old SliceFinder? Click the verification link we emailed you (check spam), then refresh this page.';
+      } else return;
+      document.getElementById('restore-note')?.remove();
+      list.before(note);
+    }
+
     // ── Remove favorite ──────────────────────────────────────────────
     window.removeFavorite = async function(restaurantId, btn) {
       const user = auth.currentUser;
@@ -610,6 +633,7 @@
           navBtn.textContent = 'Sign Out';
           navBtn.onclick = () => fbSignOut(auth);
           await loadProfileData(user);
+          await restoreOldReviews(user);
         } else {
           document.getElementById('auth-gate').style.display = 'block';
           document.getElementById('profile-content').style.display = 'none';
