@@ -376,6 +376,8 @@
       }
 
       // Reset review form
+      const oldNote = document.getElementById('already-reviewed');
+      if (oldNote) oldNote.style.display = 'none';
       selectedRating = 0;
       highlightStars(0);
       document.getElementById('review-text').value = '';
@@ -397,6 +399,21 @@
       }
 
       if (frozenReviewSnaps) {
+        // One review per person: swap the form for a note once they have one
+        if (currentUser) {
+          const mine = frozenReviewSnaps.docs.some(d => d.data().uid === currentUser.uid);
+          let note = document.getElementById('already-reviewed');
+          if (!note) {
+            note = document.createElement('p');
+            note.id = 'already-reviewed';
+            note.style.cssText = 'font-size:13px; color:#888; margin-top:16px;';
+            note.innerHTML = '✅ You’ve reviewed this one. Use <strong>Edit</strong> on your review to update it.';
+            reviewInputs.after(note);
+          }
+          reviewInputs.style.display = mine ? 'none' : 'block';
+          note.style.display = mine ? 'block' : 'none';
+        }
+
         if (frozenReviewSnaps.empty) {
           document.getElementById('detail-reviews').innerHTML = '<p style="color:#aaa; font-style:italic;">No reviews yet — be the first!</p>';
         } else {

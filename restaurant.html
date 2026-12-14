@@ -343,6 +343,22 @@
         }
       }
 
+      // One review per person: swap the form for a note once they have one
+      if (currentUser) {
+        const mine = reviewSnaps.docs.some(d => d.data().uid === currentUser.uid);
+        const form = document.getElementById('review-form-inner');
+        let note = document.getElementById('already-reviewed');
+        if (!note) {
+          note = document.createElement('p');
+          note.id = 'already-reviewed';
+          note.style.cssText = 'font-size:13px; color:#888;';
+          note.innerHTML = '✅ You’ve reviewed this one. Use <strong>Edit</strong> on your review to update it.';
+          form.after(note);
+        }
+        form.style.display = mine ? 'none' : 'block';
+        note.style.display = mine ? 'block' : 'none';
+      }
+
       if (reviewSnaps.empty) {
         listEl.innerHTML = '<p style="color:#aaa; font-size:13px;">No reviews yet. Be the first!</p>';
         document.getElementById('r-avg-rating').textContent = '';
