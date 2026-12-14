@@ -1854,3 +1854,7 @@ html:where(.pg-admin),
 :where(.pg-restaurant) .comment-form { margin-top: 8px; }
 :where(.pg-restaurant) .comment-form textarea { margin-bottom: 6px; }
 :where(.pg-restaurant) .comment-status { font-size: 12px; color: #c0392b; margin-left: 8px; }
+/* ===== Reviewers who have not signed up yet are grey; red names are clickable ===== */
+:where(.pg-restaurant) .review-card span.reviewer { color: #999; }
+:where(.pg-frozen) .review-user { color: #999; }
+:where(.pg-index) #top-reviewers-list span:not(.badge) { color: #999; }
