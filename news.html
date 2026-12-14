@@ -1,6 +1,6 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html class="pg-news" lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,84 +9,7 @@
   <title>SliceFinder – Headlines</title>
   <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Alfa%20Slab%20One">
-  <style>
-    html, body { margin:0; padding:0; font-family:Tahoma,sans-serif; background:#f5f5f5; overflow-x:hidden; }
-
-    .navbar { margin-bottom:0; border-radius:0; width:100%; }
-    .navbar-brand { font-family:'Alfa Slab One',serif; color:#c0392b !important; font-size:24px; letter-spacing:1px; }
-    @media (max-width:767px) {
-      #bs-navbar { display:none; width:100%; }
-      #bs-navbar.open { display:block; }
-      #bs-navbar .nav > li > a { color:#fff !important; padding:10px 16px; }
-      #bs-navbar .nav > li > a:hover { background:#333 !important; }
-      #nav-toggle { display:block !important; }
-    }
-    @media (min-width:767px) {
-      #bs-navbar { display:block !important; }
-      #nav-toggle { display:none !important; }
-    }
-
-    /* Red header bar */
-    #news-header {
-      background-color:#c0392b; color:#fff;
-      font-family:'Alfa Slab One',serif; font-size:18px;
-      padding:8px 20px; letter-spacing:0.5px;
-      display:flex; justify-content:space-between; align-items:center;
-    }
-
-    .page-container { max-width:740px; margin:30px auto; padding:0 16px 60px; }
-
-    /* Post card */
-    .post-card {
-      background:#fff; border-radius:8px;
-      box-shadow:0 2px 8px rgba(0,0,0,0.07);
-      padding:24px 28px; margin-bottom:20px;
-      border-left:4px solid #c0392b;
-    }
-    .post-card:hover { box-shadow:0 4px 14px rgba(0,0,0,0.1); }
-
-    .post-title {
-      font-family:'Alfa Slab One',serif;
-      color:#222; font-size:20px; margin:0 0 6px;
-      line-height:1.3;
-    }
-    .post-meta {
-      font-size:11px; color:#aaa; margin-bottom:12px;
-      text-transform:uppercase; letter-spacing:1px;
-    }
-    .post-body {
-      font-size:14px; color:#444; line-height:1.7;
-      margin-bottom:14px; white-space:pre-wrap;
-    }
-    .post-link a {
-      color:#c0392b; font-size:13px; font-weight:bold;
-      text-decoration:none;
-    }
-    .post-link a:hover { text-decoration:underline; }
-    .post-link a::after { content:' →'; }
-
-    /* Admin delete button */
-    .post-admin {
-      margin-top:12px; padding-top:10px;
-      border-top:1px solid #f0f0f0;
-      display:flex; gap:8px;
-    }
-
-    #loading-msg { text-align:center; padding:40px; color:#aaa; font-style:italic; }
-    #empty-msg   { text-align:center; padding:40px; color:#aaa; }
-
-    /* Add button in header */
-    #add-news-btn {
-      display:none; background:#fff; color:#c0392b;
-      font-size:12px; font-weight:bold; padding:3px 10px;
-      border-radius:4px; text-decoration:none;
-      font-family:Tahoma,sans-serif;
-    }
-
-    footer { background:#555; color:#fff; padding:10px; text-align:center; margin-top:20px; }
-    footer p { margin:0; }
-    
-  </style>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
