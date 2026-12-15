@@ -77,7 +77,7 @@
             onkeydown="if(event.key==='Enter') doSearch()">
           <button class="btn btn-danger btn-sm" onclick="doSearch()">Search</button>
           <button class="btn btn-default btn-sm" onclick="clearSearch()">Clear</button>
-          <button class="btn btn-default btn-sm" onclick="showRecent()">Newest restaurants</button>
+          <button class="btn btn-default btn-sm" id="recent-btn" onclick="showRecent()">Newest restaurants</button>
         </div>
         <label style="font-weight:normal; font-size:12px; color:#888; display:block;">
           <input type="checkbox" id="match-anywhere"> Match anywhere in the name <span style="color:red;font-weight:bold;">Avoid, reads all 13k restaurants! 💸</b>
@@ -185,6 +185,7 @@
     // ── Collection switching ────────────────────────────────────────────
     window.setCollection = function(col) {
       currentCollection = col;
+      document.getElementById('recent-btn').style.display = col === 'restaurants' ? '' : 'none';
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
       event.target.classList.add('active');
       const hints = {
