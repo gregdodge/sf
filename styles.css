@@ -1898,6 +1898,15 @@ html:where(.pg-admin),
   }
 }
 
+/* shorter map on phones, so there's room to scroll */
+@media (max-width:900px) {
+  :where(.pg-index) #map-frame {
+    flex: none;
+    height: 48svh;       /* about half the screen: raise or lower to taste */
+    min-height: 260px;
+  }
+}
+
 /* ===== logo image in place of the text, every page ... REMOVE THIS LINE AND ALL BELOW TO REVERT BACK TO TEXT LOGO ===== */
 .navbar .navbar-header .navbar-brand {
   width: 156px;
