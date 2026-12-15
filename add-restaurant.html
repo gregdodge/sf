@@ -219,7 +219,13 @@
       if (!user) { // the notice at the top says what to do
         btn.disabled = false;
         btn.textContent = '+ Add Restaurant';
-        document.getElementById('add-notice').scrollIntoView({ block: 'center' });
+        const note = document.getElementById('add-notice');
+        statusEl.innerHTML = note.querySelector('#resend-btn')
+          ? 'Not saved yet. Please confirm your email first (see the note at the top).'
+          : note.textContent
+            ? '<a href="profile.html">Sign in or create an account</a> to add this restaurant.'
+            : 'Still checking your sign-in. Please try again in a moment.';
+        statusEl.style.cssText = 'color:#c0392b; font-weight:bold; margin-top:10px;';
         return;
       }
 
@@ -241,6 +247,7 @@
       };
 
       btn.textContent = 'Saving…';
+      statusEl.style.cssText = 'text-align:center;';
 
       try {
         const { collection, addDoc, serverTimestamp } = await import('https://www.gstatic.com/firebasejs/10.11.0/firebase-firestore.js');
