@@ -61,7 +61,17 @@ async function draw() {
     toggle.className = 'review-action comment-toggle';
     toggle.textContent = '💬 Comment';
     toggle.addEventListener('click', () => openForm(wrap, toggle, id));
-    wrap.appendChild(toggle);
+    // one quiet row, like reviews: Comment, then the admin's Edit and Delete
+    let actions = card.querySelector('.comment-actions');
+    if (!actions) {
+      actions = document.createElement('div');
+      actions.className = 'comment-actions';
+      const admin = card.querySelector('.post-admin');
+      if (admin) actions.appendChild(admin);
+      card.appendChild(actions);
+    }
+    actions.querySelector('.comment-toggle')?.remove();
+    actions.prepend(toggle);
     card.querySelector('.comments')?.remove();
     card.appendChild(wrap);
   });

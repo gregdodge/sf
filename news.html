@@ -9,7 +9,7 @@
   <title>SliceFinder – Headlines</title>
   <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Alfa%20Slab%20One">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body>
 
@@ -61,7 +61,7 @@
     import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.11.0/firebase-app.js';
     import { getFirestore, collection, getDocs, doc, getDoc, deleteDoc, query, orderBy } from 'https://www.gstatic.com/firebasejs/10.11.0/firebase-firestore.js';
     import { getAuth, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.11.0/firebase-auth.js';
-    import { showNewsComments } from './news-comments.js';
+    import { showNewsComments } from './news-comments.js?v=2';
 
     const firebaseConfig = {
       apiKey: "AIzaSyB-5Bz4rpHehUbxX7kP__-ap0xSuSdwZ0E",
@@ -138,8 +138,8 @@
           ${p.linkUrl ? `<div class="post-link"><a href="${esc(safeUrl(p.linkUrl))}" target="_blank" rel="noopener">${esc(p.linkText || 'Read more')}</a></div>` : ''}
           ${isAdmin ? `
             <div class="post-admin">
-              <a href="add-news.html?edit=${esc(encodeURIComponent(p.id))}" class="btn btn-default btn-xs">✏️ Edit</a>
-              <button class="btn btn-danger btn-xs" data-id="${esc(p.id)}" data-title="${esc(p.title)}" onclick="deletePost(this.dataset.id, this.dataset.title)">🗑 Delete</button>
+              <a href="add-news.html?edit=${esc(encodeURIComponent(p.id))}" class="btn btn-default btn-xs">Edit</a>
+              <button class="btn btn-danger btn-xs" data-id="${esc(p.id)}" data-title="${esc(p.title)}" onclick="deletePost(this.dataset.id, this.dataset.title)">Delete</button>
             </div>` : ''}
         </div>
       `).join('');

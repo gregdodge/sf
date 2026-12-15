@@ -9,7 +9,7 @@
   <title>SliceFinder – Pizza News</title>
   <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Alfa%20Slab%20One">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body>
 
@@ -47,8 +47,8 @@
         <div class="post-body" id="post-body"></div>
         <div class="post-link" id="post-link"></div>
         <div class="post-admin" id="post-admin" style="display:none;">
-          <a id="edit-btn" href="#" class="btn btn-default btn-xs">✏️ Edit</a>
-          <button class="btn btn-danger btn-xs" onclick="deletePost()">🗑 Delete</button>
+          <a id="edit-btn" href="#" class="btn btn-default btn-xs">Edit</a>
+          <button class="btn btn-danger btn-xs" onclick="deletePost()">Delete</button>
         </div>
       </div>
     </div>
@@ -68,7 +68,7 @@
     import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.11.0/firebase-app.js';
     import { getFirestore, doc, getDoc, deleteDoc } from 'https://www.gstatic.com/firebasejs/10.11.0/firebase-firestore.js';
     import { getAuth, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.11.0/firebase-auth.js';
-    import { showNewsComments } from './news-comments.js';
+    import { showNewsComments } from './news-comments.js?v=2';
 
     const firebaseConfig = {
       apiKey: "AIzaSyB-5Bz4rpHehUbxX7kP__-ap0xSuSdwZ0E",
