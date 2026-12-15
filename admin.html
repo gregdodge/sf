@@ -77,6 +77,7 @@
             onkeydown="if(event.key==='Enter') doSearch()">
           <button class="btn btn-danger btn-sm" onclick="doSearch()">Search</button>
           <button class="btn btn-default btn-sm" onclick="clearSearch()">Clear</button>
+          <button class="btn btn-default btn-sm" onclick="showRecent()">Newest restaurants</button>
         </div>
         <label style="font-weight:normal; font-size:12px; color:#888; display:block;">
           <input type="checkbox" id="match-anywhere"> Match anywhere in the name <span style="color:red;font-weight:bold;">Avoid, reads all 13k restaurants! 💸</b>
@@ -277,6 +278,23 @@
         </table>`;
     }
 
+    // The 25 newest listings, so spam is easy to spot (about 25 reads)
+    window.showRecent = async function() {
+      document.querySelector('[onclick="showRecent()"]').blur();
+      const wrap = document.getElementById('results-wrap');
+      if (currentCollection !== 'restaurants') {
+        wrap.innerHTML = '<div id="status-msg">Switch to the restaurants tab first.</div>';
+        return;
+      }
+      wrap.innerHTML = '<div id="status-msg">Loading…</div>';
+      try {
+        const snap = await getDocs(query(collection(db, 'restaurants'), orderBy('createdAt', 'desc'), limit(25)));
+        renderResults(snap.docs.map(d => ({ id: d.id, data: d.data() })), wrap);
+      } catch(e) {
+        wrap.innerHTML = `<div id="status-msg" style="color:red;">Error: ${esc(e.message)}</div>`;
+      }
+    };
+
     function getHeaders() {
       switch(currentCollection) {
         case 'restaurants':
@@ -301,7 +319,8 @@
           const actions = `
             <a href="restaurant.html?id=${esc(encodeURIComponent(id))}" target="_blank">View</a>
             <a href="#" data-id="${esc(id)}" data-label="${esc(d.name)}" onclick="deleteRecord(this, 'restaurants'); return false;" style="color:#c0392b;">Delete</a>`;
-          return `<td><strong>${esc(d.name || '—')}</strong></td><td>${esc(location)}</td><td>${Number(d.reviewCount) || 0}</td>${docIdCell}<td class="action-links">${actions}</td>`;
+          const addedBy = d.createdBy ? `<br><small>added by <a href="profile.html?user=${esc(encodeURIComponent(d.createdBy))}" target="_blank">${esc(d.createdByName || 'unnamed user')}</a></small>` : '';
+          return `<td><strong>${esc(d.name || '—')}</strong>${addedBy}</td><td>${esc(location)}</td><td>${Number(d.reviewCount) || 0}</td>${docIdCell}<td class="action-links">${actions}</td>`;
         }
         case 'reviews': {
           const n = Math.min(5, Math.max(0, Math.round(Number(d.rating) || 0)));

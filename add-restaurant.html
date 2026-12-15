@@ -41,24 +41,25 @@
   <!-- Add Restaurant Form -->
   <div class="form-card container">
     <h3>Couldn't find your restaurant? Add it please!</h3>
+    <div id="add-notice" class="alert alert-warning" style="display:none; text-align:center;"></div>
 
     <div class="section-label">Restaurant Info</div>
 
     <div class="form-group">
       <label>Restaurant Name <span style="color:#c0392b">*</span></label>
-      <input type="text" id="f-name" class="form-control" placeholder="e.g. Tony's Pizza Napoletana">
+      <input type="text" id="f-name" maxlength="100" class="form-control" placeholder="e.g. Tony's Pizza Napoletana">
     </div>
 
     <div class="form-group">
       <label>Street Address <span style="color:#c0392b">*</span></label>
-      <input type="text" id="f-address" class="form-control" placeholder="e.g. 1570 Stockton St">
+      <input type="text" id="f-address" maxlength="200" class="form-control" placeholder="e.g. 1570 Stockton St">
     </div>
 
     <div class="row">
       <div class="col-sm-5">
         <div class="form-group">
           <label>City <span style="color:#c0392b">*</span></label>
-          <input type="text" id="f-city" class="form-control" placeholder="San Francisco">
+          <input type="text" id="f-city" maxlength="100" class="form-control" placeholder="San Francisco">
         </div>
       </div>
       <div class="col-sm-3">
@@ -77,17 +78,17 @@
 
     <div class="form-group">
       <label>Website</label>
-      <input type="url" id="f-url" class="form-control" placeholder="e.g. https://tonyspizzanapoletana.com">
+      <input type="url" id="f-url" maxlength="300" class="form-control" placeholder="e.g. https://tonyspizzanapoletana.com">
     </div>
 
     <div class="form-group">
       <label>Phone</label>
-      <input type="tel" id="f-phone" class="form-control" placeholder="(415) 555-1234">
+      <input type="tel" id="f-phone" maxlength="40" class="form-control" placeholder="(415) 555-1234">
     </div>
 
     <div class="form-group">
       <label>Hours</label>
-      <input type="text" id="f-hours" class="form-control" placeholder="e.g. Mon-Sat 11am-10pm">
+      <input type="text" id="f-hours" maxlength="200" class="form-control" placeholder="e.g. Mon-Sat 11am-10pm">
     </div>
 
     <div class="section-label">Tags</div>
@@ -214,7 +215,17 @@
         console.warn('Could not geocode address for', name, '— saving without lat/lng');
       }
 
+      const user = window.siteUser;
+      if (!user) { // the notice at the top says what to do
+        btn.disabled = false;
+        btn.textContent = '+ Add Restaurant';
+        document.getElementById('add-notice').scrollIntoView({ block: 'center' });
+        return;
+      }
+
       const data = {
+        createdBy: user.uid,
+        createdByName: (user.displayName || '').slice(0, 100) || null,
         name,
         address,
         city,
@@ -224,7 +235,7 @@
         hours:  document.getElementById('f-hours').value.trim() || null,
         url:    /^https?:\/\/[^\/\s]+\./i.test(document.getElementById('f-url').value.trim())
                 ? document.getElementById('f-url').value.trim() : null,
-        tags:   [...tags],
+        tags:   tags.slice(0, 10),
         lat:    coords ? coords.lat : null,
         lng:    coords ? coords.lng : null,
       };
@@ -266,7 +277,7 @@
 
   <script type="module">
     import { initializeApp, getApps } from 'https://www.gstatic.com/firebasejs/10.11.0/firebase-app.js';
-    import { getAuth, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.11.0/firebase-auth.js';
+    import { getAuth, onAuthStateChanged, sendEmailVerification } from 'https://www.gstatic.com/firebasejs/10.11.0/firebase-auth.js';
     const firebaseConfig = {
       apiKey: "AIzaSyB-5Bz4rpHehUbxX7kP__-ap0xSuSdwZ0E",
       authDomain: "slicefinder-afd7f.firebaseapp.com",
@@ -277,7 +288,40 @@
     };
     const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
     const auth = getAuth(app);
+    // Only people with a confirmed email can add a spot (the database rules enforce this too)
+    async function checkCanAdd(user) {
+      const notice = document.getElementById('add-notice');
+      window.siteUser = null;
+      if (!user) {
+        notice.innerHTML = '<a href="profile.html"><strong>Sign in or create an account</strong></a> to add a restaurant.';
+        notice.style.display = 'block';
+        return;
+      }
+      try {
+        if (!user.emailVerified) await user.reload(); // they may have just clicked the link
+        if (user.emailVerified) {
+          const token = await user.getIdTokenResult();
+          if (!token.claims.email_verified) await user.getIdToken(true);
+        }
+      } catch(e) { console.warn('Could not refresh sign-in:', e.message); }
+
+      if (user.emailVerified) {
+        window.siteUser = user;
+        notice.style.display = 'none';
+        return;
+      }
+      notice.innerHTML = 'Please confirm your email first: click the link we sent you, then reload this page. ' +
+        '<button type="button" id="resend-btn" class="btn btn-link" style="padding:0; vertical-align:baseline;">Send it again</button>';
+      notice.style.display = 'block';
+      document.getElementById('resend-btn').onclick = async function() {
+        this.disabled = true;
+        try { await sendEmailVerification(user); this.textContent = 'Sent. Check spam too.'; }
+        catch(e) { this.textContent = 'Could not send. Try again later.'; this.disabled = false; }
+      };
+    }
+
     onAuthStateChanged(auth, (user) => {
+      checkCanAdd(user);
       const btn = document.getElementById('nav-auth-btn');
       if (!btn) return;
       btn.textContent = user ? (user.displayName || 'My Profile') : 'Login';
