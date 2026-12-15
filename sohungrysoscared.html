@@ -1,12 +1,22 @@
-<html>
-    <head>
-      <title>SO HUNGRY SO SCARED</title>
-       <link rel="shortcut icon" type="image/png" href="https://gregdodge.github.io/sf/images/slice-icon.png">
-       <link rel="apple-touch-icon" sizes="180x180" href="https://gregdodge.github.io/sf/images/slice-icon.png">
-    </head>
- <body>
-    <div style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: -1;">
-        <img src="https://gregdodge.github.io/sf/images/sohungrysoscared.gif" alt="Background" style="width: 100%; height: 100%; object-fit: cover; object-position: center;">
-    </div>
- </body> 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <title>SO HUNGRY SO SCARED</title>
+  <link rel="shortcut icon" type="image/png" href="images/slice-icon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="images/slice-icon.png">
+  <style>
+    html, body { margin: 0; height: 100%; overflow: hidden; background: #000; }
+    a { position: fixed; inset: 0; display: block; }
+    img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+  </style>
+</head>
+<body>
+  <!-- tap anywhere to go back -->
+  <a href="./" onclick="if (history.length > 1) { history.back(); return false; }">
+    <img src="images/sohungrysoscared.gif" alt="So hungry, so scared. Tap to go back.">
+  </a>
+</body>
 </html>
