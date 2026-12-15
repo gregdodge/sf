@@ -68,6 +68,7 @@
     import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.11.0/firebase-app.js';
     import { getFirestore, doc, getDoc, deleteDoc } from 'https://www.gstatic.com/firebasejs/10.11.0/firebase-firestore.js';
     import { getAuth, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.11.0/firebase-auth.js';
+    import { showNewsComments } from './news-comments.js';
 
     const firebaseConfig = {
       apiKey: "AIzaSyB-5Bz4rpHehUbxX7kP__-ap0xSuSdwZ0E",
@@ -118,6 +119,7 @@
         document.getElementById('edit-btn').href = `add-news.html?edit=${postId}`;
         document.getElementById('loading-msg').style.display = 'none';
         document.getElementById('post-wrap').style.display   = 'block';
+        showNewsComments(app, [{ id: postId, card: document.querySelector('#post-wrap .post-card') }]);
       } catch(e) {
         showError();
         console.error(e);

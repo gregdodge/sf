@@ -1840,20 +1840,22 @@ html:where(.pg-admin),
   text-transform: uppercase;
   letter-spacing: 1px;
 }
-/* ===== Comments on reviews (restaurant page) ===== */
+/* ===== Comments (restaurant reviews and Headlines) ===== */
 :where(.pg-restaurant) .review-card .review-header .review-date { margin-left: 0; }
-:where(.pg-restaurant) .review-actions { display: flex; gap: 16px; margin-top: 8px; }
-:where(.pg-restaurant) .review-action { border: 0; background: none; padding: 2px 0; font-size: 12px; font-weight: bold; color: #999; cursor: pointer; }
-:where(.pg-restaurant) .review-action:hover { color: #c0392b; }
-:where(.pg-restaurant) .comment { position: relative; background: #fff; border: 1px solid #eee; border-radius: 10px; padding: 8px 32px 8px 12px; margin-top: 8px; }
-:where(.pg-restaurant) .comment-user { font-size: 12px; font-weight: bold; color: #c0392b; }
-:where(.pg-restaurant) .comment-date { font-size: 11px; color: #aaa; margin-left: 6px; }
-:where(.pg-restaurant) .comment-text { font-size: 13px; color: #555; margin-top: 2px; white-space: pre-line; overflow-wrap: anywhere; }
-:where(.pg-restaurant) .comment-delete { position: absolute; top: 6px; right: 8px; border: 0; background: none; color: #ccc; font-size: 12px; cursor: pointer; }
-:where(.pg-restaurant) .comment-delete:hover { color: #c0392b; }
-:where(.pg-restaurant) .comment-form { margin-top: 8px; }
-:where(.pg-restaurant) .comment-form textarea { margin-bottom: 6px; }
-:where(.pg-restaurant) .comment-status { font-size: 12px; color: #c0392b; margin-left: 8px; }
+:where(.pg-restaurant, .pg-news, .pg-news-post) .review-actions { display: flex; gap: 16px; margin-top: 8px; }
+:where(.pg-restaurant, .pg-news, .pg-news-post) .review-action { border: 0; background: none; padding: 2px 0; font-size: 12px; font-weight: bold; color: #999; cursor: pointer; }
+:where(.pg-restaurant, .pg-news, .pg-news-post) .review-action:hover { color: #c0392b; }
+:where(.pg-restaurant, .pg-news, .pg-news-post) .comment { position: relative; background: #fff; border: 1px solid #eee; border-radius: 10px; padding: 8px 32px 8px 12px; margin-top: 8px; }
+:where(.pg-restaurant, .pg-news, .pg-news-post) .comment-user { font-size: 12px; font-weight: bold; color: #c0392b; }
+:where(.pg-restaurant, .pg-news, .pg-news-post) .comment-date { font-size: 11px; color: #aaa; margin-left: 6px; }
+:where(.pg-restaurant, .pg-news, .pg-news-post) .comment-text { font-size: 13px; color: #555; margin-top: 2px; white-space: pre-line; overflow-wrap: anywhere; }
+:where(.pg-restaurant, .pg-news, .pg-news-post) .comment-delete { position: absolute; top: 6px; right: 8px; border: 0; background: none; color: #ccc; font-size: 12px; cursor: pointer; }
+:where(.pg-restaurant, .pg-news, .pg-news-post) .comment-delete:hover { color: #c0392b; }
+:where(.pg-restaurant, .pg-news, .pg-news-post) .comment-form { margin-top: 8px; }
+:where(.pg-restaurant, .pg-news, .pg-news-post) .comment-form textarea { margin-bottom: 6px; }
+:where(.pg-restaurant, .pg-news, .pg-news-post) .comment-status { font-size: 12px; color: #c0392b; margin-left: 8px; }
+:where(.pg-news, .pg-news-post) .comments { margin-top: 12px; }
+:where(.pg-news, .pg-news-post) .comment-toggle { margin-top: 10px; }
 /* ===== Reviewers who have not signed up yet are grey; red names are clickable ===== */
 :where(.pg-restaurant) .review-card span.reviewer { color: #999; }
 :where(.pg-frozen) .review-user { color: #999; }

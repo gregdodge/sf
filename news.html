@@ -61,6 +61,7 @@
     import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.11.0/firebase-app.js';
     import { getFirestore, collection, getDocs, doc, getDoc, deleteDoc, query, orderBy } from 'https://www.gstatic.com/firebasejs/10.11.0/firebase-firestore.js';
     import { getAuth, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.11.0/firebase-auth.js';
+    import { showNewsComments } from './news-comments.js';
 
     const firebaseConfig = {
       apiKey: "AIzaSyB-5Bz4rpHehUbxX7kP__-ap0xSuSdwZ0E",
@@ -142,6 +143,7 @@
             </div>` : ''}
         </div>
       `).join('');
+      showNewsComments(app, posts.map(p => ({ id: p.id, card: document.getElementById('post-' + p.id) })));
     }
 
     window.deletePost = async function(id, title) {
