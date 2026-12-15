@@ -26,12 +26,11 @@ const NOTE = '';
 const SITE_URL = 'https://gregdodge.github.io/sf/';   // change to your domain at cutover
 function previewTags(html) {
   const pick = (re, fallback) => ((html.match(re) || [])[1] || fallback).trim().replace(/"/g, '&quot;');
-  const title = pick(/<title>([\s\S]*?)<\/title>/, 'SliceFinder');
-  const text = pick(/<meta name="description" content="([^"]*)"/, 'Find your slice! Pizza spots, ratings and reviews.');
+  // the preview picture already says "Find your slice!", so the home title is just the name
+  const title = pick(/<title>([\s\S]*?)<\/title>/, 'SliceFinder').replace(/ - Find Your Slice$/i, '');
   return `  <meta property="og:type" content="website">
   <meta property="og:site_name" content="SliceFinder">
   <meta property="og:title" content="${title}">
-  <meta property="og:description" content="${text}">
   <meta property="og:image" content="${SITE_URL}images/share.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
