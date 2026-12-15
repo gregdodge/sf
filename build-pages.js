@@ -4,7 +4,7 @@
  *   /restaurants/<slug>   /person/<slug>   /frozen/<slug>
  * You keep editing restaurant.html, profile.html and frozen.html as usual.
  *
- * It also adds Google Analytics (and a footer note about it) to every public page.
+ * It also adds Google Analytics, the footer note and link-preview tags to every public page.
  */
 const fs = require('fs'), path = require('path');
 const OUT = '_site';
@@ -21,13 +21,31 @@ const GA_TAG = `  <script async src="https://www.googletagmanager.com/gtag/js?id
 `;
 const NOTE = '';
 // const NOTE = '<p style="font-size:11px;opacity:.7;margin:0;">We use Google Analytics cookies to see how the site is used.</p>';
+
+// ── Link previews (what shows when someone texts or posts a link) ──
+const SITE_URL = 'https://gregdodge.github.io/sf/';   // change to your domain at cutover
+function previewTags(html) {
+  const pick = (re, fallback) => ((html.match(re) || [])[1] || fallback).trim().replace(/"/g, '&quot;');
+  const title = pick(/<title>([\s\S]*?)<\/title>/, 'SliceFinder');
+  const text = pick(/<meta name="description" content="([^"]*)"/, 'Find your slice! Pizza spots, ratings and reviews.');
+  return `  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SliceFinder">
+  <meta property="og:title" content="${title}">
+  <meta property="og:description" content="${text}">
+  <meta property="og:image" content="${SITE_URL}images/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+`;
+}
+
 function addAnalytics(dir) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
     const file = path.join(dir, entry.name);
     if (entry.isDirectory()) addAnalytics(file);
     else if (entry.name.endsWith('.html') && !(dir === OUT && NOT_COUNTED.has(entry.name))) {
       const html = fs.readFileSync(file, 'utf8');
-      fs.writeFileSync(file, html.replace('</head>', () => GA_TAG + '</head>').replace('</footer>', () => NOTE + '</footer>'));
+      fs.writeFileSync(file, html.replace('</head>', () => previewTags(html) + GA_TAG + '</head>').replace('</footer>', () => NOTE + '</footer>'));
     }
   }
 }
