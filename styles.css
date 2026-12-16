@@ -1961,7 +1961,7 @@ html:where(.pg-admin),
 /* TO FIDDLE: change the numbers in this first rule. Everything else follows. */
 :where(.pg-index) .sidenav:has(#location-input) {
   --title-size: 22px;      /* "Find your slice!" (top heading) */
-  --heading-size: 13px;    /* "Something missing?" and "Suggestions?" */
+  --heading-size: 12px;    /* "Something missing?" and "Suggestions?" */
   --line-thickness: 0.5px;   /* red line under each heading */
   --space-below: 20px;     /* space after each section, before the next heading */
 }
@@ -1979,7 +1979,7 @@ html:where(.pg-admin),
 }
 :where(.pg-index) .sidenav:has(#location-input) h5:first-child { font-size: var(--title-size) !important; }
 :where(.pg-index) .sidenav:has(#location-input) h5:first-child { text-align: center !important; }
-:where(.pg-index) .sidenav:has(#location-input) h6 { margin-top: 10px !important; }
+:where(.pg-index) .sidenav:has(#location-input) h6 { text-align: center !important; margin-top: 10px !important; }
 :where(.pg-index) .sidenav:has(#location-input) h5 strong,
 :where(.pg-index) .sidenav:has(#location-input) h6 strong { font-weight: normal; }
 :where(.pg-index) .sidenav:has(#location-input) hr {
