@@ -1966,6 +1966,51 @@ html:where(.pg-admin),
 }
 :where(.pg-index) #top-reviewers-list .badge { color: #666; }
 
+/* ===== home page right panel: same look as the left lists, no taller ===== */
+:where(.pg-index) .sidenav:has(#location-input) h5,
+:where(.pg-index) .sidenav:has(#location-input) h6 {
+  font-family: 'Alfa Slab One', serif !important;
+  font-weight: normal;
+  color: #c0392b !important;
+  text-align: left !important;
+  font-size: 15px !important;
+  line-height: 1.2;
+  padding: 0 0 5px !important;
+  margin: 0 0 8px !important;
+  border-bottom: 2px solid #c0392b;
+}
+:where(.pg-index) .sidenav:has(#location-input) h5 strong,
+:where(.pg-index) .sidenav:has(#location-input) h6 strong { font-weight: normal; }
+:where(.pg-index) .sidenav:has(#location-input) hr {
+  margin: 10px 0 12px;
+  border-top: 1px solid #e0e0e0;
+}
+:where(.pg-index) .sidenav:has(#location-input) .form-control {
+  font-size: 13px;
+  border: 1px solid #d6d6d6;
+  border-radius: 8px;
+  box-shadow: none;
+}
+:where(.pg-index) .sidenav:has(#location-input) .form-control:focus {
+  border-color: #c0392b;
+  box-shadow: 0 0 0 2px rgba(192, 57, 43, .15);
+}
+:where(.pg-index) .sidenav:has(#location-input) .btn-danger {
+  background: #c0392b;
+  border-color: #c0392b;
+  font-size: 13px;
+  font-weight: bold;
+}
+:where(.pg-index) .sidenav:has(#location-input) .btn-danger:hover { background: #a93226; border-color: #a93226; }
+:where(.pg-index) .sidenav:has(#location-input) .btn-default {
+  border-radius: 15px !important;
+  font-size: 13px;
+  color: #c0392b;
+  border-color: #c0392b;
+  background: #fff;
+}
+:where(.pg-index) .sidenav:has(#location-input) .btn-default:hover { background: #c0392b; color: #fff; }
+
 /* ===== logo image in place of the text, every page ... REMOVE THIS LINE AND ALL BELOW TO REVERT BACK TO TEXT LOGO ===== */
 .navbar .navbar-header .navbar-brand {
   width: 156px;
