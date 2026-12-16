@@ -277,6 +277,16 @@
 
     const r = snap.data();
 
+    // Hide rows with nothing in them (a "—" or an empty value), except the address
+    function syncInfoRows() {
+      document.querySelectorAll('.info-grid .info-item').forEach(item => {
+        const v = item.querySelector('span, a');
+        const text = (v ? v.textContent : '').trim();
+        const empty = !text || text === '\u2014';
+        item.style.display = (empty && !item.querySelector('#r-address')) ? 'none' : '';
+      });
+    }
+
     // ── Populate page ─────────────────────────────────────────────────
     document.title = r.name + ' – SliceFinder';
     document.getElementById('r-name').textContent = r.name;
@@ -291,6 +301,7 @@
     const urlEl = document.getElementById('r-url');
     if (/^https?:\/\//i.test(r.url || '')) { urlEl.href = r.url; urlEl.textContent = r.url.replace(/^https?:\/\//, ''); }
     else { urlEl.parentElement.style.display = 'none'; }
+    syncInfoRows();
 
     // Tags
     const tagsEl = document.getElementById('r-tags');
@@ -743,6 +754,7 @@
         document.getElementById('r-hours').textContent   = updates.hours || '—';
         const urlEl = document.getElementById('r-url');
         if (urlEl) { urlEl.href = updates.url || '#'; urlEl.textContent = updates.url || ''; }
+        syncInfoRows();
         statusEl.textContent = '✅ Saved!';
         statusEl.style.color = 'green';
         setTimeout(closeEditModal, 1000);
