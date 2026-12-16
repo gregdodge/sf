@@ -2021,6 +2021,45 @@ html:where(.pg-admin),
 }
 :where(.pg-index) .sidenav:has(#location-input) .btn-default:hover { background: #c0392b; color: #fff; }
 
+/* ===== phone search boxes: one rounded bar, still on a single line ===== */
+@media (max-width:900px) {
+  :where(.pg-index) #mobile-search > div:first-child {
+    gap: 0 !important;
+    align-items: stretch !important;
+    background: #fff;
+    border: 1px solid #d0d0d0;
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, .08);
+  }
+  :where(.pg-index) #mobile-search > div:first-child > div:nth-child(1) { flex: 1 1 auto !important; min-width: 0; }
+  :where(.pg-index) #mobile-search > div:first-child > div:nth-child(2) {
+    flex: 0 0 82px !important;
+    border-left: 1px solid #e3e3e3;
+  }
+  :where(.pg-index) #mobile-search .form-control {
+    height: 42px;
+    padding: 0 14px;
+    font-size: 16px;          /* 16px also stops iPhones zooming in when you tap a box */
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    background: transparent;
+  }
+  :where(.pg-index) #mobile-search #mobile-state-input { padding: 0 4px; text-align: center; }
+  :where(.pg-index) #mobile-search .btn-danger {
+    height: 42px;
+    padding: 0 16px;
+    border: 0;
+    border-radius: 0;
+    background: #c0392b;
+    font-size: 15px;
+    font-weight: bold;
+    white-space: nowrap;
+  }
+  :where(.pg-index) #mobile-search .btn-danger:active { background: #a93226; }
+}
+
 /* ===== logo image in place of the text, every page ... REMOVE THIS LINE AND ALL BELOW TO REVERT BACK TO TEXT LOGO ===== */
 .navbar .navbar-header .navbar-brand {
   width: 156px;
