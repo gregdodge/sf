@@ -355,11 +355,11 @@ html:where(.pg-add-restaurant, .pg-add-frozen),
   padding-left: 12px;
 }
 :where(.pg-index) #geo-status {
-  font-size: 14px;
-  font-weight: bold;
+  font-size: 13px;
+  font-weight: normal;
   color: #888;
   text-align: center;
-  padding: 5px 0;
+  padding: 4px 0;
   min-height: 18px;
 }
 :where(.pg-index) #map-frame {
@@ -2060,6 +2060,7 @@ html:where(.pg-admin),
   background: url(images/logo-v2.png) center / 156px 48px no-repeat;  /* use logo.png for logo with Find Your Slice */
   font-size: 0;   /* hides the word but keeps it for screen readers */
 }
+:where(.pg-index) #mobile-search-status:empty { display: none; }
 @media (max-width:767px) {
   .navbar .navbar-header .navbar-brand { margin-left: 14px; }
 }
