@@ -1966,23 +1966,31 @@ html:where(.pg-admin),
 }
 :where(.pg-index) #top-reviewers-list .badge { color: #666; }
 
-/* ===== home page right panel: same look as the left lists, no taller ===== */
+/* ===== home page right panel: same look as the left lists ===== */
+/* TO FIDDLE: change the numbers in this first rule. Everything else follows. */
+:where(.pg-index) .sidenav:has(#location-input) {
+  --title-size: 20px;      /* "Find your slice!" (top heading) */
+  --heading-size: 15px;    /* "Something missing?" and "Suggestions?" */
+  --line-thickness: 1px;   /* red line under each heading */
+  --space-below: 18px;     /* space after each section, before the next heading */
+}
 :where(.pg-index) .sidenav:has(#location-input) h5,
 :where(.pg-index) .sidenav:has(#location-input) h6 {
   font-family: 'Alfa Slab One', serif !important;
   font-weight: normal;
   color: #c0392b !important;
   text-align: left !important;
-  font-size: 15px !important;
+  font-size: var(--heading-size) !important;
   line-height: 1.2;
   padding: 0 0 5px !important;
-  margin: 0 0 8px !important;
-  border-bottom: 2px solid #c0392b;
+  margin: 0 0 10px !important;
+  border-bottom: var(--line-thickness) solid #c0392b;
 }
+:where(.pg-index) .sidenav:has(#location-input) h5:first-child { font-size: var(--title-size) !important; }
 :where(.pg-index) .sidenav:has(#location-input) h5 strong,
 :where(.pg-index) .sidenav:has(#location-input) h6 strong { font-weight: normal; }
 :where(.pg-index) .sidenav:has(#location-input) hr {
-  margin: 10px 0 12px;
+  margin: var(--space-below) 0 var(--space-below);
   border-top: 1px solid #e0e0e0;
 }
 :where(.pg-index) .sidenav:has(#location-input) .form-control {
