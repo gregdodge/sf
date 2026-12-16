@@ -322,7 +322,7 @@ if (navigator.geolocation) {
      var city  = document.getElementById('location-input').value.trim();
      var state = document.getElementById('state-input').value.trim();
      var statusEl = document.getElementById('search-status');
-     if (!city) { statusEl.textContent = '  Squirrel needs a city or ZIP'; statusEl.style.color = '#c0392b'; statusEl.style.fontWeight = 'bold'; return; }
+     if (!city) { statusEl.textContent = 'Pizza Squirrel needs a city or ZIP'; statusEl.style.textAlign = 'center'; statusEl.style.color = '#c0392b'; statusEl.style.fontWeight = 'bold'; return; }
      statusEl.textContent = '';
      geocodeAndPan(city + (state ? ', ' + state : '') + ', USA', statusEl, 'Showing pizza near ' + city);
    }
@@ -332,7 +332,7 @@ if (navigator.geolocation) {
      var city  = document.getElementById('mobile-city-input').value.trim();
      var state = document.getElementById('mobile-state-input').value.trim();
      var statusEl = document.getElementById('mobile-search-status');
-     if (!city) { statusEl.textContent = 'Please to enter a city or ZIP'; return; }
+     if (!city) { statusEl.textContent = 'El gato requests a city or ZIP'; return; }
      statusEl.textContent = '';
      geocodeAndPan(city + (state ? ', ' + state : '') + ', USA', statusEl, 'Showing pizza near ' + city);
    }
@@ -663,7 +663,7 @@ if (navigator.geolocation) {
    window.submitContact = async function() {
      const statusEl = document.getElementById('contact-status');
      const message  = document.getElementById('contact-message').value.trim();
-     if (!message) { statusEl.textContent = '  Pizza Squirrel asks for your thoughts'; statusEl.style.textAlign = 'center'; statusEl.style.color = '#c0392b'; statusEl.style.fontWeight = 'bold'; return; }
+     if (!message) { statusEl.textContent = 'Pizza Squirrel asks for your thoughts'; statusEl.style.textAlign = 'center'; statusEl.style.color = '#c0392b'; statusEl.style.fontWeight = 'bold'; return; }
      statusEl.textContent = 'Sending…';
      try {
        await addDoc(collection(db, 'contact'), {
