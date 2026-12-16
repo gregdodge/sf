@@ -2051,6 +2051,35 @@ html:where(.pg-admin),
   :where(.pg-index) #mobile-search .btn-danger:active { background: #a93226; }
 }
 
+/* ===== buttons: one red everywhere (replaces Bootstrap's pinkish default) ===== */
+/* TO FIDDLE: the three colours below are the whole button palette. */
+.btn-danger {
+  background-color: #c0392b;       /* main red, same as the headings and the home page bar */
+  border-color: #c0392b;
+}
+.btn-danger:hover, .btn-danger:focus, .btn-danger:active, .btn-danger.active {
+  background-color: #a93226;       /* a bit darker when you hover or press */
+  border-color: #a93226;
+}
+.btn-danger[onclick*="elete"] {    /* Delete buttons: deep maroon, so they never look like "Submit" */
+  background-color: #7b241c;
+  border-color: #7b241c;
+}
+.btn-danger[onclick*="elete"]:hover, .btn-danger[onclick*="elete"]:focus, .btn-danger[onclick*="elete"]:active {
+  background-color: #5e1b15;
+  border-color: #5e1b15;
+}
+.btn-warning {                     /* Edit buttons: white with a red outline instead of orange */
+  background-color: #fff;
+  border-color: #c0392b;
+  color: #c0392b;
+}
+.btn-warning:hover, .btn-warning:focus, .btn-warning:active {
+  background-color: #c0392b;
+  border-color: #c0392b;
+  color: #fff;
+}
+
 /* ===== logo image in place of the text, every page ... REMOVE THIS LINE AND ALL BELOW TO REVERT BACK TO TEXT LOGO ===== */
 .navbar .navbar-header .navbar-brand {
   width: 156px;
