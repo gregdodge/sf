@@ -1962,8 +1962,8 @@ html:where(.pg-admin),
 :where(.pg-index) .sidenav:has(#location-input) {
   --title-size: 22px;      /* "Find your slice!" (top heading) */
   --heading-size: 13px;    /* "Something missing?" and "Suggestions?" */
-  --line-thickness: 1px;   /* red line under each heading */
-  --space-below: 18px;     /* space after each section, before the next heading */
+  --line-thickness: 0.5px;   /* red line under each heading */
+  --space-below: 120x;     /* space after each section, before the next heading */
 }
 :where(.pg-index) .sidenav:has(#location-input) h5,
 :where(.pg-index) .sidenav:has(#location-input) h6 {
