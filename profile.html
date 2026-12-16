@@ -246,13 +246,35 @@
       } catch(e) { setAuthStatus('❌ ' + e.message, 'red'); }
     };
 
+    // plain-English versions of Firebase's raw error codes
+    function friendlyAuthError(e) {
+      switch (e && e.code) {
+        case 'auth/invalid-credential':
+        case 'auth/wrong-password':
+        case 'auth/user-not-found':
+          return '❌ That email and password didn’t match. Returning from the old SliceFinder? Your old password didn’t carry over. Click “Create Account” and use your old email to get your reviews back. Otherwise try “Forgot password?”.';
+        case 'auth/invalid-email':
+          return '❌ That doesn’t look like a valid email address.';
+        case 'auth/email-already-in-use':
+          return '❌ That email already has an account. Try Sign In, or “Forgot password?”.';
+        case 'auth/weak-password':
+          return '❌ Please choose a password with at least 6 characters.';
+        case 'auth/too-many-requests':
+          return '❌ Too many attempts. Please wait a few minutes and try again.';
+        case 'auth/network-request-failed':
+          return '❌ Network problem. Check your connection and try again.';
+        default:
+          return '❌ ' + ((e && e.message) || 'Something went wrong.');
+      }
+    }
+
     window.signInEmail = async function() {
       const email = document.getElementById('login-email').value.trim();
       const pass  = document.getElementById('login-password').value;
       if (!email || !pass) { setAuthStatus('❌ Please enter email and password.', 'red'); return; }
       try {
         await signInWithEmailAndPassword(auth, email, pass);
-      } catch(e) { setAuthStatus('❌ ' + e.message, 'red'); }
+      } catch(e) { setAuthStatus(friendlyAuthError(e), 'red'); }
     };
 
     window.resetPassword = async function() {
@@ -280,8 +302,10 @@
         await setDoc(doc(db, 'users', cred.user.uid), {
           displayName: name, createdAt: serverTimestamp()
         });
-        await sendEmailVerification(cred.user).catch(e => console.warn('Verification email failed:', e));
-      } catch(e) { setAuthStatus('❌ ' + e.message, 'red'); }
+        // url = where the "Continue" button on Google's "email verified" page sends people
+        await sendEmailVerification(cred.user, { url: new URL('profile.html', location.href).href })
+          .catch(e => console.warn('Verification email failed:', e));
+      } catch(e) { setAuthStatus(friendlyAuthError(e), 'red'); }
     };
 
     window.signOut = async function() {
