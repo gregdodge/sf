@@ -2105,6 +2105,13 @@ html:where(.pg-admin),
   box-shadow: 0 2px 8px rgba(192, 57, 43, 0.10);
 }
 
+/* ===== frozen list: review counts get a fixed width, so the stars line up in a column ===== */
+:where(.pg-frozen) .pizza-reviews {
+  display: inline-block;
+  min-width: 64px;
+  text-align: right;
+}
+
 /* ===== logo image in place of the text, every page ... REMOVE THIS LINE AND ALL BELOW TO REVERT BACK TO TEXT LOGO ===== */
 .navbar .navbar-header .navbar-brand {
   width: 156px;

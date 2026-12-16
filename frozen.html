@@ -277,6 +277,13 @@
       }
     }
 
+    // The page is already called "Frozen Pizza", so drop a trailing " Frozen Pizza" from list names
+    function shortName(name) {
+      const n = (name || 'Unknown').trim();
+      const short = n.replace(/\s+Frozen Pizza$/i, '').trim();
+      return short || n;
+    }
+
     function renderList(pizzas) {
       const list = document.getElementById('pizza-list');
       if (pizzas.length === 0) {
@@ -288,7 +295,7 @@
         const ratingNum = p.avgRating ? `<span class="pizza-rating-num">(${p.avgRating.toFixed(1)})</span>` : '';
         const reviewCount = p.reviewCount ? `<span class="pizza-reviews">${p.reviewCount} review${p.reviewCount !== 1 ? 's' : ''}</span>` : '';
         return `<div class="pizza-row" data-id="${esc(p.id)}" onclick="showDetail(this.dataset.id)">
-          <span class="pizza-name">${esc(p.name || 'Unknown')}</span>
+          <span class="pizza-name">${esc(shortName(p.name))}</span>
           <span class="pizza-stars">${stars}${ratingNum}${reviewCount}</span>
         </div>`;
       }).join('');
