@@ -1915,6 +1915,56 @@ html:where(.pg-admin),
   }
 }
 
+/* ===== home page sidebar: tidier Most Reviewed and Top Reviewers lists ===== */
+:where(.pg-index) h5:has(+ #most-reviewed-list),
+:where(.pg-index) h5:has(+ #top-reviewers-list) {
+  font-size: 12px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: #777;
+  border-bottom: 2px solid #c0392b;
+  padding-bottom: 6px;
+  margin-bottom: 4px;
+}
+:where(.pg-index) :is(#most-reviewed-list, #top-reviewers-list) { counter-reset: rank; }
+:where(.pg-index) :is(#most-reviewed-list, #top-reviewers-list) > li {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0 !important;
+  padding: 5px 0;
+  border-bottom: 1px solid #e6e6e6;
+}
+:where(.pg-index) :is(#most-reviewed-list, #top-reviewers-list) > li:has(.badge) { counter-increment: rank; }
+:where(.pg-index) :is(#most-reviewed-list, #top-reviewers-list) > li:has(.badge)::before {
+  content: counter(rank);
+  flex: none;
+  width: 14px;
+  text-align: right;
+  font-size: 11px;
+  font-weight: bold;
+  color: #bbb;
+}
+/* names take the room and get "..." if too long; the count sits at the right edge */
+:where(.pg-index) :is(#most-reviewed-list, #top-reviewers-list) > li > a,
+:where(.pg-index) :is(#most-reviewed-list, #top-reviewers-list) > li > span:not(.badge) {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+:where(.pg-index) :is(#most-reviewed-list, #top-reviewers-list) > li > a:hover { text-decoration: none; color: #8e2a20 !important; }
+:where(.pg-index) :is(#most-reviewed-list, #top-reviewers-list) .badge {
+  flex: none;
+  background: none !important;
+  padding: 0;
+  font-size: 12px;
+  font-weight: bold;
+  color: #c0392b;
+}
+:where(.pg-index) #top-reviewers-list .badge { color: #666; }
+
 /* ===== logo image in place of the text, every page ... REMOVE THIS LINE AND ALL BELOW TO REVERT BACK TO TEXT LOGO ===== */
 .navbar .navbar-header .navbar-brand {
   width: 156px;
