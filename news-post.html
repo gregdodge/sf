@@ -83,8 +83,21 @@
     const db  = getFirestore(app);
     const auth = getAuth(app);
 
-    const postId = new URLSearchParams(window.location.search).get('id');
+    const postId = window.SF_PAGE?.post || new URLSearchParams(window.location.search).get('id');
     let postData = null;
+
+    // Swaps in the friendly address, but only once that page has been published
+    async function showFriendlyAddress(path) {
+      try {
+        const res = await fetch(path, { method: 'HEAD' });
+        if (!res.ok) return;
+        const base = document.createElement('base');   // keeps links like news.html working
+        base.href = new URL('.', location.href).href;
+        document.head.prepend(base);
+        document.querySelectorAll('a[href="#"]').forEach(a => a.setAttribute('href', 'javascript:void(0)'));
+        history.replaceState(null, '', path);
+      } catch (e) {}
+    }
 
     // Show user-supplied text as text, never as HTML
     function esc(v) {
@@ -117,6 +130,7 @@
         }
 
         document.getElementById('edit-btn').href = `add-news.html?edit=${postId}`;
+        if (!window.SF_PAGE && postData.slug) showFriendlyAddress('headlines/' + encodeURIComponent(postData.slug));
         document.getElementById('loading-msg').style.display = 'none';
         document.getElementById('post-wrap').style.display   = 'block';
         showNewsComments(app, [{ id: postId, card: document.querySelector('#post-wrap .post-card') }]);

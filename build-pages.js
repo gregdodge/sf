@@ -1,8 +1,8 @@
 /**
  * SliceFinder: runs on GitHub each time you upload (see .github/workflows/static.yml).
  * Copies the site into _site/ and adds one small page per restaurant and person:
- *   /restaurants/<slug>   /person/<slug>   /frozen/<slug>
- * You keep editing restaurant.html, profile.html and frozen.html as usual.
+ *   /restaurants/<slug>   /person/<slug>   /frozen/<slug>   /headlines/<slug>
+ * You keep editing restaurant.html, profile.html, frozen.html and news-post.html as usual.
  *
  * It also adds Google Analytics, the footer note and link-preview tags to every public page.
  */
@@ -90,6 +90,11 @@ fs.mkdirSync(`${OUT}/frozen`);
 const frozen = template('frozen');
 for (const [id, slug, name] of data.frozen || []) {
   write('frozen', slug, frozen({ title: `${name} – SliceFinder`, description: `Reviews and ratings for ${name} on SliceFinder.`, path: `frozen/${slug}`, data: { pizza: id } }));
+}
+fs.mkdirSync(`${OUT}/headlines`);
+const headline = template('news-post');
+for (const [id, slug, title, excerpt] of data.headlines || []) {
+  write('headlines', slug, headline({ title: `${title} – SliceFinder`, description: excerpt || `${title}: news from SliceFinder.`, path: `headlines/${slug}`, data: { post: id } }));
 }
 addAnalytics(OUT);
 console.log(`Built ${count} friendly pages.`);
