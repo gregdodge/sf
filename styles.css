@@ -1970,7 +1970,7 @@ html:where(.pg-admin),
 /* TO FIDDLE: change the numbers in this first rule. Everything else follows. */
 :where(.pg-index) .sidenav:has(#location-input) {
   --title-size: 20px;      /* "Find your slice!" (top heading) */
-  --heading-size: 15px;    /* "Something missing?" and "Suggestions?" */
+  --heading-size: 14px;    /* "Something missing?" and "Suggestions?" */
   --line-thickness: 1px;   /* red line under each heading */
   --space-below: 18px;     /* space after each section, before the next heading */
 }
