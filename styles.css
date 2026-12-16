@@ -2080,6 +2080,23 @@ html:where(.pg-admin),
   color: #fff;
 }
 
+/* ===== stars: one gold on every page (was orange and red) ===== */
+/* TO FIDDLE: change this one colour. A deeper gold is #e09900, a lighter one #f5b301. */
+:root { --star-gold: #f0a500; }
+:where(.pg-index) .recent-review-card .rr-stars,
+:where(.pg-index) .popup-inner .popup-stars,
+:where(.pg-restaurant) .stars,
+:where(.pg-restaurant) .star-picker span.on,
+:where(.pg-restaurant) .review-edit-stars span.on,
+:where(.pg-profile) .stars,
+:where(.pg-frozen) .pizza-stars,
+:where(.pg-frozen) .review-edit-stars span.active,
+:where(.pg-frozen) #detail-stars,
+:where(.pg-frozen) .review-stars,
+:where(.pg-frozen) .star-select span.active {
+  color: var(--star-gold);
+}
+
 /* ===== logo image in place of the text, every page ... REMOVE THIS LINE AND ALL BELOW TO REVERT BACK TO TEXT LOGO ===== */
 .navbar .navbar-header .navbar-brand {
   width: 156px;
