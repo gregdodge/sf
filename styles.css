@@ -454,22 +454,22 @@ html:where(.pg-add-restaurant, .pg-add-frozen),
   }
 }
 :where(.pg-index) .pizza-marker-wrap {
-  width: 38px;
-  height: 38px;
+  width: 28px;
+  height: 28px;
   cursor: pointer;
   pointer-events: auto !important;
 }
 :where(.pg-index) .pizza-marker {
-  width: 38px;
-  height: 38px;
+  width: 28px;
+  height: 28px;
   background: #c0392b;
-  border: 3px solid #fff;
+  border: 2px solid #fff;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 18px;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.35);
+  font-size: 14px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.35);
   cursor: pointer;
   pointer-events: none;
 }
