@@ -1973,7 +1973,7 @@ html:where(.pg-admin),
   --missing-font: 'Alfa Slab One', serif;
   --missing-weight: normal;
 
-  --suggest-size: 12px;      /* "Suggestions? Deep thoughts?" */
+  --suggest-size: 10px;      /* "Suggestions? Deep thoughts?" */
   --suggest-align: center;
   --suggest-font: 'Alfa Slab One', serif;
   --suggest-weight: normal;
