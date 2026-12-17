@@ -2143,6 +2143,31 @@ html:where(.pg-admin),
   text-align: right;
 }
 
+/* ===== frozen page: card look (same family as the profile page) ===== */
+/* TO FIDDLE: how wide the white card gets on a big screen. */
+:where(.pg-frozen) { --frozen-card-width: 820px; }
+:where(.pg-frozen) .col-sm-8 { background: #f4f4f4; }
+:where(.pg-frozen) :is(#list-view, #detail-panel) {
+  width: calc(100% - 32px);
+  max-width: var(--frozen-card-width);
+  margin: 18px auto 24px;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+  overflow: hidden;
+}
+:where(.pg-frozen) #pizza-list { padding: 0; }
+:where(.pg-frozen) .pizza-row:nth-child(even),
+:where(.pg-frozen) .pizza-row:nth-child(odd) { background: #fff; }
+:where(.pg-frozen) .pizza-row { padding: 14px 20px; border-bottom: 1px solid #eee; }
+:where(.pg-frozen) .pizza-row:last-child { border-bottom: none; }
+@media (max-width: 767px) {
+  :where(.pg-frozen) :is(#list-view, #detail-panel) {
+    width: calc(100% - 20px);
+    margin: 10px auto 16px;
+  }
+}
+
 /* ===== logo image in place of the text, every page ... REMOVE THIS LINE AND ALL BELOW TO REVERT BACK TO TEXT LOGO ===== */
 .navbar .navbar-header .navbar-brand {
   width: 156px;
