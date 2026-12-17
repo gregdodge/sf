@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SliceFinder</title>
+  <link rel="shortcut icon" type="image/png" href="https://gregdodge.github.io/sf/images/slice-icon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="https://gregdodge.github.io/sf/images/slice-icon.png">
+  <style>
+    html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+    img { position: fixed; inset: 0; width: 100vw; height: 100vh; }
+  </style>
+</head>
+<body>
+  <script>
+    // egg.html?i=vader shows one picture full screen; tap anywhere to go back.
+    // Only the pictures listed here can be shown. To add one: put it in /images and add a line.
+    var EGGS = {
+      vader:    { file: 'vader.gif',            fit: 'contain' },
+      squirrel: { file: 'sohungrysoscared.gif', fit: 'cover'   },
+      cat:      { file: 'dj-gato.gif',          fit: 'contain' },
+      rat:      { file: 'pizza-rat.gif',        fit: 'contain' }
+    };
+    var egg = EGGS[new URLSearchParams(location.search).get('i')];
+    if (!egg) {
+      location.replace('index.html');
+    } else {
+      var img = document.createElement('img');
+      img.src = 'https://gregdodge.github.io/sf/images/' + egg.file;
+      img.alt = '';
+      img.style.objectFit = egg.fit;
+      document.body.appendChild(img);
+      document.body.onclick = function () {
+        if (document.referrer) history.back(); else location.href = 'index.html';
+      };
+    }
+  </script>
+</body>
+</html>
