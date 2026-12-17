@@ -15,7 +15,7 @@ const SAFE = /^[A-Za-z0-9_-]{1,100}$/;
 
 // ── Traffic stats ────────────────────────────────────────────────
 const GA_ID = 'G-ZSYWDS6MQT';
-const NOT_COUNTED = new Set(['admin.html', 'fonts.html', 'sohungrysoscared.html']);
+const NOT_COUNTED = new Set(['admin.html', 'fonts.html', 'sohungrysoscared.html', 'scared.html', 'egg.html']);
 const GA_TAG = `  <script async src="https://www.googletagmanager.com/gtag/js?id=${GA_ID}"></script>
   <script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', '${GA_ID}');</script>
 `;

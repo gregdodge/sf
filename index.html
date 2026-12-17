@@ -159,6 +159,8 @@
 
  <footer><p>SliceFinder &copy;<script>document.write(new Date().getFullYear())</script></p></footer>
 
+ <script src="eggs.js"></script>
+
  <!-- ── Leaflet map init ─────────────────────────────────────────── -->
  <script>
    var map = L.map('map-frame', {
@@ -317,6 +319,7 @@ if (navigator.geolocation) {
      var state = document.getElementById('state-input').value.trim();
      var statusEl = document.getElementById('search-status');
      if (!city) { statusEl.textContent = 'Pizza Squirrel needs a city or ZIP'; statusEl.style.textAlign = 'center'; statusEl.style.color = '#c0392b'; statusEl.style.fontWeight = 'bold'; return; }
+     if (window.isVaderWord(city)) { location.href = 'egg.html?i=vader'; return; }
      statusEl.textContent = '';
      geocodeAndPan(city + (state ? ', ' + state : '') + ', USA', statusEl, 'Showing pizza near ' + city);
    }
@@ -327,6 +330,7 @@ if (navigator.geolocation) {
      var state = document.getElementById('mobile-state-input').value.trim();
      var statusEl = document.getElementById('mobile-search-status');
      if (!city) { statusEl.textContent = 'El gato requests a city or ZIP'; return; }
+     if (window.isVaderWord(city)) { location.href = 'egg.html?i=vader'; return; }
      statusEl.textContent = '';
      geocodeAndPan(city + (state ? ', ' + state : '') + ', USA', statusEl, 'Showing pizza near ' + city);
    }
@@ -567,6 +571,7 @@ if (navigator.geolocation) {
      window.allMarkers = [];
      let count = 0;
      restaurants.forEach(function(item) { addMarker(item.id, item.data); count++; });
+     if (count === 0 && window.vaderSays) window.vaderSays(window.EGG_LINES.noPizza);
       
      // const countLabel = count >= 100 ? '100+ slices found in your area!' : count + ' slice' + (count !== 1 ? 's' : '') + ' found in your area';
       const isMobile = window.innerWidth <= 800;
@@ -682,6 +687,7 @@ if (navigator.geolocation) {
 
 
    window.filterMarkersByName = function(query) {
+     if (window.isVaderWord(query)) { location.href = 'egg.html?i=vader'; return; }
      var q = query.toLowerCase().trim();
      var matchedMarkers = [];
      window.allMarkers.forEach(function(m) {
