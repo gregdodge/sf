@@ -113,6 +113,17 @@
           </div>
         </div>
 
+        <!-- Verify-email reminder (only shown to email sign-ups who haven't verified yet) -->
+        <div id="verify-banner" style="display:none; padding:14px 24px; background:#fff8f0; border-bottom:1px solid #ffe0b2; font-size:13px; color:#555; line-height:1.5;">
+          <strong style="color:#c0392b;">📧 One more step: verify your email.</strong><br>
+          We sent a link to <strong id="verify-email"></strong>. Click it (check spam too), then come back and tap the button.
+          <div style="margin-top:8px; display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+            <button class="btn btn-danger btn-sm" onclick="checkVerified()">I’ve verified my email</button>
+            <button class="btn btn-link btn-sm" onclick="resendVerification()" style="padding-left:0;">Resend email</button>
+            <span id="verify-msg" style="font-size:12px;"></span>
+          </div>
+        </div>
+
         <!-- Tabs -->
         <div class="profile-tabs">
           <div class="profile-tab active" onclick="showProfileTab('tab-reviews')">My Reviews</div>
@@ -552,9 +563,42 @@
       }
     }
 
+    // ── Verify-email reminder ────────────────────────────────────────
+    function showVerifyBanner(user) {
+      const needs = !user.emailVerified && user.providerData.some(p => p.providerId === 'password');
+      document.getElementById('verify-banner').style.display = needs ? 'block' : 'none';
+      if (needs) document.getElementById('verify-email').textContent = user.email;
+    }
+    function setVerifyMsg(text, color) {
+      const el = document.getElementById('verify-msg');
+      el.textContent = text; el.style.color = color || '#888';
+    }
+    window.resendVerification = async function() {
+      const user = auth.currentUser; if (!user) return;
+      try {
+        await sendEmailVerification(user, { url: new URL('profile.html', location.href).href });
+        setVerifyMsg('✅ Sent! Check your inbox and spam.', 'green');
+      } catch(e) {
+        setVerifyMsg(e.code === 'auth/too-many-requests' ? 'Please wait a minute before asking again.' : '❌ Could not send. Try again in a minute.', 'red');
+      }
+    };
+    window.checkVerified = async function() {
+      const user = auth.currentUser; if (!user) return;
+      setVerifyMsg('Checking…');
+      try {
+        await user.reload();
+        if (user.emailVerified) { await user.getIdToken(true); location.reload(); }
+        else setVerifyMsg('Not verified yet. Click the link in the email first (check spam).', '#c0392b');
+      } catch(e) { setVerifyMsg('❌ Could not check. Try again.', 'red'); }
+    };
+
     // ── Old SliceFinder reviews ──────────────────────────────────────
     // A Cloud Function matches the verified email to old reviews; the list never reaches the browser
     async function restoreOldReviews(user) {
+      // an old sign-in token still says "not verified" for up to an hour, so refresh it first
+      if (!user.emailVerified) {
+        try { await user.reload(); if (user.emailVerified) await user.getIdToken(true); } catch(e) {}
+      }
       let result;
       try {
         const { getFunctions, httpsCallable } = await import('https://www.gstatic.com/firebasejs/10.11.0/firebase-functions.js');
@@ -569,7 +613,7 @@
         await showReviews(user.uid, 'No reviews yet.');
         note.textContent = `🍕 Welcome back! We restored ${result.linked} of your old reviews.`;
       } else if (!result.verified) {
-        note.textContent = 'Returning from the old SliceFinder? Click the verification link we emailed you (check spam), then refresh this page.';
+        note.textContent = 'Returning from the old SliceFinder? Once your email is verified, your old reviews will show up here.';
       } else return;
       document.getElementById('restore-note')?.remove();
       list.before(note);
@@ -662,8 +706,10 @@
           document.getElementById('profile-content').style.display = 'block';
           navBtn.textContent = 'Sign Out';
           navBtn.onclick = () => fbSignOut(auth);
+          showVerifyBanner(user);
           await loadProfileData(user);
           await restoreOldReviews(user);
+          showVerifyBanner(user);   // hides itself if the check above found the email verified
         } else {
           document.getElementById('auth-gate').style.display = 'block';
           document.getElementById('profile-content').style.display = 'none';
