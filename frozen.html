@@ -359,9 +359,9 @@
       const full = pizza.avgRating ? Math.round(pizza.avgRating) : 0;
       document.getElementById('detail-stars').innerHTML = full
         ? `${'★'.repeat(full)}${'☆'.repeat(5 - full)} <span style="font-size:14px; color:#888;">(${pizza.avgRating.toFixed(1)})</span>`
-        : '<span style="color:#ccc;">No ratings yet</span>';
+        : '<span class="no-rating">No ratings yet</span>';
       document.getElementById('detail-review-count').textContent =
-        pizza.reviewCount ? `${pizza.reviewCount} review${pizza.reviewCount !== 1 ? 's' : ''}` : 'No reviews yet';
+        pizza.reviewCount ? `${pizza.reviewCount} review${pizza.reviewCount !== 1 ? 's' : ''}` : '';   // empty: the "be the first" line below already says it
 
       document.getElementById('detail-reviews').innerHTML = '<em style="color:#aaa;">Loading reviews…</em>';
       document.getElementById('list-view').style.display  = 'none';
