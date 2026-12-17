@@ -539,9 +539,11 @@ html:where(.pg-add-restaurant, .pg-add-frozen),
 }
 :where(.pg-index) #mobile-search-status,
 :where(.pg-index) #search-status {
-  font-size: 11px;
-  color: #888;
-  margin-top: 4px;
+  font-size: 12px;
+  color: #c0392b;      /* these lines only ever show a problem ("Location not found..."), so red */
+  font-weight: bold;
+  text-align: center;
+  margin-top: 6px;
   min-height: 16px;
 }
 :where(.pg-index) #search-area-btn {
