@@ -115,7 +115,7 @@
 
         <!-- Verify-email reminder (only shown to email sign-ups who haven't verified yet) -->
         <div id="verify-banner" style="display:none; padding:14px 24px; background:#fff8f0; border-bottom:1px solid #ffe0b2; font-size:13px; color:#555; line-height:1.5;">
-          <strong style="color:#c0392b;">📧 One more step: verify your email.</strong><br>
+          <strong style="color:#c0392b;">One more step: verify your email.</strong><br>
           We sent a link to <strong id="verify-email"></strong>. Click it (check spam too), then come back and tap the button.
           <div style="margin-top:8px; display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
             <button class="btn btn-danger btn-sm" onclick="checkVerified()">I’ve verified my email</button>
@@ -168,7 +168,7 @@
               ondragleave="this.classList.remove('drag-over')"
               ondrop="handleDrop(event)"
               onclick="document.getElementById('avatar-file-input').click()">
-              <div>📁 Drag & drop a photo here, or <span style="color:#c0392b; font-weight:bold;">click to browse</span></div>
+              <div>Drag & drop a photo here, or <span style="color:#c0392b; font-weight:bold;">click to browse</span></div>
               <div style="font-size:11px; margin-top:4px;">JPG, PNG, GIF up to 10MB</div>
             </div>
             <input type="file" id="avatar-file-input" accept="image/*" style="display:none" onchange="handleFileSelect(this.files[0])">

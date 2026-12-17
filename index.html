@@ -51,10 +51,6 @@
 
        <!-- Left Sidebar -->
        <div class="col-sm-2 sidenav">
-         <p>
-           <a href="https://twitter.com/slicefinder" class="twitter-follow-button"
-              data-show-count="false" data-lang="en">Follow @slicefinder</a>
-         </p>
          <h5 style="padding-top:20px"><strong>Most Reviewed</strong></h5>
          <ul class="list-unstyled" id="most-reviewed-list" style="font-size:13px;">
            <li style="color:#aaa; font-style:italic;">Loading…</li>
@@ -162,8 +158,6 @@
  </div>
 
  <footer><p>SliceFinder &copy;<script>document.write(new Date().getFullYear())</script></p></footer>
-
- <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
 
  <!-- ── Leaflet map init ─────────────────────────────────────────── -->
  <script>
@@ -280,7 +274,7 @@ if (navigator.geolocation) {
        '<div class="popup-inner">' +
        '<h4><strong>' + esc(r.name) + '</strong></h4>' +
        starsHtml +
-       '<div class="popup-addr">📍 ' + esc(r.address) + ', ' + esc(r.city) + '</div>' +
+       '<div class="popup-addr">' + esc(r.address) + ', ' + esc(r.city) + '</div>' +
        (r.hours ? '<div class="popup-hours">⏰ ' + esc(r.hours) + '</div>' : '') +
        (tagsHtml ? '<div class="popup-tags">' + tagsHtml + '</div>' : '') +
        '<a href="restaurant.html?id=' + encodeURIComponent(docId) + '" class="popup-btn">View Restaurant →</a>' +

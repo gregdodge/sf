@@ -83,7 +83,7 @@
 
       <!-- Map -->
       <div class="section-card">
-        <div class="section-title">📍 Location</div>
+        <div class="section-title">Location</div>
         <div id="detail-map"></div>
       </div>
 
@@ -94,7 +94,7 @@
           <!-- Photos populated by JS -->
         </div>
         <div id="photo-upload-wrap" style="display:none; margin-bottom:24px;">
-          <button class="btn btn-default btn-sm" onclick="openPhotoUpload()">📷 Add Photo</button>
+          <button class="btn btn-default btn-sm" onclick="openPhotoUpload()">Add Photo</button>
           <span id="photo-upload-status" style="font-size:12px; color:#888; margin-left:8px;"></span>
         </div>
       </div>
@@ -487,7 +487,7 @@
         const toggle = document.createElement('button');
         toggle.type = 'button';
         toggle.className = 'review-action comment-toggle';
-        toggle.textContent = '💬 Comment';
+        toggle.textContent = 'Comment';
         toggle.addEventListener('click', () => openCommentForm(box, toggle, reviewId));
         const actions = card.querySelector('.review-actions');
         actions.querySelector('.comment-toggle')?.remove();

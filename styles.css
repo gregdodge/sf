@@ -1865,7 +1865,7 @@ html:where(.pg-admin),
 /* ===== Reviewers who have not signed up yet are grey; red names are clickable ===== */
 :where(.pg-restaurant) .review-card span.reviewer { color: #999; }
 :where(.pg-frozen) .review-user { color: #999; }
-:where(.pg-index) #top-reviewers-list span:not(.badge) { color: #999; }
+:where(.pg-index) #top-reviewers-list span:not(.badge) { color: #555; }
 
 /* ===== home page: tappable review cards and phone hints ===== */
 /* the whole card is the link, not just the restaurant name */
@@ -2208,6 +2208,9 @@ html:where(.pg-admin),
   font-size: 12px;
   margin: 0 6px 8px 0;
 }
+
+/* Most Reviewed: the count on the right already says it, so no 1-5 rank numbers there (Top Reviewers keeps them) */
+:where(.pg-index) #most-reviewed-list > li:has(.badge)::before { display: none; }
 
 /* ===== logo image in place of the text, every page ... REMOVE THIS LINE AND ALL BELOW TO REVERT BACK TO TEXT LOGO ===== */
 .navbar .navbar-header .navbar-brand {
