@@ -1972,7 +1972,7 @@ html:where(.pg-admin),
   --missing-weight: normal;
 
   --suggest-size: 12px;      /* "Suggestions? Deep thoughts?" */
-  --suggest-align: left;
+  --suggest-align: center;
   --suggest-font: 'Alfa Slab One', serif;
   --suggest-weight: normal;
   --suggest-space-above: 10px;   /* extra space above "Suggestions?" */
