@@ -2168,6 +2168,47 @@ html:where(.pg-admin),
   }
 }
 
+/* ===== restaurant page: Location, Photos and Reviews each sit in a white card ===== */
+:where(.pg-restaurant) .section-card {
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+  padding: 20px 28px;
+  margin-bottom: 24px;
+}
+:where(.pg-restaurant) .section-card .section-title { margin-top: 0; }
+/* the content inside already had its own bottom spacing; the card's padding replaces it */
+:where(.pg-restaurant) .section-card :is(#detail-map, .map-fallback, #photo-grid) { margin-bottom: 0 !important; }
+:where(.pg-restaurant) .section-card #photo-upload-wrap { margin: 12px 0 0 !important; }
+:where(.pg-restaurant) .section-card #reviews-list .review-card:last-child { margin-bottom: 0; }
+@media (max-width: 600px) {
+  :where(.pg-restaurant) .section-card { padding: 16px 16px; }
+}
+/* keep the map from poking past the card's edge (its inline border added 2px) */
+:where(.pg-restaurant) .section-card .map-fallback { box-sizing: border-box; }
+/* "Write a Review" gets the same card look as the sections above it */
+:where(.pg-restaurant) .review-form-card {
+  border: 0;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+  padding: 20px 28px;
+  margin-top: 0;
+}
+@media (max-width: 600px) {
+  :where(.pg-restaurant) .review-form-card { padding: 16px 16px; }
+}
+
+/* ===== restaurant tags (Thin Crust, Delivers...) on the dark header ===== */
+:where(.pg-restaurant) .restaurant-hero #r-tags { margin-top: 10px; }
+:where(.pg-restaurant) .restaurant-hero .tag-chip {
+  background: rgba(255,255,255,0.12);
+  color: #f3e3e0;
+  border: 1px solid rgba(255,255,255,0.28);
+  border-radius: 14px;
+  padding: 4px 13px;
+  font-size: 12px;
+  margin: 0 6px 8px 0;
+}
+
 /* ===== logo image in place of the text, every page ... REMOVE THIS LINE AND ALL BELOW TO REVERT BACK TO TEXT LOGO ===== */
 .navbar .navbar-header .navbar-brand {
   width: 156px;
