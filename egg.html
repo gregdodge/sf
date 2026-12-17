@@ -17,9 +17,9 @@
     // Only the pictures listed here can be shown. To add one: put it in /images and add a line.
     var EGGS = {
       vader:    { file: 'vader.gif',            fit: 'contain' },
-      squirrel: { file: 'sohungrysoscared.gif', fit: 'cover'   },
-      cat:      { file: 'dj-gato.gif',          fit: 'contain' },
-      rat:      { file: 'pizza-rat.gif',        fit: 'contain' }
+      scared: { file: 'sohungrysoscared.gif', fit: 'cover'   },
+      djcat:      { file: 'dj-gato.gif',          fit: 'contain' },
+      pizzarat:      { file: 'pizza-rat.gif',        fit: 'contain' }
     };
     var egg = EGGS[new URLSearchParams(location.search).get('i')];
     if (!egg) {
