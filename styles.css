@@ -1368,21 +1368,21 @@ html:where(.pg-restaurant),
   color: #444;
 }
 :where(.pg-frozen) .back-btn {
-  color: #c0392b;
-  background: #fff;
-  border: 2px solid #c0392b;
-  border-radius: 20px;
-  padding: 8px 18px;
+  color: #999;
+  background: none;
+  border: 0;
+  padding: 0;
   cursor: pointer;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: bold;
   margin-bottom: 14px;
   display: inline-block;
 }
 :where(.pg-frozen) .back-btn:hover,
 :where(.pg-frozen) .back-btn:focus {
-  background: #c0392b;
-  color: #fff;
+  background: none;
+  color: #c0392b;
+  outline: none;
 }
 :where(.pg-frozen) #review-form {
   margin-top: 20px;
