@@ -3,8 +3,8 @@
   var IMAGES = 'https://gregdodge.github.io/sf/images/';
 
   window.EGG_LINES = {
-    noPizza: 'I find your lack of pizza disturbing',
-    oneStar: 'This pizza has failed me for the last time'
+    noPizza: 'I find your lack of slices disturbing',
+    oneStar: 'This slice has failed me for the last time'
   };
 
   // typing any of these into a search box opens the Vader page
