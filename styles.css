@@ -1958,12 +1958,26 @@ html:where(.pg-admin),
 :where(.pg-index) #top-reviewers-list .badge { color: #666; }
 
 /* ===== home page right panel: same look as the left lists ===== */
-/* TO FIDDLE: change the numbers in this first rule. Everything else follows. */
+/* TO FIDDLE: change the values in this first rule. Everything else follows.
+   align:  left | center | right
+   font:   'Alfa Slab One', serif   (the logo/heading font)
+           Tahoma, sans-serif       (the body font; pair it with weight: bold)
+   weight: normal | bold                                                      */
 :where(.pg-index) .sidenav:has(#location-input) {
-  --title-size: 22px;      /* "Find your slice!" (top heading) */
-  --heading-size: 12px;    /* "Something missing?" and "Suggestions?" */
+  --title-size: 22px;        /* "Find your slice!" (top heading) */
+
+  --missing-size: 12px;      /* "Something missing?" */
+  --missing-align: center;
+  --missing-font: 'Alfa Slab One', serif;
+  --missing-weight: normal;
+
+  --suggest-size: 12px;      /* "Suggestions? Deep thoughts?" */
+  --suggest-align: left;
+  --suggest-font: 'Alfa Slab One', serif;
+  --suggest-weight: normal;
+
   --line-thickness: 0.5px;   /* red line under each heading */
-  --space-below: 20px;     /* space after each section, before the next heading */
+  --space-below: 20px;       /* space after each section, before the next heading */
 }
 :where(.pg-index) .sidenav:has(#location-input) h5,
 :where(.pg-index) .sidenav:has(#location-input) h6 {
@@ -1971,17 +1985,33 @@ html:where(.pg-admin),
   font-weight: normal;
   color: #c0392b !important;
   text-align: left !important;
-  font-size: var(--heading-size) !important;
   line-height: 1.2;
   padding: 0 0 5px !important;
   margin: 0 0 10px !important;
   border-bottom: var(--line-thickness) solid #ffffff; /*c0392b */
 }
-:where(.pg-index) .sidenav:has(#location-input) h5:first-child { font-size: var(--title-size) !important; }
-:where(.pg-index) .sidenav:has(#location-input) h5:first-child { text-align: center !important; }
-:where(.pg-index) .sidenav:has(#location-input) h6 { margin-top: 10px !important; }
+/* top heading */
+:where(.pg-index) .sidenav:has(#location-input) h5:first-child {
+  font-size: var(--title-size) !important;
+  text-align: center !important;
+}
+/* "Something missing?" */
+:where(.pg-index) .sidenav:has(#location-input) h5:not(:first-child) {
+  font-size: var(--missing-size) !important;
+  text-align: var(--missing-align) !important;
+  font-family: var(--missing-font) !important;
+  font-weight: var(--missing-weight);
+}
+/* "Suggestions? Deep thoughts?" */
+:where(.pg-index) .sidenav:has(#location-input) h6 {
+  margin-top: 10px !important;
+  font-size: var(--suggest-size) !important;
+  text-align: var(--suggest-align) !important;
+  font-family: var(--suggest-font) !important;
+  font-weight: var(--suggest-weight);
+}
 :where(.pg-index) .sidenav:has(#location-input) h5 strong,
-:where(.pg-index) .sidenav:has(#location-input) h6 strong { font-weight: normal; }
+:where(.pg-index) .sidenav:has(#location-input) h6 strong { font-weight: inherit; }
 :where(.pg-index) .sidenav:has(#location-input) hr {
   margin: var(--space-below) 0 var(--space-below);
   border-top: 1px solid #e0e0e0;
