@@ -542,6 +542,7 @@ if (navigator.geolocation) {
 
 
    const RADIUS = 0.10;
+   const MAX_PINS = 400;   // most pins shown at once. Densest area today (Brooklyn) has ~280. Best-rated and newest spots are kept first.
    const CACHE_KEY = 'sf-restaurants-cache';
    const CACHE_TTL = 60 * 60 * 1000; // 1 hour
 
@@ -593,11 +594,11 @@ if (navigator.geolocation) {
        let snapshot;
        try {
          snapshot = await getDocs(query(collection(db, 'restaurants'), ...box,
-           where('lng', '>=', lng - RADIUS), where('lng', '<=', lng + RADIUS), limit(300)));
+           where('lng', '>=', lng - RADIUS), where('lng', '<=', lng + RADIUS), limit(MAX_PINS)));
        } catch(e) {
          // until the lat+lng index exists, fall back to the old query
          console.warn('Create the lat/lng index to save reads:', e.message);
-         snapshot = await getDocs(query(collection(db, 'restaurants'), ...box, limit(300)));
+         snapshot = await getDocs(query(collection(db, 'restaurants'), ...box, limit(MAX_PINS)));
        }
        const restaurants = [];
        snapshot.forEach(function(docSnap) {
@@ -607,7 +608,7 @@ if (navigator.geolocation) {
          }
        });
        restaurants.sort((a, b) => (b.data.avgRating || 0) - (a.data.avgRating || 0));
-       const capped = restaurants.slice(0, 300);
+       const capped = restaurants.slice(0, MAX_PINS);
        setCachedRestaurants(lat, lng, capped);
        renderRestaurants(capped);
      } catch(e) {
@@ -652,10 +653,10 @@ if (navigator.geolocation) {
      if (mine !== searchNumber) return; // a newer search has started
      const near = all.filter(({ data: r }) => r.lat && r.lng &&
        Math.abs(r.lat - lat) <= RADIUS && Math.abs(r.lng - lng) <= RADIUS);
-     // new spots first, so the 300 cap never hides them
+     // new spots first, so the pin cap never hides them
      near.sort((a, b) => (b.data.isNew ? 1 : 0) - (a.data.isNew ? 1 : 0) ||
        (b.data.avgRating || 0) - (a.data.avgRating || 0));
-     renderRestaurants(near.slice(0, 300));
+     renderRestaurants(near.slice(0, MAX_PINS));
    };
 
    // ── Contact form ──────────────────────────────────────────────────
