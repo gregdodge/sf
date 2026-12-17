@@ -2210,7 +2210,7 @@ html:where(.pg-admin),
 }
 
 /* Most Reviewed: the count on the right already says it, so no 1-5 rank numbers there (Top Reviewers keeps them) */
-:where(.pg-index) #most-reviewed-list > li:has(.badge)::before { display: none; }
+:where(.pg-index) :is(#most-reviewed-list, #top-reviewers-list) > li:has(.badge)::before { display: none; }
 
 /* ===== logo image in place of the text, every page ... REMOVE THIS LINE AND ALL BELOW TO REVERT BACK TO TEXT LOGO ===== */
 .navbar .navbar-header .navbar-brand {
