@@ -1977,7 +1977,7 @@ html:where(.pg-admin),
   --suggest-align: center;
   --suggest-font: 'Alfa Slab One', serif;
   --suggest-weight: normal;
-  --suggest-space-above: 20px;   /* extra space above "Suggestions?" */
+  --suggest-space-above: 30px;   /* extra space above "Suggestions?" */
 
   --line-thickness: 0.5px;   /* red line under each heading */
   --space-below: 20px;       /* space after each section, before the next heading */
