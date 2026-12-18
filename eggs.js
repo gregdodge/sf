@@ -16,10 +16,13 @@
   window.vaderSays = function (line) {
     var old = document.getElementById('vader-toast');
     if (old) old.remove();
+    // on phones the keyboard covers the bottom of the screen, so put it away and show the pop-up near the top
+    var phone = window.innerWidth <= 800;
+    if (phone && document.activeElement && document.activeElement.blur) document.activeElement.blur();
     var box = document.createElement('div');
     box.id = 'vader-toast';
     box.setAttribute('role', 'status');
-    box.style.cssText = 'position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:3000;' +
+    box.style.cssText = 'position:fixed;left:50%;' + (phone ? 'top:70px;' : 'bottom:20px;') + 'transform:translateX(-50%);z-index:3000;' +
       'display:flex;align-items:center;gap:14px;max-width:92vw;padding:10px 18px 10px 10px;' +
       'background:#111;color:#fff;border-radius:8px;box-shadow:0 4px 16px rgba(0,0,0,.4);' +
       'font:bold 14px Tahoma,sans-serif;cursor:pointer;';

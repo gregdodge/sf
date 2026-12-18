@@ -2222,6 +2222,13 @@ html:where(.pg-admin),
   font-style: italic;
 }
 
+/* ===== news heading: shorter wording on phones ===== */
+:where(.pg-news) #news-header .hd-narrow { display: none; }
+@media (max-width:767px) {
+  :where(.pg-news) #news-header .hd-wide { display: none; }
+  :where(.pg-news) #news-header .hd-narrow { display: inline; }
+}
+
 /* ===== logo image in place of the text, every page ... REMOVE THIS LINE AND ALL BELOW TO REVERT BACK TO TEXT LOGO ===== */
 .navbar .navbar-header .navbar-brand {
   width: 156px;
