@@ -5,6 +5,8 @@ import { getFirestore, collection, query, where, getDocs, getDoc, addDoc, delete
 import { getAuth, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.11.0/firebase-auth.js';
 
 const esc = v => String(v ?? '').replace(/[&<>"'`\\]/g, c => '&#' + c.charCodeAt(0) + ';');
+const bold = v => esc(v).replace(/\*\*(?=\S)([^*\n]+?)\*\*/g, '<b>$1</b>'); // **bold** only; everything else stays plain text
+
 const when = ts => ts?.toDate ? ts.toDate().toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' }) : 'just now';
 const time = c => c.createdAt?.toMillis ? c.createdAt.toMillis() : Date.now();
 
@@ -52,7 +54,7 @@ async function draw() {
         <a class="comment-user" href="profile.html?user=${esc(encodeURIComponent(c.uid))}">${esc(c.username || 'Anonymous')}</a>
         <span class="comment-date">${when(c.createdAt)}</span>
         ${user && (isAdmin || user.uid === c.uid) ? '<button type="button" class="comment-delete" title="Delete comment">✕</button>' : ''}
-        <div class="comment-text">${esc(c.text)}</div>`;
+        <div class="comment-text">${bold(c.text)}</div>`;
       row.querySelector('.comment-delete')?.addEventListener('click', () => remove(c.id));
       wrap.appendChild(row);
     });

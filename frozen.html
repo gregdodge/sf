@@ -245,6 +245,7 @@
 
     // ── Helpers ─────────────────────────────────────────────────────────
     // Show user-supplied text as text, never as HTML
+    const bold = v => esc(v).replace(/\*\*(?=\S)([^*\n]+?)\*\*/g, '<b>$1</b>'); // **bold** only; everything else stays plain text
     function esc(v) {
       return String(v ?? '').replace(/[&<>"'`\\]/g, c => '&#' + c.charCodeAt(0) + ';');
     }
@@ -445,7 +446,7 @@
                 ? `<a href="profile.html?user=${esc(encodeURIComponent(rv.uid))}" style="color:#c0392b; text-decoration:none;">${esc(rv.username || 'Anonymous')}</a>`
                 : esc(rv.username || 'Anonymous')}</div>
               ${stars ? `<div class="review-stars">${stars}</div>` : ''}
-              <div class="review-text" style="white-space:pre-line;">${esc(rv.text)}</div>
+              <div class="review-text" data-raw="${esc(rv.text)}" style="white-space:pre-line;">${bold(rv.text)}</div>
               ${editBtns}
             </div>`;
           }).join('');
@@ -606,7 +607,7 @@
       const currentRating = +btn.dataset.rating;
       const block = document.getElementById('frv-' + reviewId);
       if (!block) return;
-      const currentText = block.querySelector('.review-text')?.textContent || '';
+      const currentText = block.querySelector('.review-text')?.dataset.raw ?? '';
       const stars = [1,2,3,4,5].map(v =>
         `<span data-val="${v}" class="${v <= currentRating ? 'active' : ''}" onclick="setEditStar(this,'frv-edit-${reviewId}')">${'★'}</span>`
       ).join('');

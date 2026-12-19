@@ -224,6 +224,7 @@
     const CLOUDINARY_PRESET = 'jmp5bdjn';
 
     // Show user-supplied text as text, never as HTML
+    const bold = v => esc(v).replace(/\*\*(?=\S)([^*\n]+?)\*\*/g, '<b>$1</b>'); // **bold** only; everything else stays plain text
     function esc(v) {
       return String(v ?? '').replace(/[&<>"'`\\]/g, c => '&#' + c.charCodeAt(0) + ';');
     }
@@ -448,7 +449,7 @@
           <span class="review-date">${dateStr}</span>
           <span class="stars" style="float:right;">${'★'.repeat(n) + '☆'.repeat(5 - n)}</span>
         </div>
-        <div class="review-text" style="white-space:pre-line;">${esc(rv.text)}</div>
+        <div class="review-text" style="white-space:pre-line;">${bold(rv.text)}</div>
       `;
       return div;
     }

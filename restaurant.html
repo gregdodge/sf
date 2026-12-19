@@ -213,6 +213,7 @@
     }
 
     // Show user-supplied text as text, never as HTML
+    const bold = v => esc(v).replace(/\*\*(?=\S)([^*\n]+?)\*\*/g, '<b>$1</b>'); // **bold** only; everything else stays plain text
     function esc(v) {
       return String(v ?? '').replace(/[&<>"'`\\]/g, c => '&#' + c.charCodeAt(0) + ';');
     }
@@ -445,7 +446,7 @@
               <span class="review-date">${formatDate(rv.createdAt, rv.importedFrom)}</span>
             </div>
           </div>
-          <div class="review-text" style="white-space:pre-line;">${esc(rv.text)}</div>
+          <div class="review-text" data-raw="${esc(rv.text)}" style="white-space:pre-line;">${bold(rv.text)}</div>
           <div class="review-actions">${editBtns}</div>
         `;
         listEl.appendChild(div);
@@ -480,7 +481,7 @@
             <a class="comment-user" href="profile.html?user=${esc(encodeURIComponent(c.uid))}">${esc(c.username || 'Anonymous')}</a>
             <span class="comment-date">${c.createdAt ? formatDate(c.createdAt) : 'just now'}</span>
             ${canDelete ? '<button type="button" class="comment-delete" title="Delete comment">✕</button>' : ''}
-            <div class="comment-text">${esc(c.text)}</div>`;
+            <div class="comment-text">${bold(c.text)}</div>`;
           row.querySelector('.comment-delete')?.addEventListener('click', () => removeComment(c.id));
           box.appendChild(row);
         });
@@ -851,7 +852,7 @@
       const card = document.getElementById('rv-' + reviewId);
       if (!card) return;
       // Get current text from the rendered card
-      const currentText = card.querySelector('.review-text')?.textContent || '';
+      const currentText = card.querySelector('.review-text')?.dataset.raw ?? '';
       const starsHtml = [1,2,3,4,5].map(v =>
         `<span data-val="${v}" class="${v <= currentRating ? 'on' : ''}" onclick="setReviewEditStar(this,'${reviewId}')">${'★'}</span>`
       ).join('');
