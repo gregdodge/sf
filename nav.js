@@ -1,0 +1,30 @@
+// Phone menu (hamburger): opens and closes the #bs-navbar dropdown.
+// Closes again on a tap outside it, a tap on one of its links, or the Esc key.
+// Loaded right after </nav> on every page that has the menu. Looks are in styles.css ("phone menu").
+(function () {
+  var btn = document.getElementById('nav-toggle');
+  var nav = document.getElementById('bs-navbar');
+  if (!btn || !nav) return;
+  btn.setAttribute('aria-controls', 'bs-navbar');
+
+  function isOpen() { return nav.classList.contains('open'); }
+  function setOpen(open) {
+    nav.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+
+  btn.addEventListener('click', function () { setOpen(!isOpen()); });
+
+  // Capture phase, so taps on the map still count even though Leaflet handles them itself
+  document.addEventListener('pointerdown', function (e) {
+    if (isOpen() && !nav.contains(e.target) && !btn.contains(e.target)) setOpen(false);
+  }, true);
+
+  nav.addEventListener('click', function (e) {
+    if (e.target.closest('a')) setOpen(false);
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && isOpen()) { setOpen(false); btn.focus(); }
+  });
+})();

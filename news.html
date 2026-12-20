@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html class="pg-news" lang="en">
 <head>
@@ -27,7 +26,6 @@
           <li><a href="index.html">Restaurants</a></li>
           <li><a href="frozen.html">Frozen Pizza</a></li>
           <li class="active"><a href="news.html">Headlines</a></li>
-          <li><a href="profile.html">My Profile</a></li>
         </ul>
         <ul class="nav navbar-nav navbar-right">
           <li><a href="profile.html" id="nav-auth-btn" style="color:#c0392b !important;font-weight:bold;">Login</a></li>
@@ -35,6 +33,7 @@
       </div>
     </div>
   </nav>
+  <script src="nav.js"></script>
 
   <div id="news-header">
     <span><a href="https://gregdodge.github.io/sf/images/pizza-cat-face.png" style="text-decoration: none !important;" title="PIZZA FACE"><img src="https://gregdodge.github.io/sf/images/pizza-cat-face.png" style="width:40px;display:inline;"/></a> &nbsp;<span class="hd-wide">Latest SliceFinder and pizza related happenings</span><span class="hd-narrow">What’s the haps with pizza</span></span>
@@ -49,13 +48,6 @@
 
   <footer><p>SliceFinder &copy;<script>document.write(new Date().getFullYear())</script></p></footer>
 
-  <script>
-    document.getElementById('nav-toggle').addEventListener('click', function() {
-      var nav = document.getElementById('bs-navbar');
-      nav.classList.toggle('open');
-      this.setAttribute('aria-expanded', nav.classList.contains('open'));
-    });
-  </script>
 
   <script type="module">
     import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.11.0/firebase-app.js';

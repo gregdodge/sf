@@ -29,7 +29,6 @@
           <li><a href="index.html">Restaurants</a></li>
           <li><a href="frozen.html">Frozen Pizza</a></li>
           <li><a href="news.html">Headlines</a></li>
-          <li><a href="profile.html">My Profile</a></li>
         </ul>
         <ul class="nav navbar-nav navbar-right">
           <li><a href="profile.html" id="nav-auth-btn" style="color:#c0392b !important;font-weight:bold;">Login</a></li>
@@ -37,6 +36,7 @@
       </div>
     </div>
   </nav>
+  <script src="nav.js"></script>
 
   <!-- Add Restaurant Form -->
   <div class="form-card container">
@@ -274,13 +274,6 @@
     };
   </script>
 
-  <script>
-    document.getElementById('nav-toggle').addEventListener('click', function() {
-      var nav = document.getElementById('bs-navbar');
-      nav.classList.toggle('open');
-      this.setAttribute('aria-expanded', nav.classList.contains('open'));
-    });
-  </script>
 
   <script type="module">
     import { initializeApp, getApps } from 'https://www.gstatic.com/firebasejs/10.11.0/firebase-app.js';

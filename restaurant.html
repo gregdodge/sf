@@ -27,7 +27,6 @@
           <li class="active"><a href="index.html">Restaurants</a></li>
           <li><a href="frozen.html">Frozen Pizza</a></li>
           <li><a href="news.html">Headlines</a></li>
-          <li><a href="profile.html">My Profile</a></li>
         </ul>
         <ul class="nav navbar-nav navbar-right">
           <li><a href="profile.html" id="nav-auth-btn" style="color:#c0392b !important;font-weight:bold;">Login</a></li>
@@ -35,6 +34,7 @@
       </div>
     </div>
   </nav>
+  <script src="nav.js"></script>
 
   <div id="loading">🍕 Loading restaurant…</div>
   <div id="error-msg"><h3>Restaurant not found.</h3><a href="index.html" >← Back to map</a></div>
@@ -922,13 +922,6 @@
 
   <script src="https://upload-widget.cloudinary.com/global/all.js" type="text/javascript"></script>
 
-  <script>
-    document.getElementById('nav-toggle').addEventListener('click', function() {
-      var nav = document.getElementById('bs-navbar');
-      nav.classList.toggle('open');
-      this.setAttribute('aria-expanded', nav.classList.contains('open'));
-    });
-  </script>
 
 </body>
 </html>

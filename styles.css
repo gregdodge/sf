@@ -13,27 +13,6 @@ footer p {
   letter-spacing: 1px;
 }
 
-/* ===== profile, frozen, news, news-post, add-news ===== */
-@media (max-width:767px) {
-  :where(.pg-profile, .pg-frozen, .pg-news, .pg-news-post, .pg-add-news) #bs-navbar {
-    display: none;
-    width: 100%;
-  }
-  :where(.pg-profile, .pg-frozen, .pg-news, .pg-news-post, .pg-add-news) #bs-navbar.open {
-    display: block;
-  }
-  :where(.pg-profile, .pg-frozen, .pg-news, .pg-news-post, .pg-add-news) #bs-navbar .nav > li > a {
-    color: #fff !important;
-    padding: 10px 16px;
-  }
-  :where(.pg-profile, .pg-frozen, .pg-news, .pg-news-post, .pg-add-news) #bs-navbar .nav > li > a:hover {
-    background: #333 !important;
-  }
-  :where(.pg-profile, .pg-frozen, .pg-news, .pg-news-post, .pg-add-news) #nav-toggle {
-    display: block !important;
-  }
-}
-
 /* ===== restaurant, profile, news, news-post ===== */
 :where(.pg-restaurant, .pg-profile, .pg-news, .pg-news-post) .navbar {
   margin-bottom: 0;
@@ -41,36 +20,7 @@ footer p {
   width: 100%;
 }
 
-/* ===== restaurant, add-restaurant, add-frozen, admin ===== */
-@media (max-width: 767px) {
-  :where(.pg-restaurant, .pg-add-restaurant, .pg-add-frozen, .pg-admin) #bs-navbar {
-    display: none;
-    width: 100%;
-  }
-  :where(.pg-restaurant, .pg-add-restaurant, .pg-add-frozen, .pg-admin) #bs-navbar.open {
-    display: block;
-  }
-  :where(.pg-restaurant, .pg-add-restaurant, .pg-add-frozen, .pg-admin) #bs-navbar .nav > li > a {
-    color: #fff !important;
-    padding: 10px 16px;
-  }
-  :where(.pg-restaurant, .pg-add-restaurant, .pg-add-frozen, .pg-admin) #bs-navbar .nav > li > a:hover {
-    background: #333 !important;
-  }
-  :where(.pg-restaurant, .pg-add-restaurant, .pg-add-frozen, .pg-admin) #nav-toggle {
-    display: block !important;
-  }
-}
 
-/* ===== frozen, news, news-post, add-news ===== */
-@media (min-width:767px) {
-  :where(.pg-frozen, .pg-news, .pg-news-post, .pg-add-news) #bs-navbar {
-    display: block !important;
-  }
-  :where(.pg-frozen, .pg-news, .pg-news-post, .pg-add-news) #nav-toggle {
-    display: none !important;
-  }
-}
 
 /* ===== add-restaurant, add-frozen, add-news, admin ===== */
 :where(.pg-add-restaurant, .pg-add-frozen, .pg-add-news, .pg-admin) .navbar {
@@ -100,14 +50,6 @@ html:where(.pg-profile, .pg-news, .pg-news-post),
   font-family: 'Alfa Slab One', serif;
   color: #c0392b !important;
   font-size: 24px;
-}
-@media (min-width: 767px) {
-  :where(.pg-add-restaurant, .pg-add-frozen, .pg-admin) #bs-navbar {
-    display: block !important;
-  }
-  :where(.pg-add-restaurant, .pg-add-frozen, .pg-admin) #nav-toggle {
-    display: none !important;
-  }
 }
 
 /* ===== add-restaurant, add-frozen, add-news ===== */
@@ -300,33 +242,6 @@ html:where(.pg-add-restaurant, .pg-add-frozen),
 }
 
 /* ===== index ===== */
-@media (max-width:900px) {
-  :where(.pg-index) #bs-navbar {
-    display: none;
-    width: 100%;
-  }
-  :where(.pg-index) #bs-navbar.in {
-    display: block;
-  }
-  :where(.pg-index) #bs-navbar .nav > li > a {
-    color: #fff !important;
-    padding: 10px 16px;
-  }
-  :where(.pg-index) #bs-navbar .nav > li > a:hover {
-    background: #333 !important;
-  }
-  :where(.pg-index) #nav-toggle {
-    display: block !important;
-  }
-}
-@media (min-width:900px) {
-  :where(.pg-index) #bs-navbar {
-    display: block !important;
-  }
-  :where(.pg-index) #nav-toggle {
-    display: none !important;
-  }
-}
 :where(.pg-index) footer {
   background: #555;
   color: #fff;
@@ -604,14 +519,6 @@ html:where(.pg-restaurant),
   color: #c0392b !important;
   font-size: 24px;
   letter-spacing: 1px;
-}
-@media (min-width: 768px) {
-  :where(.pg-restaurant) #bs-navbar {
-    display: block !important;
-  }
-  :where(.pg-restaurant) #nav-toggle {
-    display: none !important;
-  }
 }
 :where(.pg-restaurant) .page-container {
   max-width: 900px;
@@ -924,14 +831,6 @@ html:where(.pg-restaurant),
 }
 
 /* ===== profile ===== */
-@media (min-width:768px) {
-  :where(.pg-profile) #bs-navbar {
-    display: block !important;
-  }
-  :where(.pg-profile) #nav-toggle {
-    display: none !important;
-  }
-}
 :where(.pg-profile) #auth-gate {
   text-align: center;
   padding: 60px 20px;
@@ -2261,6 +2160,97 @@ html:where(.pg-admin),
 @media (max-width:767px) {
   :where(.pg-news) #news-header .hd-wide { display: none; }
   :where(.pg-news) #news-header .hd-narrow { display: inline; }
+}
+
+/* ===== phone menu (hamburger), every page with a nav; opened by nav.js ===== */
+@media (max-width: 767px) {
+  .navbar {
+    position: relative;
+    z-index: 1100;               /* above the Leaflet map and its buttons */
+  }
+  #bs-navbar {
+    /* TO FIDDLE */
+    --menu-gap: 8px;             /* space from screen edges and below the bar */
+    --menu-row-pad: 13px;        /* space above/below each link */
+    --menu-font: 17px;
+    --menu-rule: 1px dotted #e2e2e2;
+
+    position: absolute;
+    top: 100%;
+    left: var(--menu-gap);
+    right: var(--menu-gap);
+    margin-top: var(--menu-gap);
+    padding: 4px 0;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 8px 28px rgba(0,0,0,0.22);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-6px);
+    transition: opacity .15s ease, transform .15s ease, visibility 0s linear .15s;
+  }
+  #bs-navbar.open {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition: opacity .15s ease, transform .15s ease;
+  }
+  #bs-navbar .nav {
+    float: none;
+    margin: 0;
+  }
+  #bs-navbar .nav > li {
+    float: none;
+  }
+  #bs-navbar .nav > li > a {
+    padding: var(--menu-row-pad) 20px;
+    font-size: var(--menu-font);
+    line-height: 1.3;
+    color: #222;
+    background: transparent;
+    border-top: var(--menu-rule);
+  }
+  #bs-navbar .nav:first-child > li:first-child > a {
+    border-top: 0;
+  }
+  #bs-navbar .nav > li > a:hover,
+  #bs-navbar .nav > li > a:focus {
+    background: #faf4f3;
+    color: #222;
+  }
+  /* the page you're on */
+  #bs-navbar .nav > li.active > a,
+  #bs-navbar .nav > li.active > a:hover,
+  #bs-navbar .nav > li.active > a:focus {
+    color: #c0392b;
+    background: transparent;
+    box-shadow: inset 3px 0 0 #c0392b;
+  }
+  /* Login / your name, set apart at the bottom */
+  #bs-navbar .navbar-right {
+    margin-top: 4px;
+    border-top: 1px solid #eee;
+  }
+  #bs-navbar .navbar-right > li > a {
+    border-top: 0;
+  }
+
+  /* hamburger turns into an X while open */
+  #nav-toggle .icon-bar {
+    transition: transform .2s ease, opacity .2s ease;
+  }
+  #nav-toggle[aria-expanded="true"] .icon-bar:nth-child(2) {
+    transform: translateY(6px) rotate(45deg);
+  }
+  #nav-toggle[aria-expanded="true"] .icon-bar:nth-child(3) {
+    opacity: 0;
+  }
+  #nav-toggle[aria-expanded="true"] .icon-bar:nth-child(4) {
+    transform: translateY(-6px) rotate(-45deg);
+  }
+}
+@media (max-width: 767px) and (prefers-reduced-motion: reduce) {
+  #bs-navbar, #bs-navbar.open, #nav-toggle .icon-bar { transition: none; }
 }
 
 /* ===== logo image in place of the text, every page ... REMOVE THIS LINE AND ALL BELOW TO REVERT BACK TO TEXT LOGO ===== */
