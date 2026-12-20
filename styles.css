@@ -2173,6 +2173,8 @@ html:where(.pg-admin),
     --menu-gap: 8px;             /* space from screen edges and below the bar */
     --menu-row-pad: 13px;        /* space above/below each link */
     --menu-font: 17px;
+    --menu-link-font: 'Alfa Slab One', serif;  /* page links; use Tahoma, sans-serif to go back */
+    --menu-link-size: 18px;
     --menu-bg: #2b2b2b;          /* card */
     --menu-text: #f2f2f2;
     --menu-rule: 1px solid #3a3a3a;   /* line between rows */
@@ -2222,9 +2224,17 @@ html:where(.pg-admin),
   #bs-navbar .nav:first-child > li:first-child > a {
     border-top: 0;
   }
+  /* the page links (not your name / Login) */
+  #bs-navbar .nav:first-child > li > a {
+    font-family: var(--menu-link-font);
+    font-weight: normal;
+    font-size: var(--menu-link-size);
+    letter-spacing: .4px;
+  }
   #bs-navbar .nav:first-child > li > a::after {
     content: '\203A';
     float: right;
+    font-family: Tahoma, sans-serif;
     color: var(--menu-arrow);
     font-weight: normal;
     font-size: 22px;
