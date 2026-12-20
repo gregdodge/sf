@@ -2288,6 +2288,39 @@ html:where(.pg-admin),
   #bs-navbar, #bs-navbar.open, #nav-toggle .icon-bar { transition: none; }
 }
 
+/* ===== desktop nav (768px and up), every page with a nav ===== */
+@media (min-width: 768px) {
+  #bs-navbar {
+    /* TO FIDDLE */
+    --nav-link-color: #e6e6e6;
+    --nav-link-size: 15px;
+    --nav-bar-current: #e74c3c;  /* bar under the page you're on */
+    --nav-bar-hover: #555;       /* bar under a link you point at */
+    --nav-bar-height: 4px;
+  }
+  #bs-navbar .navbar-nav:not(.navbar-right) > li > a {
+    font-weight: bold;
+    font-size: var(--nav-link-size);
+  }
+  #bs-navbar .nav > li > a {
+    color: var(--nav-link-color);
+  }
+  #bs-navbar .nav > li > a:hover,
+  #bs-navbar .nav > li > a:focus {
+    color: #fff;
+    background: transparent;
+    box-shadow: inset 0 calc(-1 * var(--nav-bar-height)) 0 var(--nav-bar-hover);
+  }
+  /* the page you're on */
+  #bs-navbar .nav > li.active > a,
+  #bs-navbar .nav > li.active > a:hover,
+  #bs-navbar .nav > li.active > a:focus {
+    color: #fff;
+    background: transparent;
+    box-shadow: inset 0 calc(-1 * var(--nav-bar-height)) 0 var(--nav-bar-current);
+  }
+}
+
 /* ===== logo image in place of the text, every page ... REMOVE THIS LINE AND ALL BELOW TO REVERT BACK TO TEXT LOGO ===== */
 .navbar .navbar-header .navbar-brand {
   width: 156px;
