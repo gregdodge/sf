@@ -2293,14 +2293,20 @@ html:where(.pg-admin),
   #bs-navbar {
     /* TO FIDDLE */
     --nav-link-color: #e6e6e6;
-    --nav-link-size: 15px;
+    --nav-link-font: 'Alfa Slab One', serif;  /* for bold Tahoma: Tahoma, sans-serif and --nav-link-weight: bold */
+    --nav-link-weight: normal;
+    --nav-link-size: 16px;
     --nav-bar-current: #e74c3c;  /* bar under the page you're on */
     --nav-bar-hover: #555;       /* bar under a link you point at */
     --nav-bar-height: 4px;
   }
   #bs-navbar .navbar-nav:not(.navbar-right) > li > a {
-    font-weight: bold;
+    font-family: var(--nav-link-font);
+    font-weight: var(--nav-link-weight);
     font-size: var(--nav-link-size);
+    letter-spacing: .4px;
+    padding-left: 16px;
+    padding-right: 16px;
   }
   #bs-navbar .nav > li > a {
     color: var(--nav-link-color);
@@ -2318,6 +2324,17 @@ html:where(.pg-admin),
     color: #fff;
     background: transparent;
     box-shadow: inset 0 calc(-1 * var(--nav-bar-height)) 0 var(--nav-bar-current);
+  }
+}
+@media (min-width: 768px) and (max-width: 991px) {
+  /* tablets: tighter so the links and your name stay on one line */
+  #bs-navbar {
+    --nav-link-size: 14px;
+  }
+  #bs-navbar .navbar-nav:not(.navbar-right) > li > a {
+    padding-left: 9px;
+    padding-right: 9px;
+    letter-spacing: 0;
   }
 }
 
