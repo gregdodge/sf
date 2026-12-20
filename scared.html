@@ -9,8 +9,7 @@
         <img src="https://gregdodge.github.io/sf/images/sohungrysoscared.gif" alt="Background" style="width: 100%; height: 100%; object-fit: cover; object-position: center;">
     </div>
    <!-- tap anywhere to go back -->
-  <a href="./" onclick="if (history.length > 1) { history.back(); return false; }">
-    <img src="images/sohungrysoscared.gif" alt="So hungry, so scared. Tap to go back.">
-  </a>
-   </body> 
-  </html>
+   <a href="./" aria-label="Tap to go back" style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: 1;"
+      onclick="if (history.length > 1) { history.back(); return false; }"></a>
+ </body>
+</html>
