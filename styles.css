@@ -2173,17 +2173,24 @@ html:where(.pg-admin),
     --menu-gap: 8px;             /* space from screen edges and below the bar */
     --menu-row-pad: 13px;        /* space above/below each link */
     --menu-font: 17px;
-    --menu-rule: 1px dotted #e2e2e2;
+    --menu-bg: #2b2b2b;          /* card */
+    --menu-text: #f2f2f2;
+    --menu-rule: 1px solid #3a3a3a;   /* line between rows */
+    --menu-arrow: #777;          /* the small › on the right; set to transparent to hide */
+    --menu-active-bg: #3a2523;   /* row for the page you're on */
+    --menu-foot-bg: #222;        /* strip with your name / Login */
+    --menu-name-glow: 1.3;       /* brightens the red name so it reads on dark; 1 = site red */
 
     position: absolute;
     top: 100%;
     left: var(--menu-gap);
     right: var(--menu-gap);
     margin-top: var(--menu-gap);
-    padding: 4px 0;
-    background: #fff;
+    padding: 4px 0 0;
+    background: var(--menu-bg);
     border-radius: 10px;
-    box-shadow: 0 8px 28px rgba(0,0,0,0.22);
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.35);
     opacity: 0;
     visibility: hidden;
     transform: translateY(-6px);
@@ -2205,34 +2212,50 @@ html:where(.pg-admin),
   #bs-navbar .nav > li > a {
     padding: var(--menu-row-pad) 20px;
     font-size: var(--menu-font);
+    font-weight: bold;
     line-height: 1.3;
-    color: #222;
+    color: var(--menu-text);
     background: transparent;
     border-top: var(--menu-rule);
   }
   #bs-navbar .nav:first-child > li:first-child > a {
     border-top: 0;
   }
+  #bs-navbar .nav:first-child > li > a::after {
+    content: '\203A';
+    float: right;
+    color: var(--menu-arrow);
+    font-weight: normal;
+    font-size: 22px;
+    line-height: 1;
+  }
   #bs-navbar .nav > li > a:hover,
   #bs-navbar .nav > li > a:focus {
-    background: #faf4f3;
-    color: #222;
+    background: #333;
+    color: #fff;
   }
   /* the page you're on */
   #bs-navbar .nav > li.active > a,
   #bs-navbar .nav > li.active > a:hover,
   #bs-navbar .nav > li.active > a:focus {
-    color: #c0392b;
-    background: transparent;
+    color: #fff;
+    background: var(--menu-active-bg);
     box-shadow: inset 3px 0 0 #c0392b;
   }
-  /* Login / your name, set apart at the bottom */
+  /* your name / Login, on its own strip at the bottom */
   #bs-navbar .navbar-right {
-    margin-top: 4px;
-    border-top: 1px solid #eee;
+    background: var(--menu-foot-bg);
+    border-top: var(--menu-rule);
   }
   #bs-navbar .navbar-right > li > a {
     border-top: 0;
+  }
+  #bs-navbar #nav-auth-btn {
+    filter: brightness(var(--menu-name-glow));
+  }
+  #bs-navbar .navbar-right > li > a:hover,
+  #bs-navbar .navbar-right > li > a:focus {
+    background: #2a2a2a;
   }
 
   /* hamburger turns into an X while open */
