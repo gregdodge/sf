@@ -698,8 +698,21 @@ html:where(.pg-restaurant),
   text-decoration: underline;
 }
 @media (max-width: 767px) {
+  /* TO FIDDLE (phones) */
   :where(.pg-restaurant) .detail-card {
-    --info-label-w: 70px;
+    --info-label-w: 62px;
+    --info-label-size: 12px;
+    --info-value-size: 14px;
+    --info-row-pad: 6px;
+    padding-top: 14px;
+    padding-bottom: 12px;
+  }
+  :where(.pg-restaurant) .info-item {
+    gap: 12px;
+  }
+  :where(.pg-restaurant) .info-item span,
+  :where(.pg-restaurant) .info-item a {
+    line-height: 1.35;
   }
 }
 :where(.pg-restaurant) .tag-chip {
