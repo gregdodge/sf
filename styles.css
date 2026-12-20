@@ -2293,9 +2293,9 @@ html:where(.pg-admin),
   #bs-navbar {
     /* TO FIDDLE */
     --nav-link-color: #e6e6e6;
-    --nav-link-font: 'Alfa Slab One', serif;  /* for bold Tahoma: Tahoma, sans-serif and --nav-link-weight: bold */
-    --nav-link-weight: normal;
-    --nav-link-size: 13px;
+    --nav-link-font: Tahoma, sans-serif; /* for bold Tahoma: Tahoma, sans-serif and --nav-link-weight: bold */
+    --nav-link-weight: bold;
+    --nav-link-size: 14px;
     --nav-current-color: #e74c3c;  /* text of the page you're on; #fff for white */
     --nav-bar-current: transparent;  /* bar under the page you're on; #e74c3c for a red bar */
     --nav-bar-hover: #555;       /* bar under a link you point at */
