@@ -649,37 +649,58 @@ html:where(.pg-restaurant),
   padding: 24px 28px;
   margin-bottom: 24px;
 }
-:where(.pg-restaurant) .info-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px 24px;
-  margin-bottom: 16px;
+/* Detail rows (address, phone, hours, website): menu-style list, label left, value right.
+   TO FIDDLE: */
+:where(.pg-restaurant) .detail-card {
+  --info-label-w: 92px;        /* width of the label column */
+  --info-label-color: #8a8a8a; /* label text */
+  --info-label-size: 13px;
+  --info-value-size: 15px;
+  --info-row-pad: 11px;        /* space above/below each row */
+  --info-rule: 1px dotted #ddd;/* line between rows; set to none for no lines */
 }
-@media (max-width: 600px) {
-  :where(.pg-restaurant) .info-grid {
-    grid-template-columns: 1fr;
-  }
+:where(.pg-restaurant) .info-grid {
+  display: block;
+  margin: -6px 0 0;
+}
+:where(.pg-restaurant) .info-item {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  padding: var(--info-row-pad) 0;
+  border-top: var(--info-rule);
+}
+:where(.pg-restaurant) .info-item:first-child {
+  border-top: 0;
 }
 :where(.pg-restaurant) .info-item label {
-  display: block;
-  font-size: 10px;
-  font-weight: bold;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  color: #999;
-  margin-bottom: 2px;
+  flex: 0 0 var(--info-label-w);
+  margin: 0;
+  font-size: var(--info-label-size);
+  font-weight: normal;
+  color: var(--info-label-color);
 }
 :where(.pg-restaurant) .info-item span,
 :where(.pg-restaurant) .info-item a {
-  font-size: 14px;
-  color: #333;
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: var(--info-value-size);
+  line-height: 1.45;
+  color: #222;
+  overflow-wrap: anywhere;
 }
 :where(.pg-restaurant) .info-item a {
   color: #c0392b;
   text-decoration: none;
 }
 :where(.pg-restaurant) .info-item a:hover {
+  color: #a93226;
   text-decoration: underline;
+}
+@media (max-width: 767px) {
+  :where(.pg-restaurant) .detail-card {
+    --info-label-w: 70px;
+  }
 }
 :where(.pg-restaurant) .tag-chip {
   display: inline-block;
