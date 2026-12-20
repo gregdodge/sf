@@ -2295,7 +2295,7 @@ html:where(.pg-admin),
     --nav-link-color: #e6e6e6;
     --nav-link-font: 'Alfa Slab One', serif;  /* for bold Tahoma: Tahoma, sans-serif and --nav-link-weight: bold */
     --nav-link-weight: normal;
-    --nav-link-size: 16px;
+    --nav-link-size: 15px;
     --nav-bar-current: #e74c3c;  /* bar under the page you're on */
     --nav-bar-hover: #555;       /* bar under a link you point at */
     --nav-bar-height: 4px;
