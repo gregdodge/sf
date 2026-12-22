@@ -529,6 +529,11 @@
       try {
         const fSnap = await getDoc(doc(db, 'users', user.uid));
         if (fSnap.exists()) favs = fSnap.data().favorites || [];
+        else if (user.displayName) {
+          // Google sign-ins (and anyone else without a public profile doc) get one the first time they visit,
+          // so their name links to a real profile; no email goes in this doc, it is publicly readable
+          await setDoc(doc(db, 'users', user.uid), { displayName: user.displayName, createdAt: serverTimestamp() }, { merge: true });
+        }
       } catch(e) {}
 
       document.getElementById('badge-favs').textContent = favs.length;
