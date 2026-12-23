@@ -2521,6 +2521,33 @@ html:where(.pg-admin),
     gap: 8px;
   }
 }
+/* No underline (or Bootstrap's blue) after a tap or click: Bootstrap styles links that keep focus.
+   Keyboard users still get a focus ring. */
+:where(.pg-index) .area-list-link:focus,
+:where(.pg-index) .area-list-hide:focus {
+  text-decoration: none;
+  outline: none;
+}
+:where(.pg-index) .mobile-reviews-label .area-list-link:focus,
+:where(.pg-index) .area-list-hide:focus {
+  color: #c0392b;
+}
+:where(.pg-index) .recent-reviews-label .area-list-link:focus {
+  color: #fff;
+}
+:where(.pg-index) .area-list-link:focus-visible,
+:where(.pg-index) .area-list-hide:focus-visible {
+  outline: 2px solid #f0a500;
+  outline-offset: 2px;
+}
+/* keep the hover/tap colors when a pill is focused and hovered */
+:where(.pg-index) .recent-reviews-label .area-list-link:hover {
+  color: #c0392b;
+}
+:where(.pg-index) .area-list-hide:hover,
+:where(.pg-index) .area-list-hide:active {
+  color: #fff;
+}
 :where(.pg-index) .mobile-reviews-label .area-list-link:active {
   background: #c0392b;
   color: #fff;
