@@ -458,8 +458,9 @@ if (navigator.geolocation) {
      saveAreaPref(areaOpen());
    };
 
-   // Starts open on desktop and closed on phones. If a visitor opens or hides it,
-   // that choice is remembered in this browser (separately for phone and desktop).
+   // Starts closed (so the desktop side panels and mascots stay in view). If a visitor
+   // opens or hides it, that choice is remembered in this browser (separately for phone and desktop).
+   var AREA_START_OPEN_DESKTOP = false;   // set to true to start open on desktop
    var AREA_PREF_KEY = 'sf-area-list-' + (window.innerWidth <= 800 ? 'phone' : 'desktop');
    var areaStartDone = false;
    function areaPref() {
@@ -485,7 +486,7 @@ if (navigator.geolocation) {
      if (!areaStartDone && window.areaSpots.length) {   // first search after the page loads
        areaStartDone = true;
        var pref = areaPref();
-       var startOpen = pref ? pref === 'open' : window.innerWidth > 800;
+       var startOpen = pref ? pref === 'open' : (AREA_START_OPEN_DESKTOP && window.innerWidth > 800);
        if (startOpen) document.getElementById('area-list').hidden = false;   // no scrolling on load
      }
      updateAreaButton();
