@@ -2450,14 +2450,22 @@ html:where(.pg-admin),
   margin-top: 14px;
 }
 :where(.pg-index) .area-list-hide {
+  /* skinny outlined pill, same as the "See all" link on phones */
+  display: inline-block;
   color: #c0392b;
   font-size: 13px;
   font-weight: bold;
   text-decoration: none;
+  border: 1.5px solid #c0392b;
+  border-radius: 14px;
+  padding: 2px 11px 3px;
+  background: #fff;
 }
-:where(.pg-index) .area-list-hide:hover {
-  color: #a93226;
-  text-decoration: underline;
+:where(.pg-index) .area-list-hide:hover,
+:where(.pg-index) .area-list-hide:active {
+  background: #c0392b;
+  color: #fff;
+  text-decoration: none;
 }
 /* "See all N spots" links at the right end of the Recent reviews labels */
 :where(.pg-index) .area-list-link {
