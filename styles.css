@@ -2452,6 +2452,33 @@ html:where(.pg-admin),
   display: block;
   margin: 16px auto 4px;
 }
+/* "See all N spots" links at the right end of the Recent reviews labels */
+:where(.pg-index) .area-list-link {
+  float: right;
+  font-family: Tahoma, sans-serif;
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 0;
+  text-decoration: none;
+}
+:where(.pg-index) .area-list-link[hidden] {
+  display: none;
+}
+:where(.pg-index) .recent-reviews-label .area-list-link {
+  color: #fff;
+  border: 1.5px solid rgba(255,255,255,0.85);
+  border-radius: 14px;
+  padding: 1px 11px 2px;
+  margin-top: -1px;
+}
+:where(.pg-index) .recent-reviews-label .area-list-link:hover {
+  background: #fff;
+  color: #c0392b;
+  text-decoration: none;
+}
+:where(.pg-index) .mobile-reviews-label .area-list-link {
+  color: #c0392b;
+}
 @media (max-width: 767px) {
   :where(.pg-index) #area-list {
     padding: 0 12px 20px;

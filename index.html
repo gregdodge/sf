@@ -99,8 +99,8 @@
          <div id="map-frame">
            <button id="search-area-btn" onclick="searchThisArea()"><!-- 🔍 --> Redo search for this area</button>
          </div>
-         <div id="slices-header" style="font-size:14px; display:block;" class="recent-reviews-label">Recent local user reviews:</div>
-         <div style="font-size:13px; color:#888; padding:4px 12px 0; display:none;font-weight:bold;letter-spacing:0.5px;" class="mobile-reviews-label">Recent nearby reviews:</div>
+         <div id="slices-header" style="font-size:14px; display:block;" class="recent-reviews-label">Recent local user reviews: <a href="#area-list" class="area-list-link" onclick="openAreaList(); return false;" hidden></a></div>
+         <div style="font-size:13px; color:#888; padding:4px 12px 0; display:none;font-weight:bold;letter-spacing:0.5px;" class="mobile-reviews-label">Recent nearby reviews: <a href="#area-list" class="area-list-link" onclick="openAreaList(); return false;" hidden></a></div>
          <div id="recent-reviews" style="padding:20px;">
            <div class="recent-review-card" style="color:#aaa;font-style:italic;">Loading recent reviews...</div>
          </div>
@@ -403,7 +403,18 @@ if (navigator.geolocation) {
      btn.hidden = n === 0;
      btn.textContent = areaOpen() ? 'Hide the list'
        : 'See all ' + n + ' spot' + (n !== 1 ? 's' : '') + ' in this area as a list';
+     // short links at the right end of the "Recent reviews" labels
+     document.querySelectorAll('.area-list-link').forEach(function(a) {
+       a.hidden = n === 0;
+       a.textContent = 'See all ' + n + ' spot' + (n !== 1 ? 's' : '') + ' \u203A';
+     });
    }
+
+   // from the links in the "Recent reviews" labels: open the list if needed and jump to it
+   window.openAreaList = function() {
+     if (!areaOpen()) { window.toggleAreaList(); return; }
+     document.getElementById('area-list').scrollIntoView({ behavior: 'smooth', block: 'start' });
+   };
 
    function areaCard(s) {
      var r = s.data;
