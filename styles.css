@@ -2340,11 +2340,6 @@ html:where(.pg-admin),
 }
 
 /* ===== home: all spots in this area, as a list under the map ===== */
-:where(.pg-index) #area-list-bar {
-  text-align: center;
-  padding: 0px 12px 40px;
-}
-:where(.pg-index) #area-list-btn,
 :where(.pg-index) #area-list-more {
   background: #fff;
   color: #c0392b;
@@ -2354,12 +2349,10 @@ html:where(.pg-admin),
   font-size: 14px;
   font-weight: bold;
 }
-:where(.pg-index) #area-list-btn:hover,
 :where(.pg-index) #area-list-more:hover {
   background: #c0392b;
   color: #fff;
 }
-:where(.pg-index) #area-list-btn[hidden],
 :where(.pg-index) #area-list-more[hidden],
 :where(.pg-index) #area-list[hidden] {
   display: none;
@@ -2451,6 +2444,20 @@ html:where(.pg-admin),
 :where(.pg-index) #area-list-more {
   display: block;
   margin: 16px auto 4px;
+}
+:where(.pg-index) .area-list-foot {
+  text-align: center;
+  margin-top: 14px;
+}
+:where(.pg-index) .area-list-hide {
+  color: #c0392b;
+  font-size: 13px;
+  font-weight: bold;
+  text-decoration: none;
+}
+:where(.pg-index) .area-list-hide:hover {
+  color: #a93226;
+  text-decoration: underline;
 }
 /* "See all N spots" links at the right end of the Recent reviews labels */
 :where(.pg-index) .area-list-link {

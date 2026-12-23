@@ -99,15 +99,12 @@
          <div id="map-frame">
            <button id="search-area-btn" onclick="searchThisArea()"><!-- 🔍 --> Redo search for this area</button>
          </div>
-         <div id="slices-header" style="font-size:14px; display:block;" class="recent-reviews-label">Recent local user reviews: <a href="#area-list" class="area-list-link" onclick="openAreaList(); return false;" hidden></a></div>
-         <div style="font-size:13px; color:#888; padding:4px 12px 0; display:none;font-weight:bold;letter-spacing:0.5px;" class="mobile-reviews-label">Recent nearby reviews: <a href="#area-list" class="area-list-link" onclick="openAreaList(); return false;" hidden></a></div>
+         <div id="slices-header" style="font-size:14px; display:block;" class="recent-reviews-label">Recent local user reviews: <a href="#area-list" class="area-list-link" onclick="toggleAreaList(); return false;" hidden></a></div>
+         <div style="font-size:13px; color:#888; padding:4px 12px 0; display:none;font-weight:bold;letter-spacing:0.5px;" class="mobile-reviews-label">Recent nearby reviews: <a href="#area-list" class="area-list-link" onclick="toggleAreaList(); return false;" hidden></a></div>
          <div id="recent-reviews" style="padding:20px;">
            <div class="recent-review-card" style="color:#aaa;font-style:italic;">Loading recent reviews...</div>
          </div>
          <!-- All spots in this area, as a list (filled by renderAreaList) -->
-         <div id="area-list-bar">
-           <button type="button" id="area-list-btn" onclick="toggleAreaList()" hidden></button>
-         </div>
          <section id="area-list" hidden>
            <div class="area-list-head">
              <h3 id="area-list-title"></h3>
@@ -121,6 +118,9 @@
            </div>
            <div id="area-list-grid"></div>
            <button type="button" id="area-list-more" onclick="showMoreArea()" hidden></button>
+           <div class="area-list-foot">
+             <a href="#" class="area-list-hide" onclick="hideAreaList(); return false;">Hide the list</a>
+           </div>
          </section>
        </div>
 
@@ -397,24 +397,16 @@ if (navigator.geolocation) {
      });
    }
 
+   // the "See all N spots" / "Hide the list" links at the right end of the "Recent reviews" labels
    function updateAreaButton() {
-     var btn = document.getElementById('area-list-btn');
      var n = window.areaSpots.length;
-     btn.hidden = n === 0;
-     btn.textContent = areaOpen() ? 'Hide the list'
-       : 'See all ' + n + ' spot' + (n !== 1 ? 's' : '') + ' in this area as a list';
-     // short links at the right end of the "Recent reviews" labels
+     var text = areaOpen() ? 'Hide the list'
+       : 'See all ' + n + ' spot' + (n !== 1 ? 's' : '') + ' \u203A';
      document.querySelectorAll('.area-list-link').forEach(function(a) {
        a.hidden = n === 0;
-       a.textContent = 'See all ' + n + ' spot' + (n !== 1 ? 's' : '') + ' \u203A';
+       a.textContent = text;
      });
    }
-
-   // from the links in the "Recent reviews" labels: open the list if needed and jump to it
-   window.openAreaList = function() {
-     if (!areaOpen()) { window.toggleAreaList(); return; }
-     document.getElementById('area-list').scrollIntoView({ behavior: 'smooth', block: 'start' });
-   };
 
    function areaCard(s) {
      var r = s.data;
@@ -461,10 +453,19 @@ if (navigator.geolocation) {
      updateAreaButton();
    };
 
+   // "Hide the list" at the bottom: close it and scroll back up to the Recent reviews label
+   window.hideAreaList = function() {
+     if (areaOpen()) window.toggleAreaList();
+     var label = [].slice.call(document.querySelectorAll('.recent-reviews-label, .mobile-reviews-label'))
+       .filter(function(el) { return el.offsetParent !== null; })[0];
+     if (label) label.scrollIntoView({ behavior: 'smooth', block: 'center' });
+   };
+
    // called after each search (renderRestaurants) and when the name filter changes
    window.setAreaSpots = function(spots) {
      window.areaSpots = spots || [];
      areaShown = AREA_PAGE;
+     if (!window.areaSpots.length) document.getElementById('area-list').hidden = true;
      updateAreaButton();
      if (areaOpen()) window.renderAreaList();
    };
