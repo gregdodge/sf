@@ -404,7 +404,7 @@ if (navigator.geolocation) {
    function updateAreaButton() {
      var n = window.areaSpots.length;
      var text = areaOpen() ? 'Hide the list'
-       : 'See all nearby ' + n + ' spot' + (n !== 1 ? 's' : '') + ' \u203A';
+       : 'See all ' + n + ' spot' + (n !== 1 ? 's' : ' nearby') + ' \u203A';
      document.querySelectorAll('.area-list-link').forEach(function(a) {
        // desktop: while the list is open, its "Hide the list" sits next to Sort instead of in the banner
        a.hidden = n === 0 || (areaOpen() && !!a.closest('.recent-reviews-label'));
