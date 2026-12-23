@@ -2528,6 +2528,10 @@ html:where(.pg-admin),
   text-decoration: none;
   outline: none;
 }
+/* iPhones leave a tapped link "hovered", which picks up Bootstrap's hover underline */
+:where(.pg-index) .area-list-link:hover {
+  text-decoration: none;
+}
 :where(.pg-index) .mobile-reviews-label .area-list-link:focus,
 :where(.pg-index) .area-list-hide:focus {
   color: #c0392b;
