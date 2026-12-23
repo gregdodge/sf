@@ -451,7 +451,19 @@ if (navigator.geolocation) {
        box.scrollIntoView({ behavior: 'smooth', block: 'start' });
      }
      updateAreaButton();
+     saveAreaPref(areaOpen());
    };
+
+   // Starts open on desktop and closed on phones. If a visitor opens or hides it,
+   // that choice is remembered in this browser (separately for phone and desktop).
+   var AREA_PREF_KEY = 'sf-area-list-' + (window.innerWidth <= 800 ? 'phone' : 'desktop');
+   var areaStartDone = false;
+   function areaPref() {
+     try { return localStorage.getItem(AREA_PREF_KEY); } catch (e) { return null; }
+   }
+   function saveAreaPref(open) {
+     try { localStorage.setItem(AREA_PREF_KEY, open ? 'open' : 'closed'); } catch (e) {}
+   }
 
    // "Hide the list" at the bottom: close it and scroll back up to the Recent reviews label
    window.hideAreaList = function() {
@@ -466,6 +478,12 @@ if (navigator.geolocation) {
      window.areaSpots = spots || [];
      areaShown = AREA_PAGE;
      if (!window.areaSpots.length) document.getElementById('area-list').hidden = true;
+     if (!areaStartDone && window.areaSpots.length) {   // first search after the page loads
+       areaStartDone = true;
+       var pref = areaPref();
+       var startOpen = pref ? pref === 'open' : window.innerWidth > 800;
+       if (startOpen) document.getElementById('area-list').hidden = false;   // no scrolling on load
+     }
      updateAreaButton();
      if (areaOpen()) window.renderAreaList();
    };
