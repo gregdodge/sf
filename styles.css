@@ -1836,7 +1836,7 @@ html:where(.pg-admin),
 @media (max-width:900px) {
   :where(.pg-index) #map-frame {
     flex: none;
-    height: 51svh;       /* about half the screen: raise or lower to taste */
+    height: 50svh;       /*  half the screen: raise or lower to taste */
     min-height: 260px;
   }
 }
