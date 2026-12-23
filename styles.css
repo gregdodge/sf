@@ -2342,7 +2342,7 @@ html:where(.pg-admin),
 /* ===== home: all spots in this area, as a list under the map ===== */
 :where(.pg-index) #area-list-bar {
   text-align: center;
-  padding: 4px 12px 20px;
+  padding: 0px 12px 40px;
 }
 :where(.pg-index) #area-list-btn,
 :where(.pg-index) #area-list-more {
