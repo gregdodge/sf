@@ -2342,7 +2342,7 @@ html:where(.pg-admin),
 /* ===== home: all spots in this area, as a list under the map ===== */
 :where(.pg-index) #area-list-bar {
   text-align: center;
-  padding: 10px 12px 0;
+  padding: 4px 12px 20px;
 }
 :where(.pg-index) #area-list-btn,
 :where(.pg-index) #area-list-more {
@@ -2368,7 +2368,7 @@ html:where(.pg-admin),
   /* TO FIDDLE */
   --area-card-min: 230px;      /* narrowest a card gets before the grid drops a column */
   --area-gap: 12px;
-  padding: 16px 20px 6px;
+  padding: 0 20px 24px;
   scroll-margin-top: 10px;
 }
 :where(.pg-index) .area-list-head {
@@ -2454,7 +2454,7 @@ html:where(.pg-admin),
 }
 @media (max-width: 767px) {
   :where(.pg-index) #area-list {
-    padding: 12px 12px 4px;
+    padding: 0 12px 20px;
   }
   :where(.pg-index) #area-list-grid {
     gap: 8px;
