@@ -108,13 +108,16 @@
          <section id="area-list" hidden>
            <div class="area-list-head">
              <h3 id="area-list-title"></h3>
-             <label class="area-list-sort">Sort
-               <select id="area-list-sort" onchange="renderAreaList()">
-                 <option value="rating">Top rated</option>
-                 <option value="reviews">Most reviewed</option>
-                 <option value="az">A–Z</option>
-               </select>
-             </label>
+             <div class="area-list-tools">
+               <label class="area-list-sort">Sort
+                 <select id="area-list-sort" onchange="renderAreaList()">
+                   <option value="rating">Top rated</option>
+                   <option value="reviews">Most reviewed</option>
+                   <option value="az">A–Z</option>
+                 </select>
+               </label>
+               <a href="#" class="area-list-hide area-list-hide-top" onclick="hideAreaList(); return false;">Hide the list</a>
+             </div>
            </div>
            <div id="area-list-grid"></div>
            <button type="button" id="area-list-more" onclick="showMoreArea()" hidden></button>
@@ -403,7 +406,8 @@ if (navigator.geolocation) {
      var text = areaOpen() ? 'Hide the list'
        : 'See all ' + n + ' spot' + (n !== 1 ? 's' : '') + ' \u203A';
      document.querySelectorAll('.area-list-link').forEach(function(a) {
-       a.hidden = n === 0;
+       // desktop: while the list is open, its "Hide the list" sits next to Sort instead of in the banner
+       a.hidden = n === 0 || (areaOpen() && !!a.closest('.recent-reviews-label'));
        a.textContent = text;
      });
    }

@@ -2366,7 +2366,7 @@ html:where(.pg-admin),
 }
 :where(.pg-index) .area-list-head {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   gap: 12px;
   flex-wrap: wrap;
@@ -2377,6 +2377,17 @@ html:where(.pg-admin),
   font-family: 'Alfa Slab One', serif;
   font-size: 20px;
   color: #222;
+}
+:where(.pg-index) .area-list-tools {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+@media (max-width: 900px) {
+  /* phones use the pill under the map instead */
+  :where(.pg-index) .area-list-tools .area-list-hide-top {
+    display: none;
+  }
 }
 :where(.pg-index) .area-list-sort {
   font-size: 13px;
