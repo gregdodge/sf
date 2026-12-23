@@ -99,6 +99,24 @@
          <div id="map-frame">
            <button id="search-area-btn" onclick="searchThisArea()"><!-- 🔍 --> Redo search for this area</button>
          </div>
+         <!-- All spots in this area, as a list (filled by renderAreaList) -->
+         <div id="area-list-bar">
+           <button type="button" id="area-list-btn" onclick="toggleAreaList()" hidden></button>
+         </div>
+         <section id="area-list" hidden>
+           <div class="area-list-head">
+             <h3 id="area-list-title"></h3>
+             <label class="area-list-sort">Sort
+               <select id="area-list-sort" onchange="renderAreaList()">
+                 <option value="rating">Top rated</option>
+                 <option value="reviews">Most reviewed</option>
+                 <option value="az">A–Z</option>
+               </select>
+             </label>
+           </div>
+           <div id="area-list-grid"></div>
+           <button type="button" id="area-list-more" onclick="showMoreArea()" hidden></button>
+         </section>
          <div id="slices-header" style="font-size:14px; display:block;" class="recent-reviews-label">Recent local user reviews:</div>
          <div style="font-size:13px; color:#888; padding:4px 12px 0; display:none;font-weight:bold;letter-spacing:0.5px;" class="mobile-reviews-label">Recent nearby reviews:</div>
          <div id="recent-reviews" style="padding:20px;">
@@ -353,6 +371,97 @@ if (navigator.geolocation) {
    };
 
 
+   // ── All spots in this area, as a list under the map ──────────────
+   // Uses the same spots as the map pins, so it costs no Firestore reads.
+   var AREA_PAGE = 48;          // cards shown before "Show more"
+   var areaShown = AREA_PAGE;
+   window.areaSpots = [];
+
+   function areaOpen() { return !document.getElementById('area-list').hidden; }
+
+   function areaFiltered() {
+     var q = (document.getElementById('name-search-input').value || '').toLowerCase().trim();
+     if (!q) return window.areaSpots.slice();
+     return window.areaSpots.filter(function(s) { return (s.data.name || '').toLowerCase().indexOf(q) !== -1; });
+   }
+
+   function areaSorted(list) {
+     var by = document.getElementById('area-list-sort').value;
+     function nm(s) { return (s.data.name || '').toLowerCase(); }
+     function rating(s) { return s.data.avgRating || 0; }
+     function reviews(s) { return s.data.reviewCount || 0; }
+     return list.sort(function(a, b) {
+       if (by === 'az') return nm(a).localeCompare(nm(b));
+       if (by === 'reviews') return reviews(b) - reviews(a) || rating(b) - rating(a) || nm(a).localeCompare(nm(b));
+       return rating(b) - rating(a) || reviews(b) - reviews(a) || nm(a).localeCompare(nm(b));
+     });
+   }
+
+   function updateAreaButton() {
+     var btn = document.getElementById('area-list-btn');
+     var n = window.areaSpots.length;
+     btn.hidden = n === 0;
+     btn.textContent = areaOpen() ? 'Hide the list'
+       : 'See all ' + n + ' spot' + (n !== 1 ? 's' : '') + ' in this area as a list';
+   }
+
+   function areaCard(s) {
+     var r = s.data;
+     var rating;
+     if (r.avgRating) {
+       var full = Math.round(r.avgRating);
+       var n = r.reviewCount || 0;
+       rating = '<div class="ac-rating"><span class="ac-stars">' + '★'.repeat(full) + '☆'.repeat(5 - full) + '</span> ' +
+         r.avgRating.toFixed(1) + (n ? ' · ' + n + ' review' + (n !== 1 ? 's' : '') : '') + '</div>';
+     } else {
+       rating = '<div class="ac-rating ac-none">No reviews yet</div>';
+     }
+     var addr = [r.address, r.city].filter(Boolean).map(esc).join(', ');
+     var tags = (r.tags || []).map(esc).join(' · ');
+     return '<a class="area-card" href="restaurant.html?id=' + encodeURIComponent(s.id) + '">' +
+       '<div class="ac-name">' + esc(r.name) + '</div>' + rating +
+       (addr ? '<div class="ac-addr">' + addr + '</div>' : '') +
+       (tags ? '<div class="ac-tags">' + tags + '</div>' : '') +
+       '</a>';
+   }
+
+   window.renderAreaList = function() {
+     var list = areaSorted(areaFiltered());
+     var q = document.getElementById('name-search-input').value.trim();
+     document.getElementById('area-list-title').textContent =
+       list.length + ' spot' + (list.length !== 1 ? 's' : '') + (q ? ' matching "' + q + '"' : ' in this area');
+     document.getElementById('area-list-grid').innerHTML = list.slice(0, areaShown).map(areaCard).join('');
+     var more = document.getElementById('area-list-more');
+     var left = list.length - areaShown;
+     more.hidden = left <= 0;
+     more.textContent = 'Show ' + Math.min(left, AREA_PAGE) + ' more';
+   };
+
+   window.showMoreArea = function() { areaShown += AREA_PAGE; window.renderAreaList(); };
+
+   window.toggleAreaList = function() {
+     var box = document.getElementById('area-list');
+     box.hidden = !box.hidden;
+     if (areaOpen()) {
+       areaShown = AREA_PAGE;
+       window.renderAreaList();
+       box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+     }
+     updateAreaButton();
+   };
+
+   // called after each search (renderRestaurants) and when the name filter changes
+   window.setAreaSpots = function(spots) {
+     window.areaSpots = spots || [];
+     areaShown = AREA_PAGE;
+     updateAreaButton();
+     if (areaOpen()) window.renderAreaList();
+   };
+   window.refreshAreaList = function() {
+     if (areaOpen()) { areaShown = AREA_PAGE; window.renderAreaList(); }
+   };
+
+
    // Hamburger menu is handled by nav.js
  </script>
 
@@ -584,6 +693,7 @@ if (navigator.geolocation) {
      var nameInput = document.getElementById('name-search-input');
      if (nameInput && nameInput.value.trim()) window.filterMarkersByName(nameInput.value);
      if (window.loadRecentReviews) window.loadRecentReviews(restaurants);
+     if (window.setAreaSpots) window.setAreaSpots(restaurants);
    }
 
 
@@ -709,6 +819,7 @@ if (navigator.geolocation) {
      } else {
        setSlicesCount(total + ' slice' + (total !== 1 ? 's' : '') + ' found in your area');
      }
+     if (window.refreshAreaList) window.refreshAreaList();
    };
 
 

@@ -2339,6 +2339,134 @@ html:where(.pg-admin),
   }
 }
 
+/* ===== home: all spots in this area, as a list under the map ===== */
+:where(.pg-index) #area-list-bar {
+  text-align: center;
+  padding: 10px 12px 0;
+}
+:where(.pg-index) #area-list-btn,
+:where(.pg-index) #area-list-more {
+  background: #fff;
+  color: #c0392b;
+  border: 2px solid #c0392b;
+  border-radius: 20px;
+  padding: 6px 18px;
+  font-size: 14px;
+  font-weight: bold;
+}
+:where(.pg-index) #area-list-btn:hover,
+:where(.pg-index) #area-list-more:hover {
+  background: #c0392b;
+  color: #fff;
+}
+:where(.pg-index) #area-list-btn[hidden],
+:where(.pg-index) #area-list-more[hidden],
+:where(.pg-index) #area-list[hidden] {
+  display: none;
+}
+:where(.pg-index) #area-list {
+  /* TO FIDDLE */
+  --area-card-min: 230px;      /* narrowest a card gets before the grid drops a column */
+  --area-gap: 12px;
+  padding: 16px 20px 6px;
+  scroll-margin-top: 10px;
+}
+:where(.pg-index) .area-list-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+:where(.pg-index) #area-list-title {
+  margin: 0;
+  font-family: 'Alfa Slab One', serif;
+  font-size: 20px;
+  color: #222;
+}
+:where(.pg-index) .area-list-sort {
+  font-size: 13px;
+  font-weight: normal;
+  color: #666;
+}
+:where(.pg-index) .area-list-sort select {
+  margin-left: 4px;
+  font-size: 13px;
+  padding: 3px 6px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background: #fff;
+  color: #222;
+}
+:where(.pg-index) #area-list-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(var(--area-card-min), 1fr));
+  gap: var(--area-gap);
+}
+:where(.pg-index) .area-card {
+  display: block;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+  padding: 12px 14px;
+  color: #444;
+  text-decoration: none;
+  transition: box-shadow .15s ease;
+}
+:where(.pg-index) .area-card:hover,
+:where(.pg-index) .area-card:focus {
+  box-shadow: 0 4px 16px rgba(0,0,0,0.14);
+  text-decoration: none;
+  color: #444;
+}
+:where(.pg-index) .area-card:hover .ac-name {
+  color: #c0392b;
+}
+:where(.pg-index) .ac-name {
+  font-weight: bold;
+  font-size: 15px;
+  line-height: 1.3;
+  color: #222;
+  margin-bottom: 3px;
+}
+:where(.pg-index) .ac-rating {
+  font-size: 13px;
+  color: #666;
+  margin-bottom: 4px;
+}
+:where(.pg-index) .ac-stars {
+  color: #f0a500;
+  letter-spacing: 1px;
+}
+:where(.pg-index) .ac-none {
+  color: #999;
+}
+:where(.pg-index) .ac-addr,
+:where(.pg-index) .ac-tags {
+  font-size: 13px;
+  line-height: 1.4;
+  color: #777;
+}
+:where(.pg-index) #area-list-more {
+  display: block;
+  margin: 16px auto 4px;
+}
+@media (max-width: 767px) {
+  :where(.pg-index) #area-list {
+    padding: 12px 12px 4px;
+  }
+  :where(.pg-index) #area-list-grid {
+    gap: 8px;
+  }
+  :where(.pg-index) .area-card {
+    padding: 10px 12px;
+  }
+  :where(.pg-index) #area-list-title {
+    font-size: 18px;
+  }
+}
+
 /* ===== logo image in place of the text, every page ... REMOVE THIS LINE AND ALL BELOW TO REVERT BACK TO TEXT LOGO ===== */
 .navbar .navbar-header .navbar-brand {
   width: 156px;
