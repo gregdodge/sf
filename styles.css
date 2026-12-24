@@ -2136,6 +2136,13 @@ html:where(.pg-admin),
   margin-bottom: 24px;
 }
 :where(.pg-restaurant, .pg-frozen) .section-card .section-title { margin-top: 0; }
+/* your slice icon in front of "Reviews" */
+:where(.pg-restaurant, .pg-frozen) .section-title .title-icon {
+  height: 22px;
+  width: auto;
+  vertical-align: -4px;
+  margin-right: 7px;
+}
 /* the content inside already had its own bottom spacing; the card's padding replaces it */
 :where(.pg-restaurant) .section-card :is(#detail-map, .map-fallback, #photo-grid) { margin-bottom: 0 !important; }
 :where(.pg-restaurant) .section-card #photo-upload-wrap { margin: 12px 0 0 !important; }
