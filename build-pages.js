@@ -47,13 +47,14 @@ ${description ? `  <meta property="og:description" content="${description}">\n` 
 `;
 }
 
+let HUB_LINKS = '';   // quiet footer links to the browse page; filled in once that page is built
 function addAnalytics(dir) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
     const file = path.join(dir, entry.name);
     if (entry.isDirectory()) addAnalytics(file);
     else if (entry.name.endsWith('.html') && !(dir === OUT && NOT_COUNTED.has(entry.name))) {
       const html = fs.readFileSync(file, 'utf8');
-      fs.writeFileSync(file, html.replace('</head>', () => previewTags(html) + GA_TAG + '</head>').replace('</footer>', () => NOTE + '</footer>'));
+      fs.writeFileSync(file, html.replace('</head>', () => previewTags(html) + GA_TAG + '</head>').replace('</footer>', () => NOTE + HUB_LINKS + '</footer>'));
     }
   }
 }
@@ -160,8 +161,7 @@ function shell({ title, description, path: where, depth, heading, body }) {
   return `<!DOCTYPE html>
 <html class="pg-news pg-listing" lang="en">
 <head>
-  <base href="${'../'.repeat(depth)}">
-  <title>${esc(title)}</title>
+${depth ? `  <base href="${'../'.repeat(depth)}">\n` : ''}  <title>${esc(title)}</title>
   <meta name="description" content="${esc(description)}">
   <link rel="canonical" href="${esc(SITE_URL + where)}">
   <meta charset="UTF-8">
@@ -220,6 +220,7 @@ function listingPages() {
   if (!states.size) return { made: 0, skipped };
 
   fs.mkdirSync(`${OUT}/listings`);
+  const hub = [];
   let made = 0;
   const put = (folder, file, html) => {
     if (!SAFE.test(file)) return;
@@ -241,6 +242,7 @@ function listingPages() {
     const small = all.filter(c => c.spots.length < MIN_CITY).sort((a, b) => a.name.localeCompare(b.name));
     const total = all.reduce((n, c) => n + c.spots.length, 0);
     const stateUrl = `listings/${stateSlug}-pizza-restaurants`;
+    hub.push({ st, stateName, stateSlug, total, big });
 
     // one page per city
     for (const c of big) {
@@ -285,6 +287,28 @@ ${smallSpots.map(s => `      <li><a href="restaurants/${s.slug}">${esc(s.name)}<
       description: `Find pizza in ${stateName}: ${plural(total, 'pizza restaurant')} in ${plural(all.length, 'city', 'cities')}, with addresses, ratings and reviews on SliceFinder.`,
       path: stateUrl, depth: 1, heading: `Pizza Restaurants in ${stateName}`, body }));
   }
+  // the browse page: every state, then every city, so footer links can reach all of it from any page
+  hub.sort((a, b) => a.stateName.localeCompare(b.stateName));
+  const stateChips = hub.map(h => `      <li><a href="listings/${h.stateSlug}-pizza-restaurants">${esc(h.stateName)}</a> <span>${h.total.toLocaleString('en-US')}</span></li>`).join('\n');
+  const cityBlocks = hub.filter(h => h.big.length).map(h => `    <h3 class="listing-state"><a href="listings/${h.stateSlug}-pizza-restaurants">${esc(h.stateName)}</a></h3>
+    <ul class="listing-cities">
+${h.big.map(c => `      <li><a href="listings/${h.stateSlug}/${c.slug}-pizza-restaurants">${esc(c.name)}</a> <span>${c.spots.length}</span></li>`).join('\n')}
+    </ul>`).join('\n');
+  const body = `    <div class="listing-crumbs"><a href="index.html">Restaurants</a> &raquo; Browse</div>
+    <p class="listing-intro">Find pizza by state or by city. SliceFinder lists ${plural(hub.reduce((n, h) => n + h.total, 0), 'pizza restaurant')} across ${hub.length} states.</p>
+    <h2 class="listing-sub" id="states">By state</h2>
+    <ul class="listing-cities">
+${stateChips}
+    </ul>
+    <h2 class="listing-sub" id="cities">By city</h2>
+${cityBlocks}`;
+  fs.writeFileSync(`${OUT}/listings.html`, shell({
+    title: 'Browse Pizza Restaurants by State and City – SliceFinder',
+    description: `Browse ${plural(hub.reduce((n, h) => n + h.total, 0), 'pizza restaurant')} by state and city, with addresses, ratings and reviews on SliceFinder.`,
+    path: 'listings', depth: 0, heading: 'Pizza by State and City', body }));
+  urls.push(`${SITE_URL}listings`);
+  made++;
+  HUB_LINKS = `<p style="font-size:11px;margin:6px 0 0;"><a href="listings#states" style="color:inherit;opacity:.8;">Pizza by state</a> &middot; <a href="listings#cities" style="color:inherit;opacity:.8;">Pizza by city</a></p>`;
   return { made, skipped };
 }
 const listing = listingPages();

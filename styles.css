@@ -2862,6 +2862,13 @@ html:where(.pg-admin),
   :where(.pg-listing) .listing-item { padding: 12px 14px; }
 }
 
+:where(.pg-listing) .listing-state {
+  font-size: 15px;
+  font-weight: bold;
+  margin: 20px 0 8px;
+}
+:where(.pg-listing) .listing-state a { color: #222; }
+
 /* ===== logo image in place of the text, every page ... REMOVE THIS LINE AND ALL BELOW TO REVERT BACK TO TEXT LOGO ===== */
 .navbar .navbar-header .navbar-brand {
   width: 156px;
