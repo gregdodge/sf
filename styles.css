@@ -2610,10 +2610,10 @@ html:where(.pg-admin),
 @media (max-width: 600px) {
   /* narrow screens: bottom-left, clear of "Redo search for this area" at the top */
   :where(.pg-index) #map-filter {
-    --filter-width: 140px;
+    --filter-width: 180px;     /* iPhones show Tahoma as Verdana, which is wider */
     top: auto;
     right: auto;
-    bottom: 10px;
+    bottom: 24px;              /* sits above the map credit in the bottom-right corner */
     left: 10px;
   }
   :where(.pg-index) #map-filter input {
