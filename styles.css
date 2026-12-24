@@ -277,6 +277,9 @@ html:where(.pg-add-restaurant, .pg-add-frozen),
   padding: 4px 0;
   min-height: 18px;
 }
+:where(.pg-index) #geo-status strong {
+  color: #555;                 /* TO FIDDLE: the bold "Showing pizza near …" part; the tip after it stays gray */
+}
 :where(.pg-index) #map-frame {
   flex: 1;
   min-height: 400px;

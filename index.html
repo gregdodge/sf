@@ -198,8 +198,17 @@
      return String(v ?? '').replace(/[&<>"'`\\]/g, c => '&#' + c.charCodeAt(0) + ';');
    }
 
+   // The line under the banner. The main part ("Showing pizza near you") is bold;
+   // a trailing tip ("… Not right? Try search." / "Try search.") stays regular.
    function setGeoStatus(msg) {
-     document.getElementById('geo-status').textContent = msg;
+     var el = document.getElementById('geo-status');
+     var m = msg.match(/^(.*?)(\s*(?:…\s*)?(?:Not right\? )?Try search\.)$/);
+     var lead = m ? m[1] : msg, tip = m ? m[2] : '';
+     el.textContent = '';
+     var b = document.createElement('strong');
+     b.textContent = lead;
+     el.appendChild(b);
+     if (tip) el.appendChild(document.createTextNode(tip));
    }
 
     function setSlicesCount(msg) {
