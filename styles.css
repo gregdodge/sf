@@ -2121,8 +2121,11 @@ html:where(.pg-admin),
   overflow: hidden;
 }
 :where(.pg-frozen) #pizza-list { padding: 0; }
-:where(.pg-frozen) .pizza-row:nth-child(even),
+/* every other row light gray, so a long list is easy to follow across */
 :where(.pg-frozen) .pizza-row:nth-child(odd) { background: #fff; }
+:where(.pg-frozen) .pizza-row:nth-child(even) { background: #f7f7f7; }   /* TO FIDDLE: the gray rows */
+/* the name turns red when you point at its row (it opens that pizza) */
+:where(.pg-frozen) .pizza-row:hover .pizza-name { color: #c0392b; }
 :where(.pg-frozen) .pizza-row { padding: 14px 20px; border-bottom: 1px solid #eee; }
 :where(.pg-frozen) .pizza-row:last-child { border-bottom: none; }
 @media (max-width: 767px) {
