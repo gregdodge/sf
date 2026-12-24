@@ -2739,9 +2739,21 @@ html:where(.pg-admin),
   }
 }
 
-/* ===== home: "Recent local user reviews" bar in charcoal, so the red top bar stands alone ===== */
+/* ===== home: "Recent local user reviews" bar in light gray, so the red top bar stands alone ===== */
 :where(.pg-index) #slices-header.recent-reviews-label {
-  background-color: #2b2b2b;   /* TO FIDDLE: #c0392b for red again */
+  background-color: #ececec;   /* TO FIDDLE: the bar (was #c0392b red, then charcoal) */
+  color: #333;                 /* TO FIDDLE: the heading text */
+}
+/* the "See all spots" pill on the light bar: red outline, fills red on hover (like on phones) */
+:where(.pg-index) .recent-reviews-label .area-list-link,
+:where(.pg-index) .recent-reviews-label .area-list-link:focus {
+  color: #c0392b;
+  border-color: #c0392b;
+  background: #fff;
+}
+:where(.pg-index) .recent-reviews-label .area-list-link:hover {
+  color: #fff;
+  background: #c0392b;
 }
 
 /* ===== logo image in place of the text, every page ... REMOVE THIS LINE AND ALL BELOW TO REVERT BACK TO TEXT LOGO ===== */
