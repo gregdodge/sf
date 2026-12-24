@@ -74,7 +74,7 @@ function template(name) {
     .replace(/<title>[\s\S]*?<\/title>\s*/, '');
   return page => html.replace(/<head>/, () => `<head>\n  <base href="../">\n  <title>${esc(page.title)}</title>\n` +
     `  <meta name="description" content="${esc(page.description)}">\n  <link rel="canonical" href="${esc(SITE_URL + page.path)}">\n` +
-    `  <script>window.SF_PAGE = ${json(page.data)};</script>`);
+    `  <script>window.SF_PAGE = ${json(page.data)};</script>`).replace('<footer>', () => (page.beforeFooter || '') + '<footer>');
 }
 
 const data = JSON.parse(fs.readFileSync('pages.json', 'utf8'));
@@ -86,12 +86,43 @@ function write(folder, slug, html, listed = true) {
   count++;
   if (listed) urls.push(`${SITE_URL}${folder}/${slug}`);
 }
+const MIN_CITY = 3;       // a city gets its own page when it has at least this many spots
+const STATES = { AL: 'Alabama', AK: 'Alaska', AZ: 'Arizona', AR: 'Arkansas', CA: 'California', CO: 'Colorado', CT: 'Connecticut',
+  DE: 'Delaware', DC: 'District of Columbia', FL: 'Florida', GA: 'Georgia', HI: 'Hawaii', ID: 'Idaho', IL: 'Illinois', IN: 'Indiana',
+  IA: 'Iowa', KS: 'Kansas', KY: 'Kentucky', LA: 'Louisiana', ME: 'Maine', MD: 'Maryland', MA: 'Massachusetts', MI: 'Michigan',
+  MN: 'Minnesota', MS: 'Mississippi', MO: 'Missouri', MT: 'Montana', NE: 'Nebraska', NV: 'Nevada', NH: 'New Hampshire',
+  NJ: 'New Jersey', NM: 'New Mexico', NY: 'New York', NC: 'North Carolina', ND: 'North Dakota', OH: 'Ohio', OK: 'Oklahoma',
+  OR: 'Oregon', PA: 'Pennsylvania', RI: 'Rhode Island', SC: 'South Carolina', SD: 'South Dakota', TN: 'Tennessee', TX: 'Texas',
+  UT: 'Utah', VT: 'Vermont', VA: 'Virginia', WA: 'Washington', WV: 'West Virginia', WI: 'Wisconsin', WY: 'Wyoming' };
+const BY_NAME = Object.fromEntries(Object.entries(STATES).map(([ab, n]) => [n.toLowerCase(), ab]));
+const stateOf = s => {   // "CA", "ca" or "California" all work
+  const t = String(s || '').trim();
+  if (STATES[t.toUpperCase()]) return t.toUpperCase();
+  return BY_NAME[t.toLowerCase()] || null;
+};
+const niceCity = c => /[a-z]/.test(c) ? c.trim().replace(/^[a-z]/, m => m.toUpperCase())   // "palmer" -> "Palmer"
+  : c.trim().toLowerCase().replace(/(^|[\s-])([a-z])/g, (m, a, b) => a + b.toUpperCase());   // "SAN DIEGO" -> "San Diego"
+// which cities get their own page, so each restaurant page can link to its city and state
+const cityCount = new Map();
+for (const row of data.restaurants) {
+  const st = stateOf(row[4]), cs = slugify(row[3]).slice(0, 60);
+  if (st && cs) cityCount.set(st + '/' + cs, (cityCount.get(st + '/' + cs) || 0) + 1);
+}
+function nearbyLinks(city, rawState) {
+  const st = stateOf(rawState);
+  if (!st) return '';
+  const stateName = STATES[st], stateSlug = slugify(stateName), cs = slugify(city).slice(0, 60);
+  const links = [];
+  if (cs && cityCount.get(st + '/' + cs) >= MIN_CITY) links.push(`<a href="listings/${stateSlug}/${cs}-pizza-restaurants">${esc(niceCity(city))}</a>`);
+  links.push(`<a href="listings/${stateSlug}-pizza-restaurants">${esc(stateName)}</a>`);
+  return `  <p style="text-align:center;font-size:12px;color:#888;margin:24px 0;">More pizza in ${links.join(' &middot; ')}</p>\n`;
+}
 fs.mkdirSync(`${OUT}/restaurants`);
 fs.mkdirSync(`${OUT}/person`);
 const restaurant = template('restaurant'), profile = template('profile');
-for (const [id, slug, name, city] of data.restaurants) {
+for (const [id, slug, name, city, state] of data.restaurants) {
   const where = city ? `${name}, ${city}` : name;
-  write('restaurants', slug, restaurant({ title: `${where} – SliceFinder`, description: `Reviews and ratings for ${where} on SliceFinder.`, path: `restaurants/${slug}`, data: { id } }));
+  write('restaurants', slug, restaurant({ title: `${where} – SliceFinder`, description: `Reviews and ratings for ${where} on SliceFinder.`, path: `restaurants/${slug}`, data: { id }, beforeFooter: nearbyLinks(city, state) }));
 }
 for (const [slug, name, uid, aliases] of data.people) {
   const html = profile({ title: `${name} – SliceFinder`, description: `Pizza reviews by ${name} on SliceFinder.`, path: `person/${slug}`, data: uid ? { uid } : { username: name } });
@@ -117,24 +148,7 @@ for (const [id, slug, title, excerpt] of data.headlines || []) {
 // Same addresses as the old site:  /listings/<state>-pizza-restaurants
 //                                  /listings/<state>/<city>-pizza-restaurants
 // Built from pages.json (needs the state, zip, phone, address and rating columns that export-map.js saves).
-const MIN_CITY = 3;       // a city gets its own page when it has at least this many spots
-const STATES = { AL: 'Alabama', AK: 'Alaska', AZ: 'Arizona', AR: 'Arkansas', CA: 'California', CO: 'Colorado', CT: 'Connecticut',
-  DE: 'Delaware', DC: 'District of Columbia', FL: 'Florida', GA: 'Georgia', HI: 'Hawaii', ID: 'Idaho', IL: 'Illinois', IN: 'Indiana',
-  IA: 'Iowa', KS: 'Kansas', KY: 'Kentucky', LA: 'Louisiana', ME: 'Maine', MD: 'Maryland', MA: 'Massachusetts', MI: 'Michigan',
-  MN: 'Minnesota', MS: 'Mississippi', MO: 'Missouri', MT: 'Montana', NE: 'Nebraska', NV: 'Nevada', NH: 'New Hampshire',
-  NJ: 'New Jersey', NM: 'New Mexico', NY: 'New York', NC: 'North Carolina', ND: 'North Dakota', OH: 'Ohio', OK: 'Oklahoma',
-  OR: 'Oregon', PA: 'Pennsylvania', RI: 'Rhode Island', SC: 'South Carolina', SD: 'South Dakota', TN: 'Tennessee', TX: 'Texas',
-  UT: 'Utah', VT: 'Vermont', VA: 'Virginia', WA: 'Washington', WV: 'West Virginia', WI: 'Wisconsin', WY: 'Wyoming' };
-const BY_NAME = Object.fromEntries(Object.entries(STATES).map(([ab, n]) => [n.toLowerCase(), ab]));
-const stateOf = s => {   // "CA", "ca" or "California" all work
-  const t = String(s || '').trim();
-  if (STATES[t.toUpperCase()]) return t.toUpperCase();
-  return BY_NAME[t.toLowerCase()] || null;
-};
 const plural = (n, one, many) => `${n.toLocaleString('en-US')} ${n === 1 ? one : (many || one + 's')}`;
-const niceCity = c => /[a-z]/.test(c) ? c.trim()
-  : c.trim().toLowerCase().replace(/(^|[\s-])([a-z])/g, (m, a, b) => a + b.toUpperCase());   // "SAN DIEGO" -> "San Diego"
-
 const news = fs.existsSync('news.html') ? fs.readFileSync('news.html', 'utf8') : '';
 const navHtml = ((news.match(/<nav[\s\S]*?<\/nav>\s*<script src="nav\.js[^"]*"><\/script>/) || [''])[0] ||
   '<nav class="navbar navbar-inverse"><div class="container-fluid"><div class="navbar-header"><a class="navbar-brand" href="index.html">SliceFinder</a></div></div></nav>')
