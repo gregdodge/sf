@@ -299,7 +299,7 @@ ${smallSpots.map(s => `      <li><a href="restaurants/${s.slug}">${esc(s.name)}<
 ${h.big.map(c => `      <li><a href="listings/${h.stateSlug}/${c.slug}-pizza-restaurants">${esc(c.name)}</a> <span>${c.spots.length}</span></li>`).join('\n')}
     </ul>`).join('\n');
   const body = `    <div class="listing-crumbs"><a href="index.html">Restaurants</a> &raquo; Browse</div>
-    <p class="listing-intro">Find pizza by state or by city. SliceFinder lists ${plural(hub.reduce((n, h) => n + h.total, 0), 'pizza restaurant')} across ${hub.some(h => h.st === 'DC') ? `the ${hub.length - 1} states and DC` : `${hub.length} states`}.</p>
+    <p class="listing-intro">Find pizza by state or by city. SliceFinder lists ${plural(hub.reduce((n, h) => n + h.total, 0), 'pizza restaurant')} across the US.</p>
     <h2 class="listing-sub" id="states">By state</h2>
     <ul class="listing-cities">
 ${stateChips}
