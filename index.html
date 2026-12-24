@@ -82,7 +82,7 @@
           <div style="display:flex; gap:6px; align-items:flex-start;">
             <div style="flex:2;">
               <input type="text" id="mobile-city-input" class="form-control input-sm"
-                placeholder="City or ZIP" autocomplete="off"
+                placeholder="City, ZIP or state" autocomplete="off"
                 onkeydown="if(event.key==='Enter'){mobileSearch();event.preventDefault();}">
             </div>
             <div style="flex:0.6;">
@@ -133,7 +133,7 @@
          <form onsubmit="desktopSearch(event)">
            <div class="form-group" style="margin-bottom:6px;">
              <input type="text" id="location-input" class="form-control input-sm"
-               placeholder="City or ZIP" autocomplete="off">
+               placeholder="City, ZIP or state" autocomplete="off">
            </div>
            <div class="form-group" style="margin-bottom:6px;">
              <input type="text" id="state-input" class="form-control input-sm"
@@ -395,9 +395,10 @@ if (navigator.geolocation) {
      var city  = document.getElementById('location-input').value.trim();
      var state = document.getElementById('state-input').value.trim();
      var statusEl = document.getElementById('search-status');
-     if (!city) { statusEl.textContent = 'Pizza Squirrel needs a city or ZIP'; statusEl.style.textAlign = 'center'; statusEl.style.color = '#c0392b'; statusEl.style.fontWeight = 'bold'; return; }
+     if (!city && !state) { statusEl.textContent = 'Pizza Squirrel needs a city or ZIP'; statusEl.style.textAlign = 'center'; statusEl.style.color = '#c0392b'; statusEl.style.fontWeight = 'bold'; return; }
      if (window.isVaderWord(city)) { location.href = 'egg.html?i=vader'; return; }
      statusEl.textContent = '';
+     if (!city) { state = state.toUpperCase(); geocodeAndPan(state + ', USA', statusEl, 'Showing pizza in ' + state); return; }   // State box only: the whole state
      geocodeAndPan(city + (state ? ', ' + state : '') + ', USA', statusEl, 'Showing pizza near ' + city);
    }
 
@@ -406,9 +407,10 @@ if (navigator.geolocation) {
      var city  = document.getElementById('mobile-city-input').value.trim();
      var state = document.getElementById('mobile-state-input').value.trim();
      var statusEl = document.getElementById('mobile-search-status');
-     if (!city) { statusEl.textContent = 'El gato requests a city or ZIP'; return; }
+     if (!city && !state) { statusEl.textContent = 'El gato requests a city or ZIP'; return; }
      if (window.isVaderWord(city)) { location.href = 'egg.html?i=vader'; return; }
      statusEl.textContent = '';
+     if (!city) { state = state.toUpperCase(); geocodeAndPan(state + ', USA', statusEl, 'Showing pizza in ' + state); return; }   // State box only: the whole state
      geocodeAndPan(city + (state ? ', ' + state : '') + ', USA', statusEl, 'Showing pizza near ' + city);
    }
 
