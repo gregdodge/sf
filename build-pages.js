@@ -54,7 +54,11 @@ function addAnalytics(dir) {
     if (entry.isDirectory()) addAnalytics(file);
     else if (entry.name.endsWith('.html') && !(dir === OUT && NOT_COUNTED.has(entry.name))) {
       const html = fs.readFileSync(file, 'utf8');
-      fs.writeFileSync(file, html.replace('</head>', () => previewTags(html) + GA_TAG + '</head>').replace('</footer>', () => NOTE + HUB_LINKS + '</footer>'));
+      let out = html.replace('</head>', () => previewTags(html) + GA_TAG + '</head>').replace('</footer>', () => NOTE + '</footer>');
+      // browse links go on the same line as the copyright; a footer with no <p> gets them as a line of their own
+      out = /<\/p>\s*<\/footer>/.test(out) ? out.replace(/<\/p>(\s*)<\/footer>/, (m, sp) => HUB_LINKS + '</p>' + sp + '</footer>')
+        : out.replace('</footer>', () => `<p>${HUB_LINKS}</p></footer>`);
+      fs.writeFileSync(file, out);
     }
   }
 }
@@ -308,7 +312,7 @@ ${cityBlocks}`;
     path: 'listings', depth: 0, heading: 'Pizza by State and City', body }));
   urls.push(`${SITE_URL}listings`);
   made++;
-  HUB_LINKS = `<p style="font-size:11px;margin:6px 0 0;"><a href="listings#states" style="color:inherit;opacity:.8;">Pizza by state</a> &middot; <a href="listings#cities" style="color:inherit;opacity:.8;">Pizza by city</a></p>`;
+  HUB_LINKS = `<span style="font-size:12px;opacity:.85;"> &middot; <a href="listings#states" style="color:inherit;">Pizza by state</a> &middot; <a href="listings#cities" style="color:inherit;">Pizza by city</a></span>`;
   return { made, skipped };
 }
 const listing = listingPages();
