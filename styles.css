@@ -1911,6 +1911,8 @@ html:where(.pg-admin),
   --suggest-font: 'Alfa Slab One', serif;
   --suggest-weight: normal;
   --suggest-space-above: 30px;   /* extra space above "Suggestions?" */
+  --add-spot-gap: 42px;      /* space under "Add a Spot", matches the space under "Search Location" */
+  --suggest-push: 50px;      /* extra space that pushes the "Suggestions?" section (line and all) further down; less on short windows, below */
 
   --line-thickness: 0.5px;   /* red line under each heading */
   --space-below: 20px;       /* space after each section, before the next heading */
@@ -1951,6 +1953,15 @@ html:where(.pg-admin),
 :where(.pg-index) .sidenav:has(#location-input) hr {
   margin: var(--space-below) 0 var(--space-below);
   border-top: 1px solid #e0e0e0;
+}
+:where(.pg-index) .sidenav:has(#location-input) hr.before-suggestions {
+  margin-top: calc(var(--add-spot-gap) + var(--suggest-push));
+}
+@media (max-height: 760px) {
+  /* shorter windows: push "Suggestions?" down less, so it stays clear of the squirrel picture */
+  :where(.pg-index) .sidenav:has(#location-input) {
+    --suggest-push: 15px;
+  }
 }
 :where(.pg-index) .sidenav:has(#location-input) .form-control {
   font-size: 13px;
