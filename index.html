@@ -82,13 +82,9 @@
           <div style="display:flex; gap:6px; align-items:flex-start;">
             <div style="flex:2;">
               <input type="text" id="mobile-city-input" class="form-control input-sm"
-                placeholder="City, ZIP or state" autocomplete="off"
+                placeholder="City, state or ZIP" autocomplete="off"
                 onkeydown="if(event.key==='Enter'){mobileSearch();event.preventDefault();}">
             </div>
-            <div style="flex:0.6;">
-              <input type="text" id="mobile-state-input" class="form-control input-sm" placeholder="ST (opt)" autocomplete="off" maxlength="2"
-                onkeydown="if(event.key==='Enter'){mobileSearch();event.preventDefault();}">
-              </div>
             <div>
               <button class="btn btn-danger btn-sm" onclick="mobileSearch()">Search</button>
             </div>
@@ -133,11 +129,7 @@
          <form onsubmit="desktopSearch(event)">
            <div class="form-group" style="margin-bottom:6px;">
              <input type="text" id="location-input" class="form-control input-sm"
-               placeholder="City, ZIP or state" autocomplete="off">
-           </div>
-           <div class="form-group" style="margin-bottom:6px;">
-             <input type="text" id="state-input" class="form-control input-sm"
-               placeholder="State (optional)" autocomplete="off" maxlength="2">
+               placeholder="City, state or ZIP" autocomplete="off">
            </div>
            <button type="submit" class="btn btn-danger btn-sm btn-block" style="border-radius:15px;width:80%;margin:auto;">Search Location</button>
            <div id="search-status"></div>
@@ -362,7 +354,7 @@ if (navigator.geolocation) {
    }
 
    function geocodeAndPan(query, statusEl, label) {
-     var url = 'https://nominatim.openstreetmap.org/search?format=json&limit=10&q=' + encodeURIComponent(query);
+     var url = 'https://nominatim.openstreetmap.org/search?format=json&limit=10&countrycodes=us&q=' + encodeURIComponent(query);
      statusEl.textContent = 'Searching…';
      fetch(url)
        .then(function(r) { return r.json(); })
@@ -393,25 +385,21 @@ if (navigator.geolocation) {
    function desktopSearch(e) {
      e.preventDefault();
      var city  = document.getElementById('location-input').value.trim();
-     var state = document.getElementById('state-input').value.trim();
      var statusEl = document.getElementById('search-status');
-     if (!city && !state) { statusEl.textContent = 'Pizza Squirrel needs a city or ZIP'; statusEl.style.textAlign = 'center'; statusEl.style.color = '#c0392b'; statusEl.style.fontWeight = 'bold'; return; }
+     if (!city) { statusEl.textContent = 'Pizza Squirrel needs a city or ZIP'; statusEl.style.textAlign = 'center'; statusEl.style.color = '#c0392b'; statusEl.style.fontWeight = 'bold'; return; }
      if (window.isVaderWord(city)) { location.href = 'egg.html?i=vader'; return; }
      statusEl.textContent = '';
-     if (!city) { state = state.toUpperCase(); geocodeAndPan(state + ', USA', statusEl, 'Showing pizza in ' + state); return; }   // State box only: the whole state
-     geocodeAndPan(city + (state ? ', ' + state : '') + ', USA', statusEl, 'Showing pizza near ' + city);
+     geocodeAndPan(city, statusEl, 'Showing pizza near ' + city);
    }
 
 
    function mobileSearch() {
      var city  = document.getElementById('mobile-city-input').value.trim();
-     var state = document.getElementById('mobile-state-input').value.trim();
      var statusEl = document.getElementById('mobile-search-status');
-     if (!city && !state) { statusEl.textContent = 'El gato requests a city or ZIP'; return; }
+     if (!city) { statusEl.textContent = 'El gato requests a city or ZIP'; return; }
      if (window.isVaderWord(city)) { location.href = 'egg.html?i=vader'; return; }
      statusEl.textContent = '';
-     if (!city) { state = state.toUpperCase(); geocodeAndPan(state + ', USA', statusEl, 'Showing pizza in ' + state); return; }   // State box only: the whole state
-     geocodeAndPan(city + (state ? ', ' + state : '') + ', USA', statusEl, 'Showing pizza near ' + city);
+     geocodeAndPan(city, statusEl, 'Showing pizza near ' + city);
    }
 
 
