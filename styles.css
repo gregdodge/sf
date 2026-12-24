@@ -1846,8 +1846,8 @@ html:where(.pg-admin),
   font-family: 'Alfa Slab One', serif;
   font-size: 15px;
   font-weight: normal;
-  color: #c0392b;
-  border-bottom: 2px solid #c0392b;
+  color: #333;                 /* was site red */
+  border-bottom: 2px solid #ddd;   /* was a red line */
   padding-bottom: 6px;
   margin-bottom: 4px;
 }
@@ -1949,6 +1949,11 @@ html:where(.pg-admin),
 }
 :where(.pg-index) .sidenav:has(#location-input) h5 strong,
 :where(.pg-index) .sidenav:has(#location-input) h6 strong { font-weight: inherit; }
+/* "Something missing?" and "Suggestions?" in dark gray; "Find your slice!" stays red */
+:where(.pg-index) .sidenav:has(#location-input) h5:not(:first-child),
+:where(.pg-index) .sidenav:has(#location-input) h6:not(:first-child) {
+  color: #333 !important;      /* TO FIDDLE: #c0392b for red again */
+}
 :where(.pg-index) .sidenav:has(#location-input) hr {
   margin: var(--space-below) 0 var(--space-below);
   border-top: 1px solid #e0e0e0;
@@ -2729,6 +2734,11 @@ html:where(.pg-admin),
     margin: 16px auto;
     padding: 0 10px 24px;
   }
+}
+
+/* ===== home: "Recent local user reviews" bar in charcoal, so the red top bar stands alone ===== */
+:where(.pg-index) #slices-header.recent-reviews-label {
+  background-color: #2b2b2b;   /* TO FIDDLE: #c0392b for red again */
 }
 
 /* ===== logo image in place of the text, every page ... REMOVE THIS LINE AND ALL BELOW TO REVERT BACK TO TEXT LOGO ===== */
