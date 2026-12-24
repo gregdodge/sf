@@ -314,22 +314,43 @@ if (navigator.geolocation) {
    }
 
 
+   // Some town names exist in several places (Kailua, HI is on Oahu and on the Big Island).
+   // The geocoder's top match wins, unless it has no spots nearby; then the other
+   // town-type match with the most spots is used. Counts come from map-data.json (no reads).
+   function pickBestPlace(results) {
+     var first = results[0];
+     if (results.length < 2 || !window.countSpotsNear) return Promise.resolve(first);
+     var towns = results.filter(function(r) {
+       return r === first || r.class === 'place' || r.class === 'boundary';
+     });
+     return Promise.all(towns.map(function(r) {
+       return window.countSpotsNear(+r.lat, +r.lon).catch(function() { return 0; });
+     })).then(function(counts) {
+       if (counts[0] > 0) return first;
+       var best = 0;
+       counts.forEach(function(c, i) { if (c > counts[best]) best = i; });
+       return towns[best];
+     }).catch(function() { return first; });
+   }
+
    function geocodeAndPan(query, statusEl, label) {
-     var url = 'https://nominatim.openstreetmap.org/search?format=json&q=' + encodeURIComponent(query);
+     var url = 'https://nominatim.openstreetmap.org/search?format=json&limit=10&q=' + encodeURIComponent(query);
      statusEl.textContent = 'Searching…';
      fetch(url)
        .then(function(r) { return r.json(); })
        .then(function(data) {
-         if (data && data.length > 0) {
-           var lat = +data[0].lat;
-           var lon = +data[0].lon;
+         if (!data || !data.length) {
+           statusEl.textContent = 'Location not found. Try a different search.';
+           return;
+         }
+         return pickBestPlace(data).then(function(place) {
+           var lat = +place.lat;
+           var lon = +place.lon;
            map.setView([lat, lon], 13);
            setGeoStatus(label);
            statusEl.textContent = '';
            if (window.loadRestaurantsNear) window.loadRestaurantsNear(lat, lon);
-         } else {
-           statusEl.textContent = 'Location not found. Try a different search.';
-         }
+         });
        })
        .catch(function() { statusEl.textContent = 'Search failed. Try again.'; });
    }
@@ -784,6 +805,13 @@ if (navigator.geolocation) {
      })();
      return mapList;
    }
+
+   // how many spots are near a point, for picking between same-named towns (no extra reads)
+   window.countSpotsNear = async function(lat, lng) {
+     const all = await loadMapList();
+     return all.filter(({ data: r }) => r.lat && r.lng &&
+       Math.abs(r.lat - lat) <= RADIUS && Math.abs(r.lng - lng) <= RADIUS).length;
+   };
 
    let searchNumber = 0;
    window.loadRestaurantsNear = async function(lat, lng) {
