@@ -2790,7 +2790,7 @@ html:where(.pg-admin),
   background: #fff;
   border-radius: 8px;
   box-shadow: 0 2px 8px rgba(0,0,0,0.07);
-  border-left: 4px solid #c0392b;
+  border: 1px solid #e6e6e6;    /* was a 4px red left edge; now matches the review cards */
   padding: 14px 18px;
   margin-bottom: 12px;
 }
@@ -2844,7 +2844,13 @@ html:where(.pg-admin),
   padding: 6px 12px;
   font-size: 13px;
 }
-:where(.pg-listing) .listing-cities a { color: #c0392b; font-weight: bold; }
+:where(.pg-listing) .listing-cities a {
+  color: var(--listing-name-color, #333);   /* TO FIDDLE: state/city names (was #c0392b red) */
+  font-weight: bold;
+}
+:where(.pg-listing) .listing-cities a:hover,
+:where(.pg-listing) .listing-cities a:focus { color: #c0392b; text-decoration: none; }
+:where(.pg-listing) .listing-cities li:hover { box-shadow: 0 2px 10px rgba(0,0,0,0.13); }
 :where(.pg-listing) .listing-cities span { color: #aaa; margin-left: 4px; }
 :where(.pg-listing) .listing-more {
   list-style: none;
@@ -2856,6 +2862,7 @@ html:where(.pg-admin),
 }
 :where(.pg-listing) .listing-more li { margin-bottom: 6px; break-inside: avoid; }
 :where(.pg-listing) .listing-more a { color: #333; }
+:where(.pg-listing) .listing-more a:hover { color: #c0392b; }
 :where(.pg-listing) .listing-more span { color: #aaa; margin-left: 4px; }
 @media (max-width:767px) {
   :where(.pg-listing) .listing-more { columns: 1; }
@@ -2868,6 +2875,10 @@ html:where(.pg-admin),
   margin: 20px 0 8px;
 }
 :where(.pg-listing) .listing-state a { color: #222; }
+
+/* ===== footer links (Pizza by state / Pizza by city): brighten on hover so they read as links ===== */
+footer a:hover,
+footer a:focus { color: #fff !important; text-decoration: underline; }
 
 /* ===== logo image in place of the text, every page ... REMOVE THIS LINE AND ALL BELOW TO REVERT BACK TO TEXT LOGO ===== */
 .navbar .navbar-header .navbar-brand {
