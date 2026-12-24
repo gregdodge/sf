@@ -273,7 +273,7 @@ ${nearby.map(o => `      <li><a href="listings/${stateSlug}/${o.slug}-pizza-rest
     const best = all.flatMap(c => c.spots).filter(s => s.count > 0).sort(byRating).slice(0, 25);
     const smallSpots = small.flatMap(c => c.spots.map(s => ({ ...s, town: c.name }))).slice(0, 600);
     const body = `    <div class="listing-crumbs"><a href="index.html">Restaurants</a> &raquo; ${esc(stateName)}</div>
-    <p class="listing-intro">SliceFinder lists ${plural(total, 'pizza restaurant')} in ${plural(all.length, 'city', 'cities')} across ${esc(stateName)}.${big.length ? ' Pick a city to see every spot there.' : ''}</p>
+    <p class="listing-intro">SliceFinder lists ${plural(total, 'pizza restaurant')} in ${plural(all.length, 'city and town', 'cities and towns')} across ${esc(stateName)}.${big.length ? ` Pick a city below to see every spot there${small.length ? '; spots in smaller towns are listed at the bottom' : ''}.` : ''}</p>
 ${big.length ? `    <h2 class="listing-sub">Cities</h2>
     <ul class="listing-cities">
 ${big.map(c => `      <li><a href="listings/${stateSlug}/${c.slug}-pizza-restaurants">${esc(c.name)}</a> <span>${c.spots.length}</span></li>`).join('\n')}
@@ -288,7 +288,7 @@ ${smallSpots.map(s => `      <li><a href="restaurants/${s.slug}">${esc(s.name)}<
     </ul>` : ''}`;
     put('listings', `${stateSlug}-pizza-restaurants`, shell({
       title: `Pizza Restaurants in ${stateName} – SliceFinder`,
-      description: `Find pizza in ${stateName}: ${plural(total, 'pizza restaurant')} in ${plural(all.length, 'city', 'cities')}, with addresses, ratings and reviews on SliceFinder.`,
+      description: `Find pizza in ${stateName}: ${plural(total, 'pizza restaurant')} in ${plural(all.length, 'city and town', 'cities and towns')}, with addresses, ratings and reviews on SliceFinder.`,
       path: stateUrl, depth: 1, heading: `Pizza Restaurants in ${stateName}`, body }));
   }
   // the browse page: every state, then every city, so footer links can reach all of it from any page
@@ -299,7 +299,7 @@ ${smallSpots.map(s => `      <li><a href="restaurants/${s.slug}">${esc(s.name)}<
 ${h.big.map(c => `      <li><a href="listings/${h.stateSlug}/${c.slug}-pizza-restaurants">${esc(c.name)}</a> <span>${c.spots.length}</span></li>`).join('\n')}
     </ul>`).join('\n');
   const body = `    <div class="listing-crumbs"><a href="index.html">Restaurants</a> &raquo; Browse</div>
-    <p class="listing-intro">Find pizza by state or by city. SliceFinder lists ${plural(hub.reduce((n, h) => n + h.total, 0), 'pizza restaurant')} across ${hub.length} states.</p>
+    <p class="listing-intro">Find pizza by state or by city. SliceFinder lists ${plural(hub.reduce((n, h) => n + h.total, 0), 'pizza restaurant')} across ${hub.some(h => h.st === 'DC') ? `the ${hub.length - 1} states and DC` : `${hub.length} states`}.</p>
     <h2 class="listing-sub" id="states">By state</h2>
     <ul class="listing-cities">
 ${stateChips}
