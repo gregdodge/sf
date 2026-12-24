@@ -1954,6 +1954,24 @@ html:where(.pg-admin),
   margin: var(--space-below) 0 var(--space-below);
   border-top: 1px solid #e0e0e0;
 }
+/* "Search" and "Add a Spot": sized to their text, so they look the same at every window width */
+:where(.pg-index) .sidenav:has(#location-input) .panel-btn {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 5px 22px;           /* TO FIDDLE: the space beside the words */
+  border-radius: 15px;
+  white-space: nowrap;
+}
+@media (max-width: 1000px) {
+  /* narrower windows: a bit less space beside the words, so "Add a Spot" still fits */
+  :where(.pg-index) .sidenav:has(#location-input) .panel-btn {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+}
 :where(.pg-index) .sidenav:has(#location-input) hr.before-suggestions {
   margin-top: calc(var(--add-spot-gap) + var(--suggest-push));
 }
