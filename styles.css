@@ -2566,6 +2566,61 @@ html:where(.pg-admin),
   }
 }
 
+/* ===== home: filter box on the map ("Filter pins by name") ===== */
+:where(.pg-index) #map-filter {
+  /* TO FIDDLE */
+  --filter-width: 150px;       /* width of the typing area */
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 34px;
+  margin: 0;
+  padding: 0 14px 0 10px;
+  background: #fff;
+  border: 2px solid #e2e2e2;
+  border-radius: 20px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+  font-weight: normal;
+  cursor: text;
+}
+:where(.pg-index) #map-filter:focus-within {
+  border-color: #c0392b;
+}
+:where(.pg-index) #map-filter img {
+  height: 18px;
+  width: auto;
+  display: block;
+}
+:where(.pg-index) #map-filter input {
+  width: var(--filter-width);
+  border: 0;
+  outline: 0;
+  padding: 0;
+  background: transparent;
+  font: 13px Tahoma, Verdana, sans-serif;
+  color: #222;
+}
+:where(.pg-index) #map-filter input::placeholder {
+  color: #999;
+}
+@media (max-width: 600px) {
+  /* narrow screens: bottom-left, clear of "Redo search for this area" at the top */
+  :where(.pg-index) #map-filter {
+    --filter-width: 140px;
+    top: auto;
+    right: auto;
+    bottom: 10px;
+    left: 10px;
+  }
+  :where(.pg-index) #map-filter input {
+    font-size: 16px;           /* 16px stops iPhones zooming in when you tap the box */
+  }
+}
+
 /* ===== logo image in place of the text, every page ... REMOVE THIS LINE AND ALL BELOW TO REVERT BACK TO TEXT LOGO ===== */
 .navbar .navbar-header .navbar-brand {
   width: 156px;

@@ -94,6 +94,12 @@
 
          <div id="map-frame">
            <button id="search-area-btn" onclick="searchThisArea()"><!-- 🔍 --> Redo search for this area</button>
+           <!-- "Filter pins by name" box on the map (styles: "home: filter box on the map") -->
+           <label id="map-filter">
+             <img src="images/slice-icon.png" alt="">
+             <input type="text" id="name-search-input" placeholder="Filter pins by name" autocomplete="off"
+               oninput="filterMarkersByName(this.value)">
+           </label>
          </div>
          <div id="slices-header" style="font-size:14px; display:block;" class="recent-reviews-label">Recent local user reviews: <a href="#area-list" class="area-list-link" onclick="toggleAreaList(); return false;" hidden></a></div>
          <div style="font-size:13px; color:#888; padding:4px 12px 0; display:none;font-weight:bold;letter-spacing:0.5px;" class="mobile-reviews-label">Recent nearby reviews: <a href="#area-list" class="area-list-link" onclick="toggleAreaList(); return false;" hidden></a></div>
@@ -131,14 +137,9 @@
              <input type="text" id="location-input" class="form-control input-sm"
                placeholder="City, state or ZIP" autocomplete="off">
            </div>
-           <button type="submit" class="btn btn-danger btn-sm btn-block" style="border-radius:15px;width:80%;margin:auto;">Search Location</button>
+           <button type="submit" class="btn btn-danger btn-sm btn-block" style="border-radius:15px;width:80%;margin:12px auto 0;">Search Location</button>
            <div id="search-status"></div>
          </form>
-         <div class="form-group" style="margin-top:10px; margin-bottom:0;">
-           <input type="text" id="name-search-input" class="form-control input-sm"
-             placeholder="Filter current map by name..." autocomplete="off"
-             oninput="filterMarkersByName(this.value)">
-         </div>
         
          <hr>
         
@@ -182,6 +183,10 @@
      zoom: 13,
      zoomControl: true,
    });
+
+   // clicks, drags and scrolls on the filter box stay in the box (they don't move the map)
+   L.DomEvent.disableClickPropagation(document.getElementById('map-filter'));
+   L.DomEvent.disableScrollPropagation(document.getElementById('map-filter'));
 
    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
      attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
