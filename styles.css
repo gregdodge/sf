@@ -1391,11 +1391,9 @@ html:where(.pg-restaurant),
   line-height: 1.3;
 }
 :where(.pg-news) .post-meta {
-  font-size: 11px;
-  color: #aaa;
+  font-size: 13px;
+  color: #888;
   margin-bottom: 12px;
-  text-transform: uppercase;
-  letter-spacing: 1px;
 }
 :where(.pg-news) .post-body {
   font-size: 14px;
@@ -1460,11 +1458,9 @@ html:where(.pg-restaurant),
   line-height: 1.3;
 }
 :where(.pg-news-post) .post-meta {
-  font-size: 11px;
-  color: #aaa;
+  font-size: 13px;
+  color: #888;
   margin-bottom: 18px;
-  text-transform: uppercase;
-  letter-spacing: 1px;
 }
 :where(.pg-news-post) .post-body {
   font-size: 14px;
