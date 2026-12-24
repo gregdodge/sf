@@ -314,23 +314,51 @@ if (navigator.geolocation) {
    }
 
 
+   // ── Where to look for a geocoder match ───────────────────────────
+   // Towns, cities and ZIPs: the usual box around the point (RADIUS_DEG each way).
+   // States, islands and counties: their whole outline box, so "Hawaii" shows every spot.
+   // (City outlines are left out on purpose: San Francisco's reaches the Farallones and Oakland.)
+   var RADIUS_DEG = 0.10;   // keep in step with RADIUS in the module script below
+   var WIDE_PLACES = ['state', 'county', 'island', 'archipelago', 'state_district', 'region'];
+   function areaFor(r) {
+     var lat = +r.lat, lon = +r.lon;
+     var a = { s: lat - RADIUS_DEG, n: lat + RADIUS_DEG, w: lon - RADIUS_DEG, e: lon + RADIUS_DEG, wide: false };
+     var b = r.boundingbox;
+     if (b && b.length === 4 && WIDE_PLACES.indexOf(r.addresstype) !== -1) {
+       var s = +b[0], n = +b[1], w = +b[2], e = +b[3];
+       if (e - w < 180) {   // skip outlines that wrap around the globe (Alaska's does)
+         a = { s: Math.min(a.s, s), n: Math.max(a.n, n), w: Math.min(a.w, w), e: Math.max(a.e, e), wide: true };
+       }
+     }
+     return a;
+   }
+
    // Some town names exist in several places (Kailua, HI is on Oahu and on the Big Island).
-   // The geocoder's top match wins, unless it has no spots nearby; then the other
+   // The geocoder's top match wins, unless it has no spots in its area; then the other
    // town-type match with the most spots is used. Counts come from map-data.json (no reads).
    function pickBestPlace(results) {
      var first = results[0];
-     if (results.length < 2 || !window.countSpotsNear) return Promise.resolve(first);
+     if (results.length < 2 || !window.countSpotsIn) return Promise.resolve(first);
      var towns = results.filter(function(r) {
        return r === first || r.class === 'place' || r.class === 'boundary';
      });
      return Promise.all(towns.map(function(r) {
-       return window.countSpotsNear(+r.lat, +r.lon).catch(function() { return 0; });
+       return window.countSpotsIn(areaFor(r)).catch(function() { return 0; });
      })).then(function(counts) {
        if (counts[0] > 0) return first;
        var best = 0;
        counts.forEach(function(c, i) { if (c > counts[best]) best = i; });
        return towns[best];
      }).catch(function() { return first; });
+   }
+
+   // zoom the map to the spots that were found (or to the place's outline if none),
+   // without making "Redo search for this area" pop up
+   function fitToSpots(spots, area) {
+     var pts = (spots || []).map(function(x) { return [x.data.lat, x.data.lng]; });
+     var bounds = pts.length >= 2 ? L.latLngBounds(pts).pad(0.1) : L.latLngBounds([area.s, area.w], [area.n, area.e]);
+     quietMapMoves();
+     map.fitBounds(bounds, { maxZoom: 13 });
    }
 
    function geocodeAndPan(query, statusEl, label) {
@@ -346,10 +374,16 @@ if (navigator.geolocation) {
          return pickBestPlace(data).then(function(place) {
            var lat = +place.lat;
            var lon = +place.lon;
-           map.setView([lat, lon], 13);
+           var area = areaFor(place);
            setGeoStatus(label);
            statusEl.textContent = '';
-           if (window.loadRestaurantsNear) window.loadRestaurantsNear(lat, lon);
+           if (!area.wide) {
+             quietMapMoves();
+             map.setView([lat, lon], 13);
+             if (window.loadRestaurantsNear) window.loadRestaurantsNear(lat, lon);
+           } else if (window.loadRestaurantsInBox) {
+             window.loadRestaurantsInBox(area).then(function(spots) { if (spots) fitToSpots(spots, area); });
+           }
          });
        })
        .catch(function() { statusEl.textContent = 'Search failed. Try again.'; });
@@ -381,17 +415,27 @@ if (navigator.geolocation) {
 
    // ── Search this area button ──────────────────────────────────────
    var _initialLoad = true;
+   var _quietUntil = 0;
+   // map moves made by a search (gliding to the place) shouldn't offer "Redo search"
+   function quietMapMoves() { _quietUntil = Date.now() + 1500; }
    map.on('moveend', function() {
      if (_initialLoad) { _initialLoad = false; return; }
+     if (Date.now() < _quietUntil) return;
      document.getElementById('search-area-btn').style.display = 'block';
    });
 
 
    window.searchThisArea = function() {
      var center = map.getCenter();
+     var v = map.getBounds();
      document.getElementById('search-area-btn').style.display = 'none';
      setGeoStatus('Showing pizza near this area…');
-     if (window.loadRestaurantsNear) window.loadRestaurantsNear(center.lat, center.lng);
+     // zoomed out past the usual box (say, after a state search): search everything in view
+     if ((v.getNorth() - v.getSouth() > 2 * RADIUS_DEG || v.getEast() - v.getWest() > 2 * RADIUS_DEG) && window.loadRestaurantsInBox) {
+       window.loadRestaurantsInBox({ s: v.getSouth(), n: v.getNorth(), w: v.getWest(), e: v.getEast() });
+     } else if (window.loadRestaurantsNear) {
+       window.loadRestaurantsNear(center.lat, center.lng);
+     }
    };
 
 
@@ -732,7 +776,7 @@ if (navigator.geolocation) {
    }
 
 
-   function renderRestaurants(restaurants) {
+   function renderRestaurants(restaurants, total) {
      document.getElementById('search-area-btn').style.display = 'none';
      window.allMarkers.forEach(function(m) { map.removeLayer(m); });
      window.allMarkers = [];
@@ -742,9 +786,12 @@ if (navigator.geolocation) {
       
      // const countLabel = count >= 100 ? '100+ slices found in your area!' : count + ' slice' + (count !== 1 ? 's' : '') + ' found in your area';
       const isMobile = window.innerWidth <= 800;
+      const capped = total && total > count;   // more spots than the pin cap shows (big states)
       const countLabel = isMobile
-        ? count + ' <a href="https://gregdodge.github.io/sf/scared.html" style="text-decoration:none;"><img src="https://gregdodge.github.io/sf/images/slice-icon.png" style="height:20px; width:auto; vertical-align:middle;"></a>'
+        ? (capped ? count + '+' : count) + ' <a href="https://gregdodge.github.io/sf/scared.html" style="text-decoration:none;"><img src="https://gregdodge.github.io/sf/images/slice-icon.png" style="height:20px; width:auto; vertical-align:middle;"></a>'
+  : capped ? 'Top ' + count + ' of ' + total.toLocaleString() + ' slices'
   : count + ' slice' + (count !== 1 ? 's' : '') + ' found in your area';
+     window.lastCountLabel = countLabel;
      setSlicesCount(countLabel);
      var nameInput = document.getElementById('name-search-input');
      if (nameInput && nameInput.value.trim()) window.filterMarkersByName(nameInput.value);
@@ -753,15 +800,18 @@ if (navigator.geolocation) {
    }
 
 
-   async function loadFromFirestore(lat, lng) {
-     const cached = getCachedRestaurants(lat, lng);
-     if (cached) { renderRestaurants(cached); return; }
+   // backup only, if map-data.json can't load. Still at most MAX_PINS reads per search.
+   async function loadFromFirestore(b) {
+     const lat = (b.s + b.n) / 2, lng = (b.w + b.e) / 2;
+     const usualSize = b.n - b.s <= 2 * RADIUS + 1e-9 && b.e - b.w <= 2 * RADIUS + 1e-9;
+     const cached = usualSize ? getCachedRestaurants(lat, lng) : null;
+     if (cached) { renderRestaurants(cached); return cached; }
      try {
-       const box = [where('lat', '>=', lat - RADIUS), where('lat', '<=', lat + RADIUS)];
+       const box = [where('lat', '>=', b.s), where('lat', '<=', b.n)];
        let snapshot;
        try {
          snapshot = await getDocs(query(collection(db, 'restaurants'), ...box,
-           where('lng', '>=', lng - RADIUS), where('lng', '<=', lng + RADIUS), limit(MAX_PINS)));
+           where('lng', '>=', b.w), where('lng', '<=', b.e), limit(MAX_PINS)));
        } catch(e) {
          // until the lat+lng index exists, fall back to the old query
          console.warn('Create the lat/lng index to save reads:', e.message);
@@ -770,14 +820,15 @@ if (navigator.geolocation) {
        const restaurants = [];
        snapshot.forEach(function(docSnap) {
          const r = docSnap.data();
-         if (r.lat && r.lng && r.lng >= lng - RADIUS && r.lng <= lng + RADIUS) {
+         if (r.lat && r.lng && r.lng >= b.w && r.lng <= b.e) {
            restaurants.push({ id: docSnap.id, data: r });
          }
        });
        restaurants.sort((a, b) => (b.data.avgRating || 0) - (a.data.avgRating || 0));
        const capped = restaurants.slice(0, MAX_PINS);
-       setCachedRestaurants(lat, lng, capped);
+       if (usualSize) setCachedRestaurants(lat, lng, capped);
        renderRestaurants(capped);
+       return capped;
      } catch(e) {
        setSlicesCount('Could not load restaurants');
        console.error('Firestore error:', e);
@@ -806,15 +857,19 @@ if (navigator.geolocation) {
      return mapList;
    }
 
-   // how many spots are near a point, for picking between same-named towns (no extra reads)
-   window.countSpotsNear = async function(lat, lng) {
+   // a box is { s, n, w, e } (south, north, west, east)
+   function boxAround(lat, lng) { return { s: lat - RADIUS, n: lat + RADIUS, w: lng - RADIUS, e: lng + RADIUS }; }
+   function inBox(r, b) { return r.lat && r.lng && r.lat >= b.s && r.lat <= b.n && r.lng >= b.w && r.lng <= b.e; }
+
+   // how many spots are in a box, for picking between same-named towns (no extra reads)
+   window.countSpotsIn = async function(b) {
      const all = await loadMapList();
-     return all.filter(({ data: r }) => r.lat && r.lng &&
-       Math.abs(r.lat - lat) <= RADIUS && Math.abs(r.lng - lng) <= RADIUS).length;
+     return all.filter(({ data: r }) => inBox(r, b)).length;
    };
 
    let searchNumber = 0;
-   window.loadRestaurantsNear = async function(lat, lng) {
+   // shows the spots in a box (best first, up to MAX_PINS) and returns the ones shown
+   window.loadRestaurantsInBox = async function(b) {
      setSlicesCount('Searching…');
      const mine = ++searchNumber;
      let all;
@@ -822,15 +877,19 @@ if (navigator.geolocation) {
        all = await loadMapList();
      } catch(e) {
        console.warn('Using Firestore for the map:', e.message);
-       return loadFromFirestore(lat, lng);
+       return loadFromFirestore(b);
      }
-     if (mine !== searchNumber) return; // a newer search has started
-     const near = all.filter(({ data: r }) => r.lat && r.lng &&
-       Math.abs(r.lat - lat) <= RADIUS && Math.abs(r.lng - lng) <= RADIUS);
+     if (mine !== searchNumber) return null; // a newer search has started
+     const found = all.filter(({ data: r }) => inBox(r, b));
      // new spots first, so the pin cap never hides them
-     near.sort((a, b) => (b.data.isNew ? 1 : 0) - (a.data.isNew ? 1 : 0) ||
+     found.sort((a, b) => (b.data.isNew ? 1 : 0) - (a.data.isNew ? 1 : 0) ||
        (b.data.avgRating || 0) - (a.data.avgRating || 0));
-     renderRestaurants(near.slice(0, MAX_PINS));
+     const shown = found.slice(0, MAX_PINS);
+     renderRestaurants(shown, found.length);
+     return shown;
+   };
+   window.loadRestaurantsNear = function(lat, lng) {
+     return window.loadRestaurantsInBox(boxAround(lat, lng));
    };
 
    // ── Contact form ──────────────────────────────────────────────────
@@ -880,7 +939,7 @@ if (navigator.geolocation) {
      } else if (q && matchedMarkers.length === 0) {
        setSlicesCount('No matches for "' + esc(query) + '"');
      } else {
-       setSlicesCount(total + ' slice' + (total !== 1 ? 's' : '') + ' found in your area');
+       setSlicesCount(window.lastCountLabel || (total + ' slice' + (total !== 1 ? 's' : '') + ' found in your area'));
      }
      if (window.refreshAreaList) window.refreshAreaList();
    };
