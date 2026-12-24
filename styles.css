@@ -1961,6 +1961,7 @@ html:where(.pg-admin),
   max-width: 100%;
   margin-left: auto;
   margin-right: auto;
+  min-width: 134px;            /* TO FIDDLE: both buttons at least this wide, so "Search" matches "Add a Spot" */
   padding: 5px 22px;           /* TO FIDDLE: the space beside the words */
   border-radius: 15px;
   white-space: nowrap;
@@ -1968,6 +1969,7 @@ html:where(.pg-admin),
 @media (max-width: 1000px) {
   /* narrower windows: a bit less space beside the words, so "Add a Spot" still fits */
   :where(.pg-index) .sidenav:has(#location-input) .panel-btn {
+    min-width: 118px;
     padding-left: 14px;
     padding-right: 14px;
   }
