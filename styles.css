@@ -129,19 +129,19 @@ html:where(.pg-index, .pg-frozen),
 }
 
 /* ===== restaurant, profile ===== */
-:where(.pg-restaurant, .pg-profile) .review-card {
+:where(.pg-restaurant, .pg-profile, .pg-frozen) .review-card {
   border: 1px solid #eee;
   border-radius: 6px;
   padding: 14px 16px;
   margin-bottom: 12px;
   background: #fafafa;
 }
-:where(.pg-restaurant, .pg-profile) .review-card .review-date {
+:where(.pg-restaurant, .pg-profile, .pg-frozen) .review-card .review-date {
   font-size: 11px;
   color: #aaa;
   margin-left: 8px;
 }
-:where(.pg-restaurant, .pg-profile) .review-card .review-text {
+:where(.pg-restaurant, .pg-profile, .pg-frozen) .review-card .review-text {
   font-size: 13px;
   color: #555;
   margin: 6px 0 0;
@@ -528,20 +528,20 @@ html:where(.pg-restaurant),
   margin: 30px auto;
   padding: 0 16px 40px;
 }
-:where(.pg-restaurant) .restaurant-hero {
+:where(.pg-restaurant, .pg-frozen) .restaurant-hero {
   background: #222;
   color: #fff;
   border-radius: 8px 8px 0 0;
   padding: 28px 28px 20px;
   position: relative;
 }
-:where(.pg-restaurant) .restaurant-hero h1 {
+:where(.pg-restaurant, .pg-frozen) .restaurant-hero h1 {
   font-family: 'Alfa Slab One', serif;
   font-size: 28px;
   margin: 0 0 8px;
   color: #fff;
 }
-:where(.pg-restaurant) .back-link {
+:where(.pg-restaurant, .pg-frozen) .back-link {
   font-size: 16px;
   font-weight: bold;
   color: #aaa;
@@ -549,7 +549,7 @@ html:where(.pg-restaurant),
   display: inline-block;
   margin-bottom: 14px;
 }
-:where(.pg-restaurant) .back-link:hover {
+:where(.pg-restaurant, .pg-frozen) .back-link:hover {
   color: #fff;
 }
 :where(.pg-restaurant) .detail-card {
@@ -650,13 +650,13 @@ html:where(.pg-restaurant),
   display: block;
   margin-bottom: 24px;
 }
-:where(.pg-restaurant) .section-title {
+:where(.pg-restaurant, .pg-frozen) .section-title {
   font-family: 'Alfa Slab One', serif;
-  color: #c0392b;
+  color: #333;                 /* was site red */
   font-size: 18px;
   margin: 0 0 14px;
   padding-bottom: 6px;
-  border-bottom: 2px solid #f0e6e6;
+  border-bottom: 2px solid #eee;
 }
 :where(.pg-restaurant) .photo-grid {
   display: grid;
@@ -681,22 +681,22 @@ html:where(.pg-restaurant),
   object-fit: cover;
   border-radius: 6px;
 }
-:where(.pg-restaurant) .review-card .reviewer {
+:where(.pg-restaurant, .pg-frozen) .review-card .reviewer {
   font-weight: bold;
   font-size: 13px;
   color: #333;
 }
-:where(.pg-restaurant) .review-header {
+:where(.pg-restaurant, .pg-frozen) .review-header {
   display: flex;
   align-items: center;
   gap: 10px;
   margin-bottom: 6px;
 }
-:where(.pg-restaurant) .review-avatar {
+:where(.pg-restaurant, .pg-frozen) .review-avatar {
   width: 34px;
   height: 34px;
   border-radius: 50%;
-  background: #c0392b;
+  background: #555;            /* was site red */
   display: flex;
   align-items: center;
   justify-content: center;
@@ -707,13 +707,13 @@ html:where(.pg-restaurant),
   overflow: hidden;
   border: 2px solid #eee;
 }
-:where(.pg-restaurant) .review-avatar img {
+:where(.pg-restaurant, .pg-frozen) .review-avatar img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   border-radius: 50%;
 }
-:where(.pg-restaurant) .stars {
+:where(.pg-restaurant, .pg-frozen) .stars {
   color: #e67e22;
   font-size: 15px;
   letter-spacing: 1px;
@@ -721,16 +721,16 @@ html:where(.pg-restaurant),
 :where(.pg-restaurant) .stars-empty {
   color: #ddd;
 }
-:where(.pg-restaurant) .review-form-card {
+:where(.pg-restaurant, .pg-frozen) .review-form-card {
   background: #fff;
   border: 1px solid #e0e0e0;
   border-radius: 8px;
   padding: 20px;
   margin-top: 20px;
 }
-:where(.pg-restaurant) .review-form-card h4 {
+:where(.pg-restaurant, .pg-frozen) .review-form-card h4 {
   font-family: 'Alfa Slab One', serif;
-  color: #c0392b;
+  color: #333;                 /* was site red */
   font-size: 16px;
   margin: 0 0 14px;
 }
@@ -1775,7 +1775,7 @@ html:where(.pg-admin),
   letter-spacing: 1px;
 }
 /* ===== Comments (restaurant reviews and Headlines) ===== */
-:where(.pg-restaurant) .review-card .review-header .review-date { margin-left: 0; }
+:where(.pg-restaurant, .pg-frozen) .review-card .review-header .review-date { margin-left: 0; }
 :where(.pg-restaurant, .pg-news, .pg-news-post) .review-actions { display: flex; gap: 16px; margin-top: 8px; }
 :where(.pg-restaurant, .pg-news, .pg-news-post) .review-action { border: 0; background: none; padding: 2px 0; font-size: 12px; font-weight: bold; color: #999; cursor: pointer; }
 :where(.pg-restaurant, .pg-news, .pg-news-post) .review-action:hover { color: #c0392b; }
@@ -1797,7 +1797,7 @@ html:where(.pg-admin),
 .pg-news .post-card .comment-actions .post-admin .btn:hover,
 .pg-news-post .post-card .comment-actions .post-admin .btn:hover { color: #c0392b; text-decoration: none; }
 /* ===== Reviewers who have not signed up yet are grey; red names are clickable ===== */
-:where(.pg-restaurant) .review-card span.reviewer { color: #999; }
+:where(.pg-restaurant, .pg-frozen) .review-card span.reviewer { color: #999; }
 :where(.pg-frozen) .review-user { color: #999; }
 :where(.pg-index) #top-reviewers-list span:not(.badge) { color: #555; }
 
@@ -2076,7 +2076,7 @@ html:where(.pg-admin),
 :root { --star-gold: #f0a500; }
 :where(.pg-index) .recent-review-card .rr-stars,
 :where(.pg-index) .popup-inner .popup-stars,
-:where(.pg-restaurant) .stars,
+:where(.pg-restaurant, .pg-frozen) .stars,
 :where(.pg-restaurant) .star-picker span.on,
 :where(.pg-restaurant) .review-edit-stars span.on,
 :where(.pg-profile) .stars,
@@ -2089,11 +2089,10 @@ html:where(.pg-admin),
 }
 
 /* review cards on restaurant and profile pages: same look as the home page cards */
-:where(.pg-restaurant, .pg-profile) .review-card {
+:where(.pg-restaurant, .pg-profile, .pg-frozen) .review-card {
   background: #fff;
-  border: 1px solid #e6d3d0;
-  border-left: 1px solid #c0392b;
-  box-shadow: 0 2px 8px rgba(192, 57, 43, 0.10);
+  border: 1px solid #e6e6e6;     /* calmer: was a red-tinted outline and red left edge */
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
 }
 
 /* ===== frozen list: review counts get a fixed width, so the stars line up in a column ===== */
@@ -2129,32 +2128,33 @@ html:where(.pg-admin),
 }
 
 /* ===== restaurant page: Location, Photos and Reviews each sit in a white card ===== */
-:where(.pg-restaurant) .section-card {
+:where(.pg-restaurant, .pg-frozen) .section-card {
   background: #fff;
   border-radius: 8px;
   box-shadow: 0 2px 10px rgba(0,0,0,0.08);
   padding: 20px 28px;
   margin-bottom: 24px;
 }
-:where(.pg-restaurant) .section-card .section-title { margin-top: 0; }
+:where(.pg-restaurant, .pg-frozen) .section-card .section-title { margin-top: 0; }
 /* the content inside already had its own bottom spacing; the card's padding replaces it */
 :where(.pg-restaurant) .section-card :is(#detail-map, .map-fallback, #photo-grid) { margin-bottom: 0 !important; }
 :where(.pg-restaurant) .section-card #photo-upload-wrap { margin: 12px 0 0 !important; }
-:where(.pg-restaurant) .section-card #reviews-list .review-card:last-child { margin-bottom: 0; }
+:where(.pg-restaurant) .section-card #reviews-list .review-card:last-child,
+:where(.pg-frozen) .section-card #detail-reviews .review-card:last-child { margin-bottom: 0; }
 @media (max-width: 600px) {
-  :where(.pg-restaurant) .section-card { padding: 16px 16px; }
+  :where(.pg-restaurant, .pg-frozen) .section-card { padding: 16px 16px; }
 }
 /* keep the map from poking past the card's edge (its inline border added 2px) */
 :where(.pg-restaurant) .section-card .map-fallback { box-sizing: border-box; }
 /* "Write a Review" gets the same card look as the sections above it */
-:where(.pg-restaurant) .review-form-card {
+:where(.pg-restaurant, .pg-frozen) .review-form-card {
   border: 0;
   box-shadow: 0 2px 10px rgba(0,0,0,0.08);
   padding: 20px 28px;
   margin-top: 0;
 }
 @media (max-width: 600px) {
-  :where(.pg-restaurant) .review-form-card { padding: 16px 16px; }
+  :where(.pg-restaurant, .pg-frozen) .review-form-card { padding: 16px 16px; }
 }
 
 /* ===== restaurant tags (Thin Crust, Delivers...) on the dark header ===== */
@@ -2650,6 +2650,77 @@ html:where(.pg-admin),
   }
   :where(.pg-index) #map-filter input {
     font-size: 16px;           /* 16px stops iPhones zooming in when you tap the box */
+  }
+}
+
+/* ===== frozen: one pizza looks like a restaurant page (dark header, cards, no banner or side panel) ===== */
+/* frozen.html adds "viewing-pizza" to <html> while a single pizza is open */
+:where(.pg-frozen.viewing-pizza) :is(#frozen-header, .sidenav) {
+  display: none !important;
+}
+:where(.pg-frozen.viewing-pizza) .col-sm-8 {
+  width: 100%;
+}
+:where(.pg-frozen) #detail-panel {
+  width: 100%;
+  max-width: 900px;            /* same as a restaurant page */
+  margin: 30px auto;
+  padding: 0 16px 40px;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  border-radius: 0;
+  overflow: visible;
+}
+:where(.pg-frozen) #detail-panel h1 {
+  margin: 0 0 8px;
+}
+:where(.pg-frozen) .restaurant-hero .back-link {
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+:where(.pg-frozen) .restaurant-hero .back-link:focus {
+  outline: none;
+}
+:where(.pg-frozen) .restaurant-hero .back-link:focus-visible {
+  outline: 2px solid #f0a500;
+}
+:where(.pg-frozen) .restaurant-hero #admin-pizza-btns {
+  margin-bottom: 10px;
+}
+:where(.pg-frozen) #detail-panel #detail-stars {
+  font-size: 15px;
+  letter-spacing: 1px;
+  min-height: 20px;
+}
+:where(.pg-frozen) #detail-stars .hero-num {
+  color: #ddd;
+  font-size: 13px;
+  letter-spacing: 0;
+  margin-left: 6px;
+}
+:where(.pg-frozen) #detail-stars .no-rating {
+  color: #bbb;
+  font-size: 13px;
+  letter-spacing: 0;
+}
+:where(.pg-frozen) #detail-panel .section-card {
+  border-radius: 0 0 8px 8px;  /* joins the dark header above it */
+}
+:where(.pg-frozen) #detail-reviews {
+  margin-top: 0;
+}
+:where(.pg-frozen) #review-form {
+  margin-top: 0;
+  border-top: 0;
+  padding-top: 20px;
+}
+@media (max-width: 767px) {
+  :where(.pg-frozen) #detail-panel {
+    margin: 16px auto;
+    padding: 0 10px 24px;
   }
 }
 

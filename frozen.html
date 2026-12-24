@@ -74,22 +74,26 @@
           </div>
 
           <!-- Detail view -->
+          <!-- Detail view: one pizza, laid out like a restaurant page -->
           <div id="detail-panel">
-            <button type="button" class="back-btn" onclick="backToList()">← Back to all frozen pizzas</button>
-            <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
-              <h3 id="detail-name" style="margin:0;"></h3>
-              <div id="admin-pizza-btns" style="display:none; gap:8px; display:none;">
+            <div class="restaurant-hero">
+              <button type="button" class="back-link" onclick="backToList()">← Back to all frozen pizzas</button>
+              <div id="admin-pizza-btns" style="display:none; gap:8px;">
                 <button class="btn btn-warning btn-xs" onclick="openEditPizzaModal()">✏️ Edit</button>
                 <button class="btn btn-danger btn-xs" onclick="deletePizza()">🗑 Delete</button>
               </div>
+              <h1 id="detail-name"></h1>
+              <div id="detail-stars"></div>
             </div>
-            <div id="detail-stars"></div>
-            <div id="detail-review-count" style="font-size:13px; color:#888; margin-top:4px;"></div>
-            <div id="detail-reviews"></div>
+
+            <div class="section-card">
+              <div class="section-title">Reviews</div>
+              <div id="detail-reviews"></div>
+            </div>
 
             <!-- Review form -->
-            <div id="review-form">
-              <h5>Add your review</h5>
+            <div id="review-form" class="review-form-card">
+              <h4>Write a Review</h4>
               <div id="review-auth-msg" style="font-size:13px; color:#888; display:none;">
                 <a href="profile.html" style="color:#c0392b;">Log in</a> to leave a review.
               </div>
@@ -352,15 +356,15 @@
 
       document.getElementById('detail-name').textContent = pizza.name || '';
       const full = pizza.avgRating ? Math.round(pizza.avgRating) : 0;
+      const countText = pizza.reviewCount ? ` · ${pizza.reviewCount} review${pizza.reviewCount !== 1 ? 's' : ''}` : '';
       document.getElementById('detail-stars').innerHTML = full
-        ? `${'★'.repeat(full)}${'☆'.repeat(5 - full)} <span style="font-size:14px; color:#888;">(${pizza.avgRating.toFixed(1)})</span>`
+        ? `${'★'.repeat(full)}${'☆'.repeat(5 - full)}<span class="hero-num">${pizza.avgRating.toFixed(1)} / 5${countText}</span>`
         : '<span class="no-rating">No ratings yet</span>';
-      document.getElementById('detail-review-count').textContent =
-        pizza.reviewCount ? `${pizza.reviewCount} review${pizza.reviewCount !== 1 ? 's' : ''}` : '';   // empty: the "be the first" line below already says it
 
       document.getElementById('detail-reviews').innerHTML = '<em style="color:#aaa;">Loading reviews…</em>';
       document.getElementById('list-view').style.display  = 'none';
       document.getElementById('detail-panel').style.display = 'block';
+      document.documentElement.classList.add('viewing-pizza');   // hides the banner and side panel (styles.css)
 
       // Show admin buttons if admin
       const adminBtns = document.getElementById('admin-pizza-btns');
@@ -435,11 +439,23 @@
                 <button class="btn btn-default btn-xs" data-id="${esc(rv.id)}" data-rating="${clamp(rv.rating)}" onclick="editFrozenReview(this)">✏️ Edit</button>
                 <button class="btn btn-danger btn-xs" data-id="${esc(rv.id)}" onclick="deleteFrozenReview(this.dataset.id)">🗑</button>
               </div>` : '';
-            return `<div class="review-block" id="frv-${esc(rv.id)}">
-              <div class="review-user">${rv.uid
-                ? `<a href="profile.html?user=${esc(encodeURIComponent(rv.uid))}" style="color:#c0392b; text-decoration:none;">${esc(rv.username || 'Anonymous')}</a>`
-                : esc(rv.username || 'Anonymous')}</div>
-              ${stars ? `<div class="review-stars">${stars}</div>` : ''}
+            const name = rv.username || 'Anonymous';
+            const nameHtml = rv.uid
+              ? `<a class="reviewer" href="profile.html?user=${esc(encodeURIComponent(rv.uid))}" style="color:#c0392b; text-decoration:none;">${esc(name)}</a>`
+              : `<span class="reviewer">${esc(name)}</span>`;
+            const when = rv.createdAt?.toDate
+              ? rv.createdAt.toDate().toLocaleDateString('en-US', { month:'short', day:'numeric', year:'numeric' }) : '';
+            return `<div class="review-card" id="frv-${esc(rv.id)}">
+              <div class="review-header">
+                <div class="review-avatar">${esc(name.trim().charAt(0).toUpperCase() || '?')}</div>
+                <div style="flex:1;">
+                  <div style="display:flex; align-items:center; justify-content:space-between;">
+                    ${nameHtml}
+                    ${stars ? `<span class="stars">${stars}</span>` : ''}
+                  </div>
+                  <span class="review-date">${esc(when)}</span>
+                </div>
+              </div>
               <div class="review-text" data-raw="${esc(rv.text)}" style="white-space:pre-line;">${bold(rv.text)}</div>
               ${editBtns}
             </div>`;
@@ -451,6 +467,7 @@
     window.showList = function() {
       document.getElementById('detail-panel').style.display = 'none';
       document.getElementById('list-view').style.display    = 'block';
+      document.documentElement.classList.remove('viewing-pizza');
       currentPizza = null;
       window.scrollTo(0, listScroll);
     };
