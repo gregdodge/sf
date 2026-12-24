@@ -2756,6 +2756,112 @@ html:where(.pg-admin),
   background: #c0392b;
 }
 
+/* ===== listing pages: /listings/<state>-pizza-restaurants and /listings/<state>/<city>-pizza-restaurants ===== */
+:where(.pg-listing) .listing-crumbs {
+  font-size: 12px;
+  color: #888;
+  margin-bottom: 12px;
+}
+:where(.pg-listing) .listing-crumbs a { color: #c0392b; }
+:where(.pg-listing) .listing-intro {
+  font-size: 14px;
+  color: #444;
+  line-height: 1.7;
+  margin: 0 0 18px;
+}
+:where(.pg-listing) .listing-intro a { color: #c0392b; font-weight: bold; }
+:where(.pg-listing) .listing-sub {
+  font-family: 'Alfa Slab One',serif;
+  font-weight: normal;
+  color: #222;
+  font-size: 18px;
+  margin: 28px 0 12px;
+}
+:where(.pg-listing) .listing-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 8px;
+}
+:where(.pg-listing) .listing-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+  border-left: 4px solid #c0392b;
+  padding: 14px 18px;
+  margin-bottom: 12px;
+}
+:where(.pg-listing) .li-main { min-width: 0; }
+.pg-listing .li-name {
+  font-family: 'Alfa Slab One',serif;
+  color: #222;
+  font-size: 17px;
+  line-height: 1.3;
+  text-decoration: none;
+}
+.pg-listing .li-name:hover,
+.pg-listing .li-name:focus { color: #c0392b; text-decoration: none; }
+:where(.pg-listing) .li-addr {
+  font-size: 13px;
+  color: #666;
+  margin-top: 3px;
+}
+:where(.pg-listing) .li-rating {
+  font-size: 13px;
+  color: #444;
+  margin-top: 3px;
+}
+:where(.pg-listing) .li-stars { color: #f0a500; letter-spacing: 1px; }
+:where(.pg-listing) .li-none { color: #aaa; }
+.pg-listing .li-rate {
+  flex: none;
+  font-size: 12px;
+  font-weight: bold;
+  color: #c0392b;
+  border: 1px solid #c0392b;
+  border-radius: 4px;
+  padding: 4px 10px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.pg-listing .li-rate:hover,
+.pg-listing .li-rate:focus { color: #fff; background: #c0392b; text-decoration: none; }
+:where(.pg-listing) .listing-cities {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+:where(.pg-listing) .listing-cities li {
+  background: #fff;
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+  padding: 6px 12px;
+  font-size: 13px;
+}
+:where(.pg-listing) .listing-cities a { color: #c0392b; font-weight: bold; }
+:where(.pg-listing) .listing-cities span { color: #aaa; margin-left: 4px; }
+:where(.pg-listing) .listing-more {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 8px;
+  columns: 2;
+  column-gap: 24px;
+  font-size: 13px;
+}
+:where(.pg-listing) .listing-more li { margin-bottom: 6px; break-inside: avoid; }
+:where(.pg-listing) .listing-more a { color: #333; }
+:where(.pg-listing) .listing-more span { color: #aaa; margin-left: 4px; }
+@media (max-width:767px) {
+  :where(.pg-listing) .listing-more { columns: 1; }
+  :where(.pg-listing) .listing-item { padding: 12px 14px; }
+}
+
 /* ===== logo image in place of the text, every page ... REMOVE THIS LINE AND ALL BELOW TO REVERT BACK TO TEXT LOGO ===== */
 .navbar .navbar-header .navbar-brand {
   width: 156px;
