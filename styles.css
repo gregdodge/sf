@@ -2636,7 +2636,9 @@ html:where(.pg-admin),
   color: #222;
 }
 :where(.pg-index) #map-filter input::placeholder {
-  color: #999;
+  color: #c0392b;              /* TO FIDDLE: "Filter pins by name" in site red */
+  font-weight: normal;         /* TO FIDDLE: bold is louder, but then raise the phone --filter-width to about 195px so it fits */
+  opacity: 1;                  /* Firefox fades placeholder text otherwise */
 }
 @media (max-width: 600px) {
   /* narrow screens: bottom-left, clear of "Redo search for this area" at the top */
