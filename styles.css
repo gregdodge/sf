@@ -652,7 +652,7 @@ html:where(.pg-restaurant),
 }
 :where(.pg-restaurant, .pg-frozen) .section-title {
   font-family: 'Alfa Slab One', serif;
-  color: #333;                 /* was site red */
+  color: #c0392b;                 /* was 3333 */
   font-size: 18px;
   margin: 0 0 14px;
   padding-bottom: 6px;
