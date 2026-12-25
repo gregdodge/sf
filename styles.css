@@ -2009,6 +2009,20 @@ html:where(.pg-admin),
   font-weight: bold;
 }
 :where(.pg-index) .sidenav:has(#location-input) .btn-danger:hover { background: #a93226; border-color: #a93226; }
+/* "Add a Spot" in reverse: red outline and red text on white, still bold; fills red on hover (like the other outline pills) */
+:where(.pg-index) .sidenav:has(#location-input) a.panel-btn[href="add-restaurant.html"],
+:where(.pg-index) .sidenav:has(#location-input) a.panel-btn[href="add-restaurant.html"]:focus,
+:where(.pg-index) .sidenav:has(#location-input) a.panel-btn[href="add-restaurant.html"]:active {
+  background: #fff;
+  color: #c0392b;
+  border: 1.5px solid #c0392b;   /* TO FIDDLE: outline thickness */
+  box-shadow: none;
+  text-decoration: none;
+}
+:where(.pg-index) .sidenav:has(#location-input) a.panel-btn[href="add-restaurant.html"]:hover {
+  background: #c0392b;
+  color: #fff;
+}
 :where(.pg-index) .sidenav:has(#location-input) .btn-default {
   border-radius: 15px !important;
   font-size: 13px;
