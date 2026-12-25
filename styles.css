@@ -2766,7 +2766,7 @@ html:where(.pg-admin),
   :where(.pg-index) .mobile-reviews-label {
     border: 1px solid #d6d6d6;   /* TO FIDDLE: the box line */
     border-radius: 6px;          /* TO FIDDLE: 0 for square corners */
-    background: #d6d6d6;     /* TO FIDDLE: e.g. #fff to fill it - was transparent */
+    background: #ECECEC;     /* TO FIDDLE: e.g. #fff to fill it - was ... transparent */
     padding: 7px 10px !important;   /* !important beats the inline padding in index.html */
     margin: 10px 12px 2px;       /* lines its edges up with the review cards below */
   }
