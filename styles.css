@@ -2824,6 +2824,28 @@ html:where(.pg-admin),
   flex: 1;
 }
 
+/* ===== home, desktop: the light "Know another spot around here? Add it" card that fills the row
+   when an area has only 1 or 2 cards. Dashed and gray so it never looks like a listing. ===== */
+:where(.pg-index) .recent-review-card.rr-add {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: transparent;
+  border: 1.5px dashed #d0d0d0;    /* TO FIDDLE: the dashed edge */
+  color: #999;
+  font-size: 12px;
+}
+:where(.pg-index) .recent-review-card.rr-add a {
+  color: #c0392b;
+  font-weight: bold;
+  margin-left: 4px;
+}
+@media (max-width: 900px) {
+  /* phones: the cards are stacked, so there's no empty space to fill */
+  :where(.pg-index) #recent-reviews .recent-review-card.rr-add { display: none; }
+}
+
 /* ===== listing pages: /listings/<state>-pizza-restaurants and /listings/<state>/<city>-pizza-restaurants ===== */
 :where(.pg-listing) .listing-crumbs {
   font-size: 12px;

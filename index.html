@@ -472,7 +472,7 @@ if (navigator.geolocation) {
    function updateAreaButton() {
      var n = window.areaSpots.length;
      var text = areaOpen() ? 'Hide the list \u25B4'
-       : 'See all ' + n + ' spot' + (n !== 1 ? 's' : '') + ' nearby \u25BE';
+       : (n === 1 ? 'See 1 spot nearby \u25BE' : 'See all ' + n + ' spots nearby \u25BE');
      document.querySelectorAll('.area-list-link').forEach(function(a) {
        // desktop: while the list is open, its "Hide the list" sits next to Sort instead of in the banner
        a.hidden = n === 0 || (areaOpen() && !!a.closest('.recent-reviews-label'));
@@ -654,6 +654,15 @@ if (navigator.geolocation) {
    }
 
 
+   // ── When an area has only 1 or 2 cards, one light "add a spot" card fills the row (desktop) ──
+   function withAddCard(cards) {
+     if (cards.length >= 3) return cards.join('');
+     return cards.join('') +
+       `<div class="recent-review-card rr-add">Know another spot around here? ` +
+       `<a href="add-restaurant.html">Add it</a></div>`;
+   }
+
+
    // ── Contextual recent reviews ─────────────────────────────────────
    window.loadRecentReviews = async function(areaRestaurants) {
      const container = document.getElementById('recent-reviews');
@@ -704,7 +713,7 @@ if (navigator.geolocation) {
                    `<div class="rr-text" style="color:#aaa; font-style:italic;">Recently added. Be the first to review!</div>` +
                    `</div>`
                  );
-               container.innerHTML = [...cards, ...topUp].join('');
+               container.innerHTML = withAddCard([...cards, ...topUp]);
              } else {
                container.innerHTML = cards.join('');
              }
@@ -730,12 +739,12 @@ if (navigator.geolocation) {
 
 
        if (recent.length > 0) {
-         container.innerHTML = recent.map(r =>
+         container.innerHTML = withAddCard(recent.map(r =>
            `<div class="recent-review-card">` +
            `<div class="rr-name"><a href="restaurant.html?id=${esc(encodeURIComponent(r.id))}">${esc(r.data.name)}</a></div>` +
            `<div class="rr-text" style="color:#aaa; font-style:italic;">Recently added. Be the first to review!</div>` +
            `</div>`
-         ).join('');
+         ));
          return;
        }
      }
