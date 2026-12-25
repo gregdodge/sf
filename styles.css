@@ -2790,40 +2790,22 @@ html:where(.pg-admin),
   :where(.pg-index) .mobile-reviews-label .area-list-link { font-size: 11px; }
 }
 
-/* ===== home, phones: the 3 recent review cards laid out like desktop (name, stars, 2 lines of the review, reviewer),
-   stacked one per row, with a gray edge instead of the pink and red one ===== */
+/* ===== home, phones: the 3 recent review cards keep their one-line layout (name, stars, arrow)
+   but get the desktop card look: thin gray edge instead of the pink and red one ===== */
 @media (max-width: 900px) {
   :where(.pg-index) #recent-reviews .recent-review-card,
   :where(.pg-index) #recent-reviews .recent-review-card:has(.rr-name a) {
-    display: block;
     border: 1px solid #e0e0e0;                   /* TO FIDDLE: card edge */
     border-radius: 6px;
     box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
-    padding: 9px 30px 9px 12px;                  /* right side leaves room for the arrow */
+    padding: 10px 12px;
     margin-bottom: 8px;
-    font-size: 12px;
   }
   :where(.pg-index) #recent-reviews .recent-review-card .rr-name {
     font-size: 13px;                             /* same as desktop */
-    margin-bottom: 2px;
   }
-  :where(.pg-index) #recent-reviews .recent-review-card .rr-stars {
-    font-size: 12px;
-    margin-bottom: 3px;
-  }
-  :where(.pg-index) #recent-reviews .recent-review-card .rr-text {
-    display: -webkit-box;                        /* was hidden on phones; 2 lines, like desktop */
-  }
-  :where(.pg-index) #recent-reviews .recent-review-card .rr-user {
-    display: block;                              /* was hidden on phones */
-  }
-  /* keep the small tap arrow, centered on the right edge */
   :where(.pg-index) #recent-reviews .recent-review-card:has(.rr-name a)::after {
-    position: absolute;
-    right: 11px;
-    top: 50%;
-    transform: translateY(-50%);
-    color: #bbb;                                 /* TO FIDDLE: arrow color (was red) */
+    color: #bbb;                                 /* TO FIDDLE: tap arrow color (was red) */
   }
   :where(.pg-index) #recent-reviews .recent-review-card:has(.rr-name a):hover {
     border-color: #c0392b;
