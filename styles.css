@@ -1992,6 +1992,8 @@ html:where(.pg-admin),
   border: 1px solid #d6d6d6;
   border-radius: 8px;
   box-shadow: none;
+  width: 85%;        /* TO FIDDLE: search box width (Bootstrap's default is 100%) */
+  margin: 0 auto;    /* keeps it centered under "Find your slice!" */
 }
 :where(.pg-index) .sidenav:has(#location-input) .form-control:focus {
   border-color: #c0392b;
