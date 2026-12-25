@@ -2774,7 +2774,7 @@ html:where(.pg-admin),
     font-weight: normal !important;
     letter-spacing: 0 !important;   /* desktop has 0.5px; dropped here to fit on one line */
     gap: 6px !important;
-    margin: 0 0 8px;             /* edge to edge, right under the map like desktop; TO FIDDLE: space before the first card */
+    margin: 0 0 4px;             /* edge to edge, right under the map like desktop; TO FIDDLE: space before the first card (was 8px) */
   }
   :where(.pg-index) .mobile-reviews-label .area-list-link {
     font-family: Tahoma, Verdana, sans-serif;   /* the pill keeps its own font, not the label's */
@@ -2803,6 +2803,9 @@ html:where(.pg-admin),
   }
   :where(.pg-index) #recent-reviews .recent-review-card .rr-name {
     font-size: 13px;                             /* same as desktop */
+  }
+  :where(.pg-index) #recent-reviews .recent-review-card .rr-stars {
+    font-size: 12px;                             /* TO FIDDLE: stars (was 11px) */
   }
   :where(.pg-index) #recent-reviews .recent-review-card:has(.rr-name a)::after {
     color: #bbb;                                 /* TO FIDDLE: tap arrow color (was red) */
