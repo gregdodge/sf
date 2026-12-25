@@ -399,7 +399,7 @@ if (navigator.geolocation) {
      e.preventDefault();
      var city  = document.getElementById('location-input').value.trim();
      var statusEl = document.getElementById('search-status');
-     if (!city) { statusEl.textContent = 'Pizza Squirrel needs a location'; statusEl.style.textAlign = 'center'; statusEl.style.color = '#c0392b'; statusEl.style.fontWeight = 'bold'; return; }
+     if (!city) { statusEl.textContent = ' 🍕 Pizza Squirrel needs a location 🍕 '; statusEl.style.textAlign = 'center'; statusEl.style.color = '#c0392b'; statusEl.style.fontWeight = 'bold'; return; }
      if (window.isVaderWord(city)) { location.href = 'egg.html?i=vader'; return; }
      statusEl.textContent = '';
      geocodeAndPan(city, statusEl, 'Showing pizza near ' + city);
