@@ -104,7 +104,7 @@
          <div id="slices-header" style="color:#c0392b;font-size:14px; display:block;" class="recent-reviews-label">Recent nearby reviews: <a href="#area-list" class="area-list-link" onclick="toggleAreaList(); return false;" hidden></a></div>
          <div style="font-size:13px; color:#888; padding:4px 12px 0; display:none;font-weight:bold;letter-spacing:0.5px;" class="mobile-reviews-label">Recent nearby reviews: <a href="#area-list" class="area-list-link" onclick="toggleAreaList(); return false;" hidden></a></div>
          <div id="recent-reviews" style="padding:20px;">
-           <div class="recent-review-card" style="color:#aaa;font-style:italic;">Loading recent reviews...</div>
+           <div class="recent-review-card rr-empty" style="color:#aaa;font-style:italic;">Loading recent reviews...</div>
          </div>
          <!-- All spots in this area, as a list (filled by renderAreaList) -->
          <section id="area-list" hidden>
@@ -701,7 +701,7 @@ if (navigator.geolocation) {
                  .map(r =>
                    `<div class="recent-review-card">` +
                    `<div class="rr-name"><a href="restaurant.html?id=${esc(encodeURIComponent(r.id))}">${esc(r.data.name)}</a></div>` +
-                   `<div class="rr-text" style="color:#aaa; font-style:italic;">Recently added — be the first to review!</div>` +
+                   `<div class="rr-text" style="color:#aaa; font-style:italic;">Recently added. Be the first to review!</div>` +
                    `</div>`
                  );
                container.innerHTML = [...cards, ...topUp].join('');
@@ -733,7 +733,7 @@ if (navigator.geolocation) {
          container.innerHTML = recent.map(r =>
            `<div class="recent-review-card">` +
            `<div class="rr-name"><a href="restaurant.html?id=${esc(encodeURIComponent(r.id))}">${esc(r.data.name)}</a></div>` +
-           `<div class="rr-text" style="color:#aaa; font-style:italic;">Recently added — be the first to review!</div>` +
+           `<div class="rr-text" style="color:#aaa; font-style:italic;">Recently added. Be the first to review!</div>` +
            `</div>`
          ).join('');
          return;
@@ -743,7 +743,7 @@ if (navigator.geolocation) {
 
      // ── Scenario 3: no listings in area ──
      container.innerHTML =
-       `<div class="recent-review-card" style="color:#aaa; font-style:italic;">
+       `<div class="recent-review-card rr-empty" style="color:#aaa; font-style:italic;">
          No pizza spots here yet. <a href="add-restaurant.html" style="color:#c0392b; font-weight:bold;">Add one!</a>
        </div>`;
    };

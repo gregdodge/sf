@@ -2815,6 +2815,15 @@ html:where(.pg-admin),
   }
 }
 
+/* ===== home, desktop: review cards stay one-third wide, so 1 or 2 cards don't stretch across the row.
+   The "No pizza spots here yet" and "Loading" messages (rr-empty) still use the full width. ===== */
+:where(.pg-index) .recent-review-card {
+  flex: 0 1 calc((100% - 20px) / 3);   /* 3 per row with the 10px gaps */
+}
+:where(.pg-index) .recent-review-card.rr-empty {
+  flex: 1;
+}
+
 /* ===== listing pages: /listings/<state>-pizza-restaurants and /listings/<state>/<city>-pizza-restaurants ===== */
 :where(.pg-listing) .listing-crumbs {
   font-size: 12px;
