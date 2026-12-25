@@ -2761,14 +2761,22 @@ html:where(.pg-admin),
   background: #c0392b;
 }
 
-/* ===== home, phones: thin gray box around "Recent nearby reviews: [See all spots]" so it reads as a heading ===== */
+/* ===== home, phones: "Recent nearby reviews: [See all spots]" as a full-width gray bar right under the map, like desktop ===== */
 @media (max-width: 900px) {
   :where(.pg-index) .mobile-reviews-label {
     /* border: 1px solid #d6d6d6; */  /* TO FIDDLE: the box line */
-    border-radius: 6px;          /* TO FIDDLE: 0 for square corners */
+    border-radius: 0;            /* square, full width, like the desktop bar (was 6px) */
     background: #ECECEC;     /* TO FIDDLE: e.g. #fff to fill it - was ... transparent */
-    padding: 7px 10px !important;   /* !important beats the inline padding in index.html */
-    margin: 10px 12px 2px;       /* lines its edges up with the review cards below */
+    padding: 8px 12px !important;   /* !important beats the inline padding in index.html */
+    font-size: 12px !important;  /* TO FIDDLE: was 13px; iPhones have no Tahoma and use wider Verdana, which wrapped to 2 lines */
+    letter-spacing: 0 !important;   /* was 0.5px (inline in index.html); the extra spacing also pushed it to 2 lines */
+    gap: 6px !important;
+    margin: 0 0 8px;             /* edge to edge, right under the map like desktop; TO FIDDLE: space before the first card */
+  }
+  :where(.pg-index) .mobile-reviews-label .area-list-link {
+    font-size: 12px;             /* match the label */
+    padding: 2px 9px 3px;        /* was 2px 11px 3px */
+    white-space: nowrap;         /* never break the pill itself onto 2 lines */
   }
 }
 
