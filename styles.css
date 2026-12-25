@@ -2764,7 +2764,7 @@ html:where(.pg-admin),
 /* ===== home, phones: thin gray box around "Recent nearby reviews: [See all spots]" so it reads as a heading ===== */
 @media (max-width: 900px) {
   :where(.pg-index) .mobile-reviews-label {
-    border: 1px solid #d6d6d6;   /* TO FIDDLE: the box line */
+    /* border: 1px solid #d6d6d6; */  /* TO FIDDLE: the box line */
     border-radius: 6px;          /* TO FIDDLE: 0 for square corners */
     background: #ECECEC;     /* TO FIDDLE: e.g. #fff to fill it - was ... transparent */
     padding: 7px 10px !important;   /* !important beats the inline padding in index.html */
