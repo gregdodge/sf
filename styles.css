@@ -2774,7 +2774,7 @@ html:where(.pg-admin),
     font-weight: normal !important;
     letter-spacing: 0 !important;   /* desktop has 0.5px; dropped here to fit on one line */
     gap: 6px !important;
-    margin: 0 0 4px;             /* edge to edge, right under the map like desktop; TO FIDDLE: space before the first card (was 8px) */
+    margin: 0 0 2px;             /* edge to edge, right under the map like desktop; TO FIDDLE: space before the first card (was 8px) */
   }
   :where(.pg-index) .mobile-reviews-label .area-list-link {
     font-family: Tahoma, Verdana, sans-serif;   /* the pill keeps its own font, not the label's */
