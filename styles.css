@@ -1814,7 +1814,7 @@ html:where(.pg-admin),
   box-shadow: 0 2px 8px rgba(192, 57, 43, 0.25);
 }
 @media (max-width:900px) {
-  :where(.pg-index) .mobile-reviews-label { color: #c0392b !important; }
+  :where(.pg-index) .mobile-reviews-label { color: #c0392b !important; }   /* same red as desktop's label */
   :where(.pg-index) #recent-reviews .recent-review-card:has(.rr-name a) {
     border: 2px solid #e6b0aa;                       /* 2px = border width */
     border-left: 5px solid #c0392b;
@@ -2768,16 +2768,26 @@ html:where(.pg-admin),
     border-radius: 0;            /* square, full width, like the desktop bar (was 6px) */
     background: #ECECEC;     /* TO FIDDLE: e.g. #fff to fill it - was ... transparent */
     padding: 8px 12px !important;   /* !important beats the inline padding in index.html */
-    font-size: 12px !important;  /* TO FIDDLE: was 13px; iPhones have no Tahoma and use wider Verdana, which wrapped to 2 lines */
-    letter-spacing: 0 !important;   /* was 0.5px (inline in index.html); the extra spacing also pushed it to 2 lines */
+    /* label text styled like desktop's "Recent local user reviews:" (Alfa Slab is a web font, so it's the same width on iPhones) */
+    font-family: 'Alfa Slab One', serif;
+    font-size: 13px !important;  /* TO FIDDLE: label size (desktop is 14px, which wraps on a 16e next to the pill) */
+    font-weight: normal !important;
+    letter-spacing: 0 !important;   /* desktop has 0.5px; dropped here to fit on one line */
     gap: 6px !important;
     margin: 0 0 8px;             /* edge to edge, right under the map like desktop; TO FIDDLE: space before the first card */
   }
   :where(.pg-index) .mobile-reviews-label .area-list-link {
-    font-size: 12px;             /* match the label */
+    font-family: Tahoma, Verdana, sans-serif;   /* the pill keeps its own font, not the label's */
+    font-weight: bold;
+    letter-spacing: 0;
+    font-size: 11.5px;           /* TO FIDDLE: pill text size */
     padding: 2px 9px 3px;        /* was 2px 11px 3px */
     white-space: nowrap;         /* never break the pill itself onto 2 lines */
   }
+}
+@media (max-width: 380px) {
+  /* smaller iPhones (SE, mini): a touch smaller pill so "See all 248 spots nearby" still fits */
+  :where(.pg-index) .mobile-reviews-label .area-list-link { font-size: 11px; }
 }
 
 /* ===== listing pages: /listings/<state>-pizza-restaurants and /listings/<state>/<city>-pizza-restaurants ===== */
