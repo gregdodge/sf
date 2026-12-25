@@ -79,6 +79,12 @@
     const postId = window.SF_PAGE?.post || new URLSearchParams(window.location.search).get('id');
     let postData = null;
 
+    // GA4: pages opened from inside the site are counted here, after the friendly address is in place
+    // (the built pages at /restaurants/, /person/ etc. are already counted automatically)
+    function sendView() {
+      if (typeof gtag === 'function') gtag('event', 'page_view', { page_location: location.href, page_title: document.title });
+    }
+
     // Swaps in the friendly address, but only once that page has been published
     async function showFriendlyAddress(path) {
       try {
@@ -124,7 +130,7 @@
         }
 
         document.getElementById('edit-btn').href = `add-news.html?edit=${postId}`;
-        if (!window.SF_PAGE && postData.slug) showFriendlyAddress('headlines/' + encodeURIComponent(postData.slug));
+        if (!window.SF_PAGE) (postData.slug ? showFriendlyAddress('headlines/' + encodeURIComponent(postData.slug)) : Promise.resolve()).then(sendView);
         document.getElementById('loading-msg').style.display = 'none';
         document.getElementById('post-wrap').style.display   = 'block';
         showNewsComments(app, [{ id: postId, card: document.querySelector('#post-wrap .post-card') }]);

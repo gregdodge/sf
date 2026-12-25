@@ -205,6 +205,22 @@
     // Pin links to the site's folder, so they keep working when the address bar changes
     const SITE = window.SF_PAGE ? document.baseURI : new URL('.', location.href).href;
     const LIST_URL = new URL('frozen.html', SITE).href;
+
+    // GA4: the list and each pizza opened from it are counted here, after the address is final.
+    // A built /frozen/<slug> page is already counted once, automatically, when it first loads.
+    const LIST_TITLE = 'SliceFinder - Frozen Pizza';
+    let countedPizza = null;                       // the pizza already counted, so a refresh of the same one is not counted again
+    let autoCounted = !!window.SF_PAGE;
+    function sendView() {
+      if (typeof gtag === 'function') gtag('event', 'page_view', { page_location: location.href, page_title: document.title });
+    }
+    function countPizzaView(id) {
+      if (countedPizza === id) return;
+      countedPizza = id;
+      if (autoCounted) { autoCounted = false; return; }
+      sendView();
+    }
+    function countListView() { countedPizza = null; autoCounted = false; sendView(); }
     const base = document.querySelector('base') || document.head.appendChild(document.createElement('base'));
     base.href = SITE;
     document.querySelectorAll('a[href="#"]:not([onclick])').forEach(a => a.setAttribute('href', 'javascript:void(0)'));
@@ -267,6 +283,8 @@
         if (linked) {
           if (history.state?.pizza !== linked) history.replaceState(null, '', LIST_URL);
           showDetail(linked);
+        } else {
+          countListView();
         }
         document.getElementById('frozen-count').textContent =
           allPizzas.length + ' frozen pizza' + (allPizzas.length !== 1 ? 's' : '') + ' ranked';
@@ -352,7 +370,8 @@
         history.pushState({ pizza: id }, '', LIST_URL + '?pizza=' + encodeURIComponent(id));
         window.scrollTo(0, 0);
       }
-      showFriendlyAddress(pizza);
+      document.title = (pizza.name || 'Frozen Pizza') + ' – SliceFinder';
+      showFriendlyAddress(pizza).then(() => { if (currentPizza && currentPizza.id === pizza.id) countPizzaView(pizza.id); });
 
       document.getElementById('detail-name').textContent = pizza.name || '';
       const full = pizza.avgRating ? Math.round(pizza.avgRating) : 0;
@@ -469,7 +488,9 @@
       document.getElementById('list-view').style.display    = 'block';
       document.documentElement.classList.remove('viewing-pizza');
       currentPizza = null;
+      document.title = LIST_TITLE;
       window.scrollTo(0, listScroll);
+      countListView();
     };
 
     window.backToList = function() {

@@ -23,8 +23,12 @@ const slugify = s => String(s || '').normalize('NFKD').replace(/[̀-ͯ]/g, '')
 // ── Traffic stats ────────────────────────────────────────────────
 const GA_ID = 'G-ZSYWDS6MQT';
 const NOT_COUNTED = new Set(['admin.html', 'fonts.html', 'sohungrysoscared.html', 'scared.html', 'egg.html']);
-const GA_TAG = `  <script async src="https://www.googletagmanager.com/gtag/js?id=${GA_ID}"></script>
-  <script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', '${GA_ID}');</script>
+// The four template pages (restaurant.html, frozen.html, news-post.html, profile.html) are opened from links inside the site and then
+// swap in their friendly address; they send their own page view once that is done, so the automatic one is switched off for them.
+// Built pages (/restaurants/..., /person/..., /frozen/..., /headlines/...) and every other page keep the normal automatic view.
+const MANUAL_VIEWS = new Set(['restaurant.html', 'frozen.html', 'news-post.html', 'profile.html']);
+const gaTag = manual => `  <script async src="https://www.googletagmanager.com/gtag/js?id=${GA_ID}"></script>
+  <script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', '${GA_ID}'${manual ? ', { send_page_view: false }' : ''});</script>
 `;
 const NOTE = '';
 // const NOTE = '<p style="font-size:11px;opacity:.7;margin:0;">We use Google Analytics cookies to see how the site is used.</p>';
@@ -54,7 +58,7 @@ function addAnalytics(dir) {
     if (entry.isDirectory()) addAnalytics(file);
     else if (entry.name.endsWith('.html') && !(dir === OUT && NOT_COUNTED.has(entry.name))) {
       const html = fs.readFileSync(file, 'utf8');
-      let out = html.replace('</head>', () => previewTags(html) + GA_TAG + '</head>').replace('</footer>', () => NOTE + '</footer>');
+      let out = html.replace('</head>', () => previewTags(html) + gaTag(dir === OUT && MANUAL_VIEWS.has(entry.name)) + '</head>').replace('</footer>', () => NOTE + '</footer>');
       // browse links go on the same line as the copyright; a footer with no <p> gets them as a line of their own
       out = /<\/p>\s*<\/footer>/.test(out) ? out.replace(/<\/p>(\s*)<\/footer>/, (m, sp) => HUB_LINKS + '</p>' + sp + '</footer>')
         : out.replace('</footer>', () => `<p>${HUB_LINKS}</p></footer>`);

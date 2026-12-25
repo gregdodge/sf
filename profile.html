@@ -644,6 +644,12 @@
     };
 
     // ── Auth state ───────────────────────────────────────────────────
+    // GA4: pages opened from inside the site are counted here, after the friendly address is in place
+    // (the built pages at /restaurants/, /person/ etc. are already counted automatically)
+    function sendView() {
+      if (typeof gtag === 'function') gtag('event', 'page_view', { page_location: location.href, page_title: document.title });
+    }
+
     async function showFriendlyAddress(path) {
       try {
         const res = await fetch(path, { method: 'HEAD' });
@@ -679,7 +685,7 @@
       try {
         const userSnap = viewingUid ? await getDoc(doc(db, 'users', viewingUid)) : null;
         const userData = userSnap ? (userSnap.exists() ? userSnap.data() : {}) : { displayName: viewingName };
-        if (!window.SF_PAGE && userData.slug) showFriendlyAddress('person/' + encodeURIComponent(userData.slug));
+        if (!window.SF_PAGE) (userData.slug ? showFriendlyAddress('person/' + encodeURIComponent(userData.slug)) : Promise.resolve()).then(sendView);
         const displayName = userData.displayName || 'SliceFinder User';
 
         // Update page title, nav, and tab label to show the user's name
@@ -707,6 +713,7 @@
 
     } else {
       // ── Own profile ────────────────────────────────────────────────
+      sendView();
       onAuthStateChanged(auth, async (user) => {
         const navBtn = document.getElementById('nav-auth-btn');
         if (user) {

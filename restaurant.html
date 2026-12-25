@@ -257,6 +257,12 @@
     let restaurantData = {};
     const restaurantId = window.SF_PAGE?.id || params.get('id');
 
+    // GA4: pages opened from inside the site are counted here, after the friendly address is in place
+    // (the built pages at /restaurants/, /person/ etc. are already counted automatically)
+    function sendView() {
+      if (typeof gtag === 'function') gtag('event', 'page_view', { page_location: location.href, page_title: document.title });
+    }
+
     async function showFriendlyAddress(path) {
       try {
         const res = await fetch(path, { method: 'HEAD' });
@@ -300,7 +306,7 @@
     document.title = r.name + ' – SliceFinder';
     document.getElementById('r-name').textContent = r.name;
     restaurantData = r; // store for edit form
-    if (!window.SF_PAGE && r.slug) showFriendlyAddress('restaurants/' + encodeURIComponent(r.slug));
+    if (!window.SF_PAGE) (r.slug ? showFriendlyAddress('restaurants/' + encodeURIComponent(r.slug)) : Promise.resolve()).then(sendView);
 
     const fullAddress = [r.address, r.city, r.state, r.zip].filter(Boolean).join(', ');
     document.getElementById('r-address').textContent = fullAddress || '—';
