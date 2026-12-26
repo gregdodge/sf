@@ -24,11 +24,12 @@ const slugify = s => String(s || '').normalize('NFKD').replace(/[̀-ͯ]/g, '')
 const GA_ID = 'G-ZSYWDS6MQT';
 const NOT_COUNTED = new Set(['admin.html', 'fonts.html', 'sohungrysoscared.html', 'scared.html', 'egg.html']);
 // The four template pages (restaurant.html, frozen.html, news-post.html, profile.html) are opened from links inside the site and then
-// swap in their friendly address; they send their own page view once that is done, so the automatic one is switched off for them.
-// Built pages (/restaurants/..., /person/..., /frozen/..., /headlines/...) and every other page keep the normal automatic view.
+// swap in their friendly address. Switching off the automatic page view was not enough (GA still reported the template address),
+// so on those pages GA is not started at all here: they start it themselves, with the final address, when they send their first view.
+// Built pages (/restaurants/..., /person/..., /frozen/..., /headlines/...) and every other page keep the normal tag.
 const MANUAL_VIEWS = new Set(['restaurant.html', 'frozen.html', 'news-post.html', 'profile.html']);
 const gaTag = manual => `  <script async src="https://www.googletagmanager.com/gtag/js?id=${GA_ID}"></script>
-  <script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', '${GA_ID}'${manual ? ', { send_page_view: false }' : ''});</script>
+  <script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date());${manual ? ` window.SF_GA_ID = '${GA_ID}';` : ` gtag('config', '${GA_ID}');`}</script>
 `;
 const NOTE = '';
 // const NOTE = '<p style="font-size:11px;opacity:.7;margin:0;">We use Google Analytics cookies to see how the site is used.</p>';
