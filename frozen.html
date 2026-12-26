@@ -68,8 +68,28 @@
             <div style="background-color:#ffffff; color:#333; font-family:'Alfa Slab One',serif; font-size:16px; padding:15px 20px; letter-spacing:0.5px;border-bottom: 2px solid #e5e5e5">
               Which suck the least? Rate and review here!
             </div>
+            <!-- filter and sort, like the list on the home page (these used to be in a right panel) -->
+            <div class="frozen-tools">
+              <label class="frozen-filter"><img src="images/slice-icon.png" alt=""><input type="text" id="filter-input"
+                placeholder="Filter by name or brand" autocomplete="off" oninput="filterList(this.value)"></label>
+              <label class="frozen-sort">Sort
+                <select id="frozen-sort" onchange="sortList(this.value)">
+                  <option value="rating">Top rated</option>
+                  <option value="reviews">Most reviewed</option>
+                  <option value="name">A–Z</option>
+                </select>
+              </label>
+            </div>
             <div id="pizza-list">
               <div id="loading-msg">Loading frozen pizzas…</div>
+            </div>
+            <!-- suggest a pizza (also used to be in the right panel) -->
+            <div id="suggest-form" class="frozen-suggest">
+              <span class="frozen-suggest-q">Frozen pizza not listed here?</span>
+              <input type="text" id="suggest-name" class="form-control input-sm" placeholder="Pizza name…">
+              <input type="text" id="suggest-brand" class="form-control input-sm" placeholder="Brand (optional)" style="display:none;">
+              <button type="button" class="frozen-suggest-btn" onclick="submitSuggestion()">Send it over</button>
+              <div id="suggest-status"></div>
             </div>
           </div>
 
@@ -113,34 +133,7 @@
           </div>
         </div>
 
-        <!-- Right Sidebar -->
-        <div class="col-sm-2 sidenav">
-          <h5><strong>Filter</strong></h5>
-          <input type="text" id="filter-input" class="form-control input-sm"
-            placeholder="Search brands…" autocomplete="off"
-            oninput="filterList(this.value)" style="margin-bottom:10px;">
-          <h5><strong>Sort by</strong></h5>
-          <div style="font-size:13px;">
-            <label style="font-weight:normal; display:block; cursor:pointer;">
-              <input type="radio" name="sort" value="rating" checked onchange="sortList('rating')"> Highest rated
-            </label>
-            <label style="font-weight:normal; display:block; cursor:pointer;">
-              <input type="radio" name="sort" value="reviews" onchange="sortList('reviews')"> Most reviewed
-            </label>
-            <label style="font-weight:normal; display:block; cursor:pointer;">
-              <input type="radio" name="sort" value="name" onchange="sortList('name')"> A–Z
-            </label>
-          </div>
-          <hr>
-          <h5><strong>Frozen pizza not listed here?</strong></h5>
-          <p style="font-size:12px; color:#666;">Let us know!</p>
-          <div id="suggest-form">
-            <input type="text" id="suggest-name" class="form-control input-sm" placeholder="Pizza name…" style="margin-bottom:6px;">
-            <input type="text" id="suggest-brand" class="form-control input-sm" placeholder="Brand (optional)" style="margin-bottom:6px;display:none;">
-            <button class="btn btn-danger btn-sm btn-block" onclick="submitSuggestion()" style="border-radius:15px;">Send it Over</button>
-            <div id="suggest-status" style="font-size:12px; margin-top:6px; min-height:16px;"></div>
-          </div>
-        </div>
+        <!-- Right Sidebar: removed. Filter, sort and "not listed here?" now sit with the list (see #list-view) -->
 
       </div>
     </div>
