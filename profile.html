@@ -649,9 +649,16 @@
     function sendView() {
       if (typeof gtag !== 'function') return;
       const view = { page_location: location.href, page_title: document.title };
-      // on these pages GA only starts here, once the address is final (see build-pages.js); later views are plain events
-      if (window.SF_GA_ID && !window.SF_GA_STARTED) { window.SF_GA_STARTED = true; gtag('config', window.SF_GA_ID, view); }
-      else gtag('event', 'page_view', view);
+      // on these pages Google's tag is not loaded until here, once the address is final (see build-pages.js); later views are plain events
+      if (window.SF_GA_ID && !window.SF_GA_STARTED) {
+        window.SF_GA_STARTED = true;
+        const tag = document.createElement('script');
+        tag.async = true;
+        tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + window.SF_GA_ID;
+        document.head.appendChild(tag);
+        gtag('js', new Date());
+        gtag('config', window.SF_GA_ID, view);
+      } else gtag('event', 'page_view', view);
     }
 
     async function showFriendlyAddress(path) {
