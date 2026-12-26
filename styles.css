@@ -3088,6 +3088,16 @@ footer a:focus { color: #fff !important; text-decoration: underline; }
   border-left: var(--post-edge-alt);
 }
 
+/* ===== frozen easter egg: click the little frozen pizza picture in the red bar to toggle a pizza background ===== */
+html.frozen-party:where(.pg-frozen) .col-sm-8 {
+  background: #fff8ec url(images/frozen-bg.svg) repeat;   /* TO FIDDLE: swap in another image here */
+  background-size: 240px;                                 /* TO FIDDLE: size of one pattern tile */
+}
+html.frozen-party:where(.pg-frozen) #list-view {
+  box-shadow: 0 2px 14px rgba(0, 0, 0, 0.15);             /* lifts the white list off the pattern */
+}
+:where(.pg-frozen) #frozen-egg { cursor: default; }       /* no pointer hand, so it stays a secret */
+
 /* ===== logo image in place of the text, every page ... REMOVE THIS LINE AND ALL BELOW TO REVERT BACK TO TEXT LOGO ===== */
 .navbar .navbar-header .navbar-brand {
   width: 156px;
