@@ -28,3 +28,20 @@
     if (e.key === 'Escape' && isOpen()) { setOpen(false); btn.focus(); }
   });
 })();
+
+// Easter egg: on pages that have a hidden trigger (any element with data-bg-egg), a click turns a
+// fun background on or off. It stays on for that kind of page while the visitor browses in this tab.
+// Which background each page gets is in styles.css ("easter egg backgrounds").
+(function () {
+  var root = document.documentElement;
+  var page = (root.className.match(/\bpg-[a-z-]+/) || ['pg'])[0];
+  var KEY = 'sf-bg-party:' + page;
+  try { if (sessionStorage.getItem(KEY)) root.classList.add('bg-party'); } catch (e) {}
+  document.addEventListener('click', function (e) {
+    var egg = e.target.closest && e.target.closest('[data-bg-egg]');
+    if (!egg) return;
+    e.preventDefault();
+    var on = root.classList.toggle('bg-party');
+    try { on ? sessionStorage.setItem(KEY, '1') : sessionStorage.removeItem(KEY); } catch (e2) {}
+  });
+})();
