@@ -3090,7 +3090,7 @@ footer a:focus { color: #fff !important; text-decoration: underline; }
 
 /* ===== easter egg backgrounds: a click on the page's hidden trigger (data-bg-egg) adds .bg-party to <html>.
    Frozen: the little frozen pizza picture in the red bar. Headlines: the pizza cat face in the red bar.
-   Profiles: the person's name under their picture. ===== */
+   Profiles: the person's name under their picture. Home: the slice icon in the red banner (desktop). ===== */
 html.bg-party:where(.pg-frozen) .col-sm-8 {
   background: #fff8ec url(images/frozen-bg.svg) repeat;   /* TO FIDDLE: swap in another image here */
   background-size: 240px;                                 /* TO FIDDLE: size of one pattern tile */
@@ -3112,7 +3112,17 @@ html.bg-party:where(.pg-profile) body {
 html.bg-party:where(.pg-profile) .profile-card {
   box-shadow: 0 2px 14px rgba(0, 0, 0, 0.15);
 }
-[data-bg-egg] { cursor: default; }                        /* no pointer hand, so it stays a secret */
+/* home (desktop): the slice icon in the red banner. Fills both side panels and the strip under the reviews;
+   a light cream wash keeps the panel text readable on top of the pizzas */
+html.bg-party:where(.pg-index) .col-sm-8,
+html.bg-party:where(.pg-index) .sidenav {
+  background: linear-gradient(rgba(255, 248, 236, 0.55), rgba(255, 248, 236, 0.55)),   /* TO FIDDLE: the wash (0 = none, 1 = solid) */
+              #fff8ec url(images/frozen-bg.svg) repeat !important;
+  background-size: auto, 240px !important;
+}
+html.bg-party:where(.pg-index) #geo-status { background: #fff; }   /* keep the "Showing pizza near…" line solid */
+[data-bg-egg] { cursor: default; }
+[data-bg-egg]:focus { outline: none; }                    /* no box flashing around the trigger after a click */                        /* no pointer hand, so it stays a secret */
 
 /* ===== logo image in place of the text, every page ... REMOVE THIS LINE AND ALL BELOW TO REVERT BACK TO TEXT LOGO ===== */
 .navbar .navbar-header .navbar-brand {
