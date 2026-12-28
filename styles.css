@@ -3081,7 +3081,7 @@ footer a:focus { color: #fff !important; text-decoration: underline; }
 
 /* ===== headlines: the red left edge on news cards, one post, and the add-news preview ===== */
 :root {
-  --post-edge: 2px solid #4ea960;       /* TO FIDDLE: thickness of the red left edge (was 4px) */
+  --post-edge: 2px solid #7589d1;       /* TO FIDDLE: thickness of the red left edge (was 4px) */
   --post-edge-alt: 2px solid #e5a5a5;   /* TO FIDDLE: every other headline gets the star gold */
 }
 :where(.pg-news) #posts-list .post-card:nth-child(even) {
