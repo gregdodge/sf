@@ -2982,7 +2982,7 @@ html:where(.pg-admin),
 
 /* ===== footer links (Pizza by state / Pizza by city): brighten on hover so they read as links ===== */
 footer a:hover,
-footer a:focus { color: #c0392b !important; text-decoration: underline; }   /* red on the light footer (was white on dark) */
+footer a:focus { color: #fff !important; text-decoration: underline; }   /* white on the gray footer */
 
 /* ===== frozen: one column. Filter + Sort sit above the list and "not listed here?" below it
    (they used to be in a right panel, which phones never showed) ===== */
@@ -3151,12 +3151,11 @@ html.bg-party:where(.pg-index) #geo-status { background: #fff; }   /* keep the "
   outline: 0;
 }
 
-/* ===== footer, every page: a light warm band with gray text, so the page ends softly
-   and the top nav stays the only dark bar ===== */
+/* ===== footer, every page: a medium warm gray, between the light band (#efebe6) and the old #555 ===== */
 footer {
-  background: #efebe6 !important;   /* TO FIDDLE: was #555 gray. For a dark footer matching the nav, use var(--dark-bar) and white text below */
-  color: #777 !important;           /* TO FIDDLE: footer text and links */
-  border-top: 1px solid #e2ddd6;    /* a hairline so it doesn't melt into light page backgrounds */
+  background: #77716b !important;   /* TO FIDDLE: lighter #8a847e, darker #66615c; old gray was #555, light band was #efebe6 */
+  color: #f3f0ec !important;        /* TO FIDDLE: footer text and links */
+  border-top: 0;
   padding: 7px 10px !important;     /* TO FIDDLE: footer height, every page (pages used to set 10px or 15px each) */
 }
 footer p { margin: 0; }             /* Bootstrap added 10px under the line of text, making the footer taller */
