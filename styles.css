@@ -3139,10 +3139,6 @@ html.bg-party:where(.pg-index) #geo-status { background: #fff; }   /* keep the "
 :root {
   --dark-bar: #2B2724;   /* TO FIDDLE: was #222, then #2a2a2a (Bootstrap's dark nav). Lower = darker: #1a1a1a darker, #333 lighter */
 }
-.navbar-inverse {
-  background-color: var(--dark-bar);
-  border-color: var(--dark-bar);   /* Bootstrap drew a near-black #080808 edge */
-}
 
 /* ===== text boxes, every page: a thin red outline when you click in, instead of Bootstrap's blue glow ===== */
 .form-control:focus {
@@ -3157,6 +3153,114 @@ footer {
   background: #efebe6 !important;   /* TO FIDDLE: was #555 gray. For a dark footer matching the nav, use var(--dark-bar) and white text below */
   color: #777 !important;           /* TO FIDDLE: footer text and links */
   border-top: 1px solid #e2ddd6;    /* a hairline so it doesn't melt into light page backgrounds */
+}
+
+/* ===== HEADER LOOK, every page: the top nav, the phone menu, and the red-title banners
+   ("Find and rate the best pizza", "Frozen pizza", "Headlines", listings).
+   Look A (now): white nav, outline pill tabs, thin red line, cream banners. Inspired by the 2009 and v2 sites.
+   TO SWITCH TO LOOK C (warm charcoal nav, cream banners): replace the "LOOK A" values with the "LOOK C" ones below. ===== */
+:root {
+  /* LOOK A */
+  --head-bg: #fff;                    /* nav background */
+  --head-rule: 3px solid #c0392b;     /* line under the nav */
+  --head-link: #555;                  /* nav links */
+  --head-link-hover: #c0392b;
+  --head-current: #c0392b;            /* the page you're on */
+  --head-pill: 1.5px solid #d6d6d6;   /* outline around each link; none = no pills */
+  --head-pill-current: #c0392b;       /* outline around the page you're on */
+  --head-link-pad: 5px 16px;          /* inside each pill */
+  --head-link-margin: 9px 4px;        /* around each pill */
+  --head-hover-bar: transparent;      /* bar under a link you point at */
+  --head-toggle: #555;                /* phone menu button lines */
+  --menu-card: #fff;                  /* phone menu */
+  --menu-card-text: #333;
+  --menu-card-rule: 1px solid #eee;
+  --menu-card-hover: #f6f1ea;
+  --menu-card-current: #fbeae6;
+  --menu-card-foot: #faf6f0;
+  --menu-card-glow: 1;
+  --banner-bg: #fbf7f2;               /* the title banners */
+  --banner-text: #c0392b;
+  --banner-rule: 1px solid #ece3d8;
+
+  /* LOOK C: copy these over the matching lines above
+  --head-bg: var(--dark-bar);
+  --head-rule: 0;
+  --head-link: #e6e6e6;
+  --head-link-hover: #fff;
+  --head-current: #e74c3c;
+  --head-pill: none;
+  --head-pill-current: transparent;
+  --head-link-pad: 15px 16px;
+  --head-link-margin: 0;
+  --head-hover-bar: #555;
+  --head-toggle: #fff;
+  --menu-card: #2b2b2b;
+  --menu-card-text: #f2f2f2;
+  --menu-card-rule: 1px solid #3a3a3a;
+  --menu-card-hover: #333;
+  --menu-card-current: #5a2620;
+  --menu-card-foot: #222;
+  --menu-card-glow: 1.3;
+  (banners stay the same: cream with red text)
+  */
+}
+.navbar-inverse {
+  background-color: var(--head-bg);
+  border-color: transparent;
+  border-bottom: var(--head-rule);
+}
+.navbar-inverse .navbar-toggle,
+.navbar-inverse .navbar-toggle:hover,
+.navbar-inverse .navbar-toggle:focus { background: transparent; border-color: #ccc; }
+.navbar-inverse .navbar-toggle .icon-bar { background-color: var(--head-toggle); }
+@media (min-width: 768px) {
+  #bs-navbar {
+    --nav-link-color: var(--head-link);
+    --nav-current-color: var(--head-current);
+    --nav-bar-hover: var(--head-hover-bar);
+  }
+  #bs-navbar .navbar-nav:not(.navbar-right) > li > a {
+    border: var(--head-pill);
+    border-radius: 18px;
+    padding: var(--head-link-pad);
+    margin: var(--head-link-margin);
+  }
+  #bs-navbar .nav > li > a:hover,
+  #bs-navbar .nav > li > a:focus { color: var(--head-link-hover); }
+  #bs-navbar .navbar-nav:not(.navbar-right) > li.active > a { border-color: var(--head-pill-current); }
+}
+@media (min-width: 768px) and (max-width: 991px) {
+  #bs-navbar .navbar-nav:not(.navbar-right) > li > a { padding-left: 10px; padding-right: 10px; margin-left: 2px; margin-right: 2px; }
+}
+@media (max-width: 767px) {
+  #bs-navbar {
+    --menu-bg: var(--menu-card);
+    --menu-text: var(--menu-card-text);
+    --menu-rule: var(--menu-card-rule);
+    --menu-active-bg: var(--menu-card-current);
+    --menu-foot-bg: var(--menu-card-foot);
+    --menu-name-glow: var(--menu-card-glow);
+  }
+  #bs-navbar .nav > li > a:hover,
+  #bs-navbar .nav > li > a:focus,
+  #bs-navbar .navbar-right > li > a:hover,
+  #bs-navbar .navbar-right > li > a:focus { background: var(--menu-card-hover); color: var(--menu-card-text); }
+  #bs-navbar .nav > li.active > a,
+  #bs-navbar .nav > li.active > a:hover,
+  #bs-navbar .nav > li.active > a:focus { color: var(--head-current); }
+}
+:where(.pg-index) #slices-header:not(.recent-reviews-label),
+#frozen-header,
+#news-header {
+  background: var(--banner-bg) !important;
+  border-bottom: var(--banner-rule);
+}
+:where(.pg-index) #slices-header:not(.recent-reviews-label),
+:where(.pg-index) #slices-header:not(.recent-reviews-label) *,
+#frozen-header, #frozen-header *,
+#news-header, #news-header * {
+  color: var(--banner-text) !important;
 }
 
 /* ===== logo image in place of the text, every page ... REMOVE THIS LINE AND ALL BELOW TO REVERT BACK TO TEXT LOGO ===== */
