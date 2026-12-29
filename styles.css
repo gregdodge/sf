@@ -529,7 +529,7 @@ html:where(.pg-restaurant),
   padding: 0 16px 40px;
 }
 :where(.pg-restaurant, .pg-frozen) .restaurant-hero {
-  background: var(--dark-bar, #1a1a1a);   /* was #222; set in the dark-bar block near the end */
+  background: var(--dark-bar, #2a2a2a);   /* was #222; set in the dark-bar block near the end */
   color: #fff;
   border-radius: 8px 8px 0 0;
   padding: 28px 28px 20px;
@@ -933,7 +933,7 @@ html:where(.pg-restaurant),
   text-align: center;
 }
 :where(.pg-profile) .profile-hero {
-  background: #222;
+  background: var(--dark-bar, #2a2a2a);   /* was #222; set in the dark-bar block near the end */
   color: #fff;
   border-radius: 8px 8px 0 0;
   padding: 28px;
@@ -3135,9 +3135,9 @@ html.bg-party:where(.pg-index) #geo-status { background: #fff; }   /* keep the "
 [data-bg-egg] { cursor: default; }
 [data-bg-egg]:focus { outline: none; }                    /* no box flashing around the trigger after a click */                        /* no pointer hand, so it stays a secret */
 
-/* ===== dark bars: the top nav on every page, and the dark title box on a restaurant or frozen pizza page ===== */
+/* ===== dark bars: the top nav on every page, the dark title box on a restaurant or frozen pizza page, and the profile header ===== */
 :root {
-  --dark-bar: #1a1a1a;   /* TO FIDDLE: was #222 (Bootstrap's dark nav) */
+  --dark-bar: #2a2a2a;   /* TO FIDDLE: was #222 (Bootstrap's dark nav). Lower = darker: #1a1a1a darker, #333 lighter */
 }
 .navbar-inverse {
   background-color: var(--dark-bar);
