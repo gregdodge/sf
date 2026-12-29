@@ -3174,7 +3174,7 @@ footer p { margin: 0; }             /* Bootstrap added 10px under the line of te
     border: var(--nav-pill);
     border-radius: 18px;
     padding: 5px 16px;            /* TO FIDDLE: inside each pill */
-    margin: 13px 4px;             /* TO FIDDLE: around each pill; the top/bottom number sets the bar height (9px = the old 52px bar) */
+    margin: 13px 7px;             /* TO FIDDLE: around each pill. First number sets the bar height (9px = the old 52px bar); second is the space between pills (was 4px) */
   }
   /* keep the logo and Login / your name centered in the taller bar */
   .navbar.navbar-inverse { min-height: 60px; }
@@ -3190,7 +3190,7 @@ footer p { margin: 0; }             /* Bootstrap added 10px under the line of te
 }
 @media (min-width: 768px) and (max-width: 991px) {
   /* tablets: tighter pills so everything stays on one line */
-  #bs-navbar .navbar-nav:not(.navbar-right) > li > a { padding-left: 10px; padding-right: 10px; margin-left: 2px; margin-right: 2px; }
+  #bs-navbar .navbar-nav:not(.navbar-right) > li > a { padding-left: 10px; padding-right: 10px; margin-left: 4px; margin-right: 4px; }   /* was 2px */
   #bs-navbar .navbar-nav:not(.navbar-right) { margin-left: 8px; }   /* a smaller gap after the logo on tablets */
 }
 
