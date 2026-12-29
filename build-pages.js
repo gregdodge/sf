@@ -11,7 +11,7 @@
  */
 const fs = require('fs'), path = require('path');
 const OUT = '_site';
-const SKIP = new Set([OUT, '.git', '.github', 'node_modules', 'build-pages.js', 'pages.json']);
+const SKIP = new Set([OUT, '.git', '.github', 'node_modules', 'tools', 'build-pages.js', 'pages.json']);
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const json = v => JSON.stringify(v).replace(/</g, '\\u003c');
 const SAFE = /^[A-Za-z0-9_-]{1,100}$/;
