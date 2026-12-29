@@ -256,7 +256,7 @@
         statusEl.textContent = '✅ Added! Redirecting to listing…';
         statusEl.style.color = 'green';
         if (!coords) {
-          statusEl.innerHTML += '<br><span style="color:#e67e22; font-size:12px; font-weight:normal;"><br/>⚠️ Could not auto-detect location — this restaurant won\'t appear on the map yet.</span>';
+          statusEl.innerHTML += '<br><span style="color:#e67e22; font-size:12px; font-weight:normal;"><br/>⚠️ Couldn\'t find this address on the map, so it won\'t show up there yet.</span>';
         }
         // Clear form
         ['f-name','f-phone','f-hours','f-url','f-address','f-city','f-state','f-zip'].forEach(id => {

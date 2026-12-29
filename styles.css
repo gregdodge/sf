@@ -3144,6 +3144,18 @@ html.bg-party:where(.pg-index) #geo-status { background: #fff; }   /* keep the "
   border-color: var(--dark-bar);   /* Bootstrap drew a near-black #080808 edge */
 }
 
+/* ===== text boxes, every page: a thin red outline when you click in, instead of Bootstrap's blue glow ===== */
+.form-control:focus {
+  border-color: #c0392b;                          /* TO FIDDLE: the outline color */
+  box-shadow: 0 0 0 3px rgba(192, 57, 43, 0.12);  /* a soft red halo; use none for just the line */
+  outline: 0;
+}
+
+/* ===== footer, every page: same warm charcoal as the top nav, so the page is framed top and bottom ===== */
+footer {
+  background: var(--footer-bg, var(--dark-bar)) !important;   /* was #555 gray; TO FIDDLE: set --footer-bg in :root to use its own color */
+}
+
 /* ===== logo image in place of the text, every page ... REMOVE THIS LINE AND ALL BELOW TO REVERT BACK TO TEXT LOGO ===== */
 .navbar .navbar-header .navbar-brand {
   width: 156px;

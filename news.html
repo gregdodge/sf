@@ -121,7 +121,7 @@
     function renderPosts(posts) {
       const list = document.getElementById('posts-list');
       if (posts.length === 0) {
-        list.innerHTML = '<div id="empty-msg">No posts yet — check back soon! 🍕</div>';
+        list.innerHTML = '<div id="empty-msg">No posts yet. Check back soon! 🍕</div>';
         return;
       }
       list.innerHTML = posts.map(p => `
@@ -147,7 +147,7 @@
         document.getElementById('post-' + id)?.remove();
         window._loadedPosts = (window._loadedPosts || []).filter(p => p.id !== id);
         if (document.querySelectorAll('.post-card').length === 0) {
-          document.getElementById('posts-list').innerHTML = '<div id="empty-msg">No posts yet — check back soon! 🍕</div>';
+          document.getElementById('posts-list').innerHTML = '<div id="empty-msg">No posts yet. Check back soon! 🍕</div>';
         }
       } catch(e) { alert('Delete failed: ' + e.message); }
     };

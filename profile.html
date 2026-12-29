@@ -523,7 +523,7 @@
       syncSettingsAvatar(user.photoURL, displayName);
 
       // Load reviews
-      await showReviews(user.uid, 'No reviews yet — go find some pizza! 🍕');
+      await showReviews(user.uid, 'No reviews yet. Go find some pizza! 🍕');
 
       // Load favorites
       let favs = [];
@@ -541,7 +541,7 @@
 
       const favsEl = document.getElementById('my-favs-list');
       if (favs.length === 0) {
-        favsEl.innerHTML = '<p class="empty-state">No favorites yet — heart a restaurant from its page! ❤️</p>';
+        favsEl.innerHTML = '<p class="empty-state">No favorites yet. Heart a restaurant from its page! ❤️</p>';
       } else {
         favsEl.innerHTML = '';
         for (const rid of favs) {
@@ -638,7 +638,7 @@
         const count = document.querySelectorAll('.fav-card').length;
         document.getElementById('badge-favs').textContent = count;
         if (count === 0) {
-          document.getElementById('my-favs-list').innerHTML = '<p class="empty-state">No favorites yet — heart a restaurant from its page! ❤️</p>';
+          document.getElementById('my-favs-list').innerHTML = '<p class="empty-state">No favorites yet. Heart a restaurant from its page! ❤️</p>';
         }
       } catch(e) { alert('Could not remove: ' + e.message); }
     };

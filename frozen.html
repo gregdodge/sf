@@ -444,7 +444,7 @@
         }
 
         if (frozenReviewSnaps.empty) {
-          document.getElementById('detail-reviews').innerHTML = '<p style="color:#aaa; font-style:italic;">No reviews yet — be the first!</p>';
+          document.getElementById('detail-reviews').innerHTML = '<p style="color:#aaa; font-style:italic;">No reviews yet. Be the first!</p>';
         } else {
           const rvDocs = [];
           frozenReviewSnaps.forEach(d => rvDocs.push({ id: d.id, ...d.data() }));

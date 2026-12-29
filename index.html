@@ -223,15 +223,15 @@ if (navigator.geolocation) {
     function(err) {
       // Do NOT call map.setView here — keep the default SF view that already initialized
       if (err.code === 1) {
-        setGeoStatus('Location permission denied — showing San Francisco. Try search.');
+        setGeoStatus('Location is turned off. Showing San Francisco. Try search.');
       } else {
-        setGeoStatus('Could not detect location — showing San Francisco. Try search.');
+        setGeoStatus('Couldn\'t find your location. Showing San Francisco. Try search.');
       }
     },
     { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 }
   );
 } else {
-  setGeoStatus('Location not supported — showing San Francisco. Try search.');
+  setGeoStatus('This browser can\'t share location. Showing San Francisco. Try search.');
 }
 
 /*
