@@ -1,7 +1,10 @@
-# Refreshes the site's data from Firebase, then deploys. Start it from the Actions tab (Run workflow).
+# Refreshes the site's data from Firebase, then deploys.
+# Runs by itself every night, and can be started by hand (Actions tab > Run workflow, or the Refresh site button on admin.html).
 name: Refresh data
 
 on:
+  schedule:
+    - cron: '17 9 * * *'   # 9:17 AM UTC, which is 3:17 AM in Chicago in winter (4:17 AM in summer)
   workflow_dispatch:
     inputs:
       force:
