@@ -92,8 +92,8 @@
         </div>
 
       <!-- Refresh the site data -->
-      <div class="admin-card" style="margin-top: 40px;">
-        <h3>Refresh site</h3>
+      <div class="admin-card" style="margin-top: 50px;">
+        <h3>Refresh site</h3> (never use)
         <p style="color:#666; font-size:13px; margin:10px 0 10px;">
           Brings the map, listing pages and stats up to date with the latest data.
           Takes a few minutes, and the site goes live a minute or so after it finishes.
@@ -219,11 +219,11 @@
         const last = r.lastAt
           ? (r.lastResult && r.lastResult !== 'success'
               ? 'The last refresh (' + when(r.lastAt) + ') did not finish. Check the runs on GitHub.'
-              : 'Last refresh: ' + when(r.lastAt) + '.')
+              : 'Last refresh: ' + when(r.lastAt) + 'CT.')
           : 'No refresh has been run from here yet.';
         text = (wasRunning && r.lastResult === 'success' ? 'Done. The site goes live in a minute or so. ' : '') + last;
         if (r.canRun) enabled = true;
-        else if (r.nextAt) { text += ' Available again at ' + when(r.nextAt) + '.'; wait = Date.parse(r.nextAt) - Date.now() + 1500; }
+        else if (r.nextAt) { text += ' Available again at ' + when(r.nextAt) + 'CT.'; wait = Date.parse(r.nextAt) - Date.now() + 1500; }
       }
       wasRunning = !!r.running || (starting && r.canRun && wasRunning);
       refreshBtn.disabled = !enabled;

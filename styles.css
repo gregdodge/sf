@@ -3167,6 +3167,7 @@ footer p { margin: 0; }             /* Bootstrap added 10px under the line of te
     --nav-pill: 1.5px solid rgba(255, 255, 255, 0.22);   /* TO FIDDLE: outline around each link */
     --nav-pill-hover: rgba(255, 255, 255, 0.55);         /* outline when you point at a link */
     --nav-pill-current: #e74c3c;                         /* outline around the page you're on */
+    --nav-current-color: #fff;                           /* TO FIDDLE: text of the page you're on (was red #e74c3c) */
     --nav-bar-hover: transparent;                        /* no bar under links; the pill does the job */
   }
   #bs-navbar .navbar-nav:not(.navbar-right) > li > a {
