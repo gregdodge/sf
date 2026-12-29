@@ -49,6 +49,19 @@
   <div id="admin-content" style="display:none;">
     <div class="page-container">
 
+      <!-- Refresh the site data -->
+      <div class="admin-card">
+        <h3>Refresh site</h3>
+        <p style="color:#666; font-size:13px; margin:0 0 10px;">
+          Brings the map, listing pages and stats up to date with the latest data (about 15,000 reads).
+          It takes a few minutes, and the site goes live a minute or so after it finishes.
+          The same refresh also runs on its own every night.
+        </p>
+        <button class="btn btn-danger btn-sm" id="refresh-btn" onclick="refreshNow()" disabled>Refresh site now</button>
+        <span id="refresh-msg" style="font-size:12px; color:#888; margin-left:8px;">Checking…</span>
+        <div style="font-size:11px; margin-top:6px;"><a href="https://github.com/gregdodge/sf/actions" target="_blank" rel="noopener" style="color:#aaa;">See the runs on GitHub</a></div>
+      </div>
+
       <!-- Header -->
       <div class="admin-card">
         <h3>Firestore Data</h3>
@@ -111,6 +124,7 @@
     import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.11.0/firebase-app.js';
     import { getFirestore, collection, getDocs, getDoc, doc, query, where, orderBy, limit, deleteDoc, getCountFromServer } from 'https://www.gstatic.com/firebasejs/10.11.0/firebase-firestore.js';
     import { getAuth, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.11.0/firebase-auth.js';
+    import { getFunctions, httpsCallable } from 'https://www.gstatic.com/firebasejs/10.11.0/firebase-functions.js';
 
     const firebaseConfig = {
       apiKey: "AIzaSyB-5Bz4rpHehUbxX7kP__-ap0xSuSdwZ0E",
@@ -144,6 +158,7 @@
         if (userDoc.exists() && userDoc.data().isAdmin === true) {
           showAdmin();
           loadStats();
+          checkRefresh();
         } else {
           showAccessDenied();
         }
@@ -176,6 +191,67 @@
         }
       }
     }
+
+    // ── Refresh site now: starts the "Refresh data" run on GitHub ───────
+    const refreshCall = httpsCallable(getFunctions(app), 'requestRefresh');
+    const refreshBtn = document.getElementById('refresh-btn');
+    const refreshMsg = document.getElementById('refresh-msg');
+    let refreshTimer = null, startedHere = 0, wasRunning = false;
+
+    function when(iso) {
+      const d = new Date(iso);
+      const time = d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+      return d.toDateString() === new Date().toDateString() ? time
+        : d.toLocaleDateString([], { month: 'short', day: 'numeric' }) + ', ' + time;
+    }
+
+    function showRefresh(r) {
+      clearTimeout(refreshTimer);
+      // GitHub can take a few seconds to list a run that was just started
+      const starting = Date.now() - startedHere < 90000;
+      let text, wait = 0, label = 'Refresh site now', enabled = false;
+      if (r.running || (starting && r.canRun)) {
+        label = 'Refreshing…';
+        text = r.running ? 'Running since ' + when(r.lastAt) + '. This takes a few minutes.' : 'Starting…';
+        wait = r.running ? 15000 : 4000;
+      } else {
+        const last = r.lastAt
+          ? (r.lastResult && r.lastResult !== 'success'
+              ? 'The last refresh (' + when(r.lastAt) + ') did not finish. Check the runs on GitHub.'
+              : 'Last refresh: ' + when(r.lastAt) + '.')
+          : 'No refresh has been run from here yet.';
+        text = (wasRunning && r.lastResult === 'success' ? 'Done. The site goes live in a minute or so. ' : '') + last;
+        if (r.canRun) enabled = true;
+        else if (r.nextAt) { text += ' Available again at ' + when(r.nextAt) + '.'; wait = Date.parse(r.nextAt) - Date.now() + 1500; }
+      }
+      wasRunning = !!r.running || (starting && r.canRun && wasRunning);
+      refreshBtn.disabled = !enabled;
+      refreshBtn.textContent = label;
+      refreshMsg.textContent = text;
+      if (wait > 0) refreshTimer = setTimeout(checkRefresh, wait);
+    }
+
+    async function checkRefresh() {
+      try { showRefresh((await refreshCall({})).data); }
+      catch (e) {
+        refreshBtn.disabled = true;
+        refreshMsg.textContent = 'Could not check: ' + (e.message || e);
+      }
+    }
+
+    window.refreshNow = async function() {
+      if (!confirm('Refresh the site data now?\n\nIt reads about 15,000 records and takes a few minutes.')) return;
+      refreshBtn.disabled = true;
+      refreshMsg.textContent = 'Starting…';
+      try {
+        const r = (await refreshCall({ start: true })).data;
+        if (r.started) { startedHere = Date.now(); wasRunning = true; }
+        showRefresh(r);
+      } catch (e) {
+        refreshMsg.textContent = 'Could not start it: ' + (e.message || e);
+        refreshTimer = setTimeout(checkRefresh, 5000);
+      }
+    };
 
     // ── Collection switching ────────────────────────────────────────────
     window.setCollection = function(col) {
