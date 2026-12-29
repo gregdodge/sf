@@ -3179,10 +3179,13 @@ footer {
   #bs-navbar .navbar-nav:not(.navbar-right) > li.active > a,
   #bs-navbar .navbar-nav:not(.navbar-right) > li.active > a:hover,
   #bs-navbar .navbar-nav:not(.navbar-right) > li.active > a:focus { border-color: var(--nav-pill-current); }
+  /* space between the logo and the first pill */
+  #bs-navbar .navbar-nav:not(.navbar-right) { margin-left: 18px; }   /* TO FIDDLE */
 }
 @media (min-width: 768px) and (max-width: 991px) {
   /* tablets: tighter pills so everything stays on one line */
   #bs-navbar .navbar-nav:not(.navbar-right) > li > a { padding-left: 10px; padding-right: 10px; margin-left: 2px; margin-right: 2px; }
+  #bs-navbar .navbar-nav:not(.navbar-right) { margin-left: 8px; }   /* a smaller gap after the logo on tablets */
 }
 
 /* ===== logo image in place of the text, every page ... REMOVE THIS LINE AND ALL BELOW TO REVERT BACK TO TEXT LOGO ===== */
