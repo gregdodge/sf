@@ -2354,7 +2354,7 @@ html:where(.pg-admin),
     --nav-link-color: #e6e6e6;
     --nav-link-font: Tahoma, sans-serif; /* for bold Tahoma: Tahoma, sans-serif and --nav-link-weight: bold */
     --nav-link-weight: bold;
-    --nav-link-size: 14px;
+    --nav-link-size: 13px;
     --nav-current-color: #e74c3c;  /* text of the page you're on; #fff for white */
     --nav-bar-current: transparent;  /* bar under the page you're on; #e74c3c for a red bar */
     --nav-bar-hover: #555;       /* bar under a link you point at */
@@ -2389,7 +2389,7 @@ html:where(.pg-admin),
 @media (min-width: 768px) and (max-width: 991px) {
   /* tablets: tighter so the links and your name stay on one line */
   #bs-navbar {
-    --nav-link-size: 14px;
+    --nav-link-size: 13px;
   }
   #bs-navbar .navbar-nav:not(.navbar-right) > li > a {
     padding-left: 9px;
