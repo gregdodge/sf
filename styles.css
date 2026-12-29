@@ -3186,7 +3186,7 @@ footer p { margin: 0; }             /* Bootstrap added 10px under the line of te
   #bs-navbar .navbar-nav:not(.navbar-right) > li.active > a:hover,
   #bs-navbar .navbar-nav:not(.navbar-right) > li.active > a:focus { border-color: var(--nav-pill-current); }
   /* space between the logo and the first pill */
-  #bs-navbar .navbar-nav:not(.navbar-right) { margin-left: 18px; }   /* TO FIDDLE */
+  #bs-navbar .navbar-nav:not(.navbar-right) { margin-left: 38px; }   /* TO FIDDLE */
 }
 @media (min-width: 768px) and (max-width: 991px) {
   /* tablets: tighter pills so everything stays on one line */
