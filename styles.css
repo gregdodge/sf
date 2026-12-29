@@ -2982,7 +2982,7 @@ html:where(.pg-admin),
 
 /* ===== footer links (Pizza by state / Pizza by city): brighten on hover so they read as links ===== */
 footer a:hover,
-footer a:focus { color: #fff !important; text-decoration: underline; }
+footer a:focus { color: #c0392b !important; text-decoration: underline; }   /* red on the light footer (was white on dark) */
 
 /* ===== frozen: one column. Filter + Sort sit above the list and "not listed here?" below it
    (they used to be in a right panel, which phones never showed) ===== */
@@ -3151,9 +3151,12 @@ html.bg-party:where(.pg-index) #geo-status { background: #fff; }   /* keep the "
   outline: 0;
 }
 
-/* ===== footer, every page: same warm charcoal as the top nav, so the page is framed top and bottom ===== */
+/* ===== footer, every page: a light warm band with gray text, so the page ends softly
+   and the top nav stays the only dark bar ===== */
 footer {
-  background: var(--footer-bg, var(--dark-bar)) !important;   /* was #555 gray; TO FIDDLE: set --footer-bg in :root to use its own color */
+  background: #efebe6 !important;   /* TO FIDDLE: was #555 gray. For a dark footer matching the nav, use var(--dark-bar) and white text below */
+  color: #777 !important;           /* TO FIDDLE: footer text and links */
+  border-top: 1px solid #e2ddd6;    /* a hairline so it doesn't melt into light page backgrounds */
 }
 
 /* ===== logo image in place of the text, every page ... REMOVE THIS LINE AND ALL BELOW TO REVERT BACK TO TEXT LOGO ===== */
