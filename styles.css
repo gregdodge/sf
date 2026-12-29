@@ -2390,7 +2390,7 @@ html:where(.pg-admin),
   /* tablets: tighter so the links and your name stay on one line */
   #bs-navbar {
     --nav-link-size: 13px;
-  }
+  } 
   #bs-navbar .navbar-nav:not(.navbar-right) > li > a {
     padding-left: 9px;
     padding-right: 9px;
