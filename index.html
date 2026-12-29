@@ -281,6 +281,15 @@ if (navigator.geolocation) {
 
    window.allMarkers = [];
 
+   // Pin popups open on hover only where there's a real mouse (not phones or tablets)
+   var HOVER_POPUPS = !!(window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches);
+   var HOVER_CLOSE_DELAY = 300;   // TO FIDDLE: ms before a hover popup closes, so you can move onto it
+   function scheduleClose(m) {
+     clearTimeout(m._closeTimer);
+     if (m._pinned) return;
+     m._closeTimer = setTimeout(function() { if (!m._pinned) m.closePopup(); }, HOVER_CLOSE_DELAY);
+   }
+
    function addMarker(docId, r) {
      if (!r.lat || !r.lng) return;
 
@@ -308,10 +317,29 @@ if (navigator.geolocation) {
        '<a href="restaurant.html?id=' + encodeURIComponent(docId) + '" class="popup-btn">View Restaurant →</a>' +
        '</div>';
 
-     marker.bindPopup(popupHtml, { maxWidth: 240 });
-     marker.on('mouseover',  function() { this.setIcon(makePizzaIcon(true)); });
-     marker.on('mouseout',   function() { this.setIcon(makePizzaIcon(false)); });
-     marker.on('click',      function() { this.openPopup(); });
+     // On a computer with a mouse, pointing at a pin shows its popup; moving away closes it
+     // (unless you moved onto the popup, or clicked the pin to keep it open).
+     // Phones and tablets keep tap-to-open. Hover popups don't move the map, so "Redo search" doesn't pop up.
+     marker.bindPopup(popupHtml, { maxWidth: 240, autoPan: !HOVER_POPUPS });
+     marker.on('mouseover',  function() {
+       this.setIcon(makePizzaIcon(true));
+       if (HOVER_POPUPS) { clearTimeout(this._closeTimer); if (!this.isPopupOpen()) this.openPopup(); }
+     });
+     marker.on('mouseout',   function() {
+       this.setIcon(makePizzaIcon(false));
+       if (HOVER_POPUPS) scheduleClose(this);
+     });
+     marker.on('click',      function() {
+       if (HOVER_POPUPS) { clearTimeout(this._closeTimer); this._pinned = true; }
+       this.openPopup();
+     });
+     marker.on('popupopen',  function(e) {
+       if (!HOVER_POPUPS) return;
+       var m = this, el = e.popup.getElement();
+       el.onmouseenter = function() { clearTimeout(m._closeTimer); };
+       el.onmouseleave = function() { scheduleClose(m); };
+     });
+     marker.on('popupclose', function() { this._pinned = false; });
      marker.on('touchend',   function(e) { L.DomEvent.stopPropagation(e); this.openPopup(); });
      window.allMarkers.push(marker);
      return marker;
