@@ -3157,7 +3157,9 @@ footer {
   background: #efebe6 !important;   /* TO FIDDLE: was #555 gray. For a dark footer matching the nav, use var(--dark-bar) and white text below */
   color: #777 !important;           /* TO FIDDLE: footer text and links */
   border-top: 1px solid #e2ddd6;    /* a hairline so it doesn't melt into light page backgrounds */
+  padding: 7px 10px !important;     /* TO FIDDLE: footer height, every page (pages used to set 10px or 15px each) */
 }
+footer p { margin: 0; }             /* Bootstrap added 10px under the line of text, making the footer taller */
 
 /* ===== desktop nav as outline pills (like the 2009 and v2 sites), on the dark nav bar.
    TO GO BACK to plain links with the hover bar: delete this block. ===== */
