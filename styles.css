@@ -3157,31 +3157,32 @@ footer {
 
 /* ===== HEADER LOOK, every page: the top nav, the phone menu, and the red-title banners
    ("Find and rate the best pizza", "Frozen pizza", "Headlines", listings).
-   Look A (now): white nav, outline pill tabs, thin red line, cream banners. Inspired by the 2009 and v2 sites.
+   Look A (now): warm cream nav, outline pill tabs, thin red line, pale tomato banners. Inspired by the 2009 and v2 sites.
+   (First try was a white nav #fff with cream banners #fbf7f2 / #c0392b text.)
    TO SWITCH TO LOOK C (warm charcoal nav, cream banners): replace the "LOOK A" values with the "LOOK C" ones below. ===== */
 :root {
   /* LOOK A */
-  --head-bg: #fff;                    /* nav background */
+  --head-bg: #f6f0e8;                 /* nav background: warm cream (was #fff) */
   --head-rule: 3px solid #c0392b;     /* line under the nav */
-  --head-link: #555;                  /* nav links */
+  --head-link: #4a4038;               /* nav links */
   --head-link-hover: #c0392b;
   --head-current: #c0392b;            /* the page you're on */
-  --head-pill: 1.5px solid #d6d6d6;   /* outline around each link; none = no pills */
+  --head-pill: 1.5px solid #d8ccbb;   /* outline around each link; none = no pills */
   --head-pill-current: #c0392b;       /* outline around the page you're on */
   --head-link-pad: 5px 16px;          /* inside each pill */
   --head-link-margin: 9px 4px;        /* around each pill */
   --head-hover-bar: transparent;      /* bar under a link you point at */
   --head-toggle: #555;                /* phone menu button lines */
-  --menu-card: #fff;                  /* phone menu */
+  --menu-card: #fbf7f1;               /* phone menu */
   --menu-card-text: #333;
-  --menu-card-rule: 1px solid #eee;
-  --menu-card-hover: #f6f1ea;
-  --menu-card-current: #fbeae6;
-  --menu-card-foot: #faf6f0;
+  --menu-card-rule: 1px solid #ece3d6;
+  --menu-card-hover: #f3ebe0;
+  --menu-card-current: #f7e1da;
+  --menu-card-foot: #f3ebe0;
   --menu-card-glow: 1;
-  --banner-bg: #fbf7f2;               /* the title banners */
-  --banner-text: #c0392b;
-  --banner-rule: 1px solid #ece3d8;
+  --banner-bg: #f7e1da;               /* the title banners: pale tomato (was cream #fbf7f2) */
+  --banner-text: #a93226;             /* a shade deeper so it reads on the tomato */
+  --banner-rule: 0;
 
   /* LOOK C: copy these over the matching lines above
   --head-bg: var(--dark-bar);
@@ -3202,7 +3203,7 @@ footer {
   --menu-card-current: #5a2620;
   --menu-card-foot: #222;
   --menu-card-glow: 1.3;
-  (banners stay the same: cream with red text)
+  (banners stay the same: pale tomato with red text)
   */
 }
 .navbar-inverse {
