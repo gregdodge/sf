@@ -2233,7 +2233,7 @@ html:where(.pg-admin),
     --menu-row-pad: 13px;        /* space above/below each link */
     --menu-font: 17px;
     --menu-link-font: 'Alfa Slab One', serif;  /* page links; use Tahoma, sans-serif to go back */
-    --menu-link-size: 18px;
+    --menu-link-size: 16px;
     --menu-bg: #2b2b2b;          /* card */
     --menu-text: #f2f2f2;
     --menu-rule: 1px solid #3a3a3a;   /* line between rows */
