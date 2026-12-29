@@ -3159,6 +3159,32 @@ footer {
   border-top: 1px solid #e2ddd6;    /* a hairline so it doesn't melt into light page backgrounds */
 }
 
+/* ===== desktop nav as outline pills (like the 2009 and v2 sites), on the dark nav bar.
+   TO GO BACK to plain links with the hover bar: delete this block. ===== */
+@media (min-width: 768px) {
+  #bs-navbar {
+    --nav-pill: 1.5px solid rgba(255, 255, 255, 0.22);   /* TO FIDDLE: outline around each link */
+    --nav-pill-hover: rgba(255, 255, 255, 0.55);         /* outline when you point at a link */
+    --nav-pill-current: #e74c3c;                         /* outline around the page you're on */
+    --nav-bar-hover: transparent;                        /* no bar under links; the pill does the job */
+  }
+  #bs-navbar .navbar-nav:not(.navbar-right) > li > a {
+    border: var(--nav-pill);
+    border-radius: 18px;
+    padding: 5px 16px;            /* TO FIDDLE: inside each pill */
+    margin: 9px 4px;              /* around each pill; keeps the bar the same height */
+  }
+  #bs-navbar .navbar-nav:not(.navbar-right) > li > a:hover,
+  #bs-navbar .navbar-nav:not(.navbar-right) > li > a:focus { border-color: var(--nav-pill-hover); }
+  #bs-navbar .navbar-nav:not(.navbar-right) > li.active > a,
+  #bs-navbar .navbar-nav:not(.navbar-right) > li.active > a:hover,
+  #bs-navbar .navbar-nav:not(.navbar-right) > li.active > a:focus { border-color: var(--nav-pill-current); }
+}
+@media (min-width: 768px) and (max-width: 991px) {
+  /* tablets: tighter pills so everything stays on one line */
+  #bs-navbar .navbar-nav:not(.navbar-right) > li > a { padding-left: 10px; padding-right: 10px; margin-left: 2px; margin-right: 2px; }
+}
+
 /* ===== logo image in place of the text, every page ... REMOVE THIS LINE AND ALL BELOW TO REVERT BACK TO TEXT LOGO ===== */
 .navbar .navbar-header .navbar-brand {
   width: 156px;
