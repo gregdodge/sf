@@ -2562,14 +2562,14 @@ html:where(.pg-admin),
   text-decoration: none;
 }
 :where(.pg-index) .mobile-reviews-label .area-list-link {
-  /* phones: a small outlined pill so it reads as a button */
-  color: #c0392b;
+  /* phones: a small solid red pill so it reads as a button (was red outline on white) */
+  color: #fff;
   font-size: 13px;
   border: 1.5px solid #c0392b;
   border-radius: 14px;
   padding: 2px 11px 3px;
   margin: 4px 0;
-  background: #fff;
+  background: #c0392b;
 }
 @media (max-width: 900px) {
   /* label text and pill on one line, centered on each other */
@@ -2591,9 +2591,11 @@ html:where(.pg-admin),
 :where(.pg-index) .area-list-link:hover {
   text-decoration: none;
 }
-:where(.pg-index) .mobile-reviews-label .area-list-link:focus,
 :where(.pg-index) .area-list-hide:focus {
   color: #c0392b;
+}
+:where(.pg-index) .mobile-reviews-label .area-list-link:focus {
+  color: #fff;
 }
 :where(.pg-index) .recent-reviews-label .area-list-link:focus {
   color: #fff;
@@ -2612,8 +2614,8 @@ html:where(.pg-admin),
   color: #fff;
 }
 :where(.pg-index) .mobile-reviews-label .area-list-link:active {
-  background: #c0392b;
-  color: #fff;
+  background: #fff;      /* flips to white while tapped */
+  color: #c0392b;
 }
 @media (max-width: 767px) {
   :where(.pg-index) #area-list {
@@ -2763,16 +2765,17 @@ html:where(.pg-admin),
   background-color: #ececec;   /* TO FIDDLE: the bar (was #c0392b red, then charcoal) */
   color: #333;                 /* TO FIDDLE: the heading text */
 }
-/* the "See all spots" pill on the light bar: red outline, fills red on hover (like on phones) */
+/* the "See all spots" pill on the gray bar: solid red with white text, turns white with red text on hover
+   (was the reverse: red outline on white). TO FIDDLE: swap the two color pairs to flip it back */
 :where(.pg-index) .recent-reviews-label .area-list-link,
 :where(.pg-index) .recent-reviews-label .area-list-link:focus {
-  color: #c0392b;
+  color: #fff;
   border-color: #c0392b;
-  background: #fff;
+  background: #c0392b;
 }
 :where(.pg-index) .recent-reviews-label .area-list-link:hover {
-  color: #fff;
-  background: #c0392b;
+  color: #c0392b;
+  background: #fff;
 }
 
 /* ===== home, phones: "Recent nearby reviews: [See all spots]" as a full-width gray bar right under the map, like desktop ===== */
