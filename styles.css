@@ -3182,7 +3182,7 @@ footer p { margin: 0; }             /* Bootstrap added 10px under the line of te
   /* keep the logo and Login / your name centered in the taller bar */
   .navbar.navbar-inverse { min-height: 60px; }
   .navbar.navbar-inverse .navbar-header .navbar-brand { height: 60px; background-position: center; }
-  #bs-navbar .navbar-right > li > a { padding-top: 10px; padding-bottom: 10px; }
+  #bs-navbar .navbar-right > li > a { padding-top: 20px; padding-bottom: 20px; }
   #bs-navbar .navbar-nav:not(.navbar-right) > li > a:hover,
   #bs-navbar .navbar-nav:not(.navbar-right) > li > a:focus { border-color: var(--nav-pill-hover); }
   #bs-navbar .navbar-nav:not(.navbar-right) > li.active > a,
